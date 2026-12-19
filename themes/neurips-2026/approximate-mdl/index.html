@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://yathishreddy.github.io/themes/neurips-2026/approximate-mdl/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#14202A">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Approximate MDL explained · NeurIPS 2026 Runner-Up</title>
+<meta name="description" content="A classic rule says the best model is the one that describes the data in the fewest bits. Real training only gets near the fewest. This paper shows that missing by a fixed number of bits is safe for prediction, while missing by a fixed percentage can spoil it for ever.">
+<meta name="author" content="Yathish Reddy">
+<meta property="og:title" content="Approximate MDL explained · NeurIPS 2026 Runner-Up">
+<meta property="og:description" content="A classic rule says the best model is the one that describes the data in the fewest bits. Real training only gets near the fewest. This paper shows that missing by a fixed number of bits is safe for prediction, while missing by a fixed percentage can spoil it for ever.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yathishreddy.github.io/themes/neurips-2026/approximate-mdl/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../signal/assets/math.css">
+<link rel="stylesheet" href="../../../themes/assets/themes.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How close to the best explanation is close enough?: Approximate MDL explained","datePublished":"2026-12-19","author":{"@type":"Person","name":"Yathish Reddy","url":"https://yathishreddy.github.io/"},"mainEntityOfPage":"https://yathishreddy.github.io/themes/neurips-2026/approximate-mdl/","about":{"@type":"ScholarlyArticle","name":"Prediction Under Imperfect Compression: A Theory of Approximate MDL","url":"https://arxiv.org/abs/2606.04834"}}</script>
+</head>
+<body>
+<div class="wrap paper">
+  <div class="sitebar">
+    <a class="home" href="../../../index.html">Yathish Reddy</a>
+    <nav aria-label="Site"><a href="../index.html">All nine papers</a><a href="../../index.html">Research Themes</a><a href="../../../signal/index.html">Signal Weekly</a></nav>
+  </div>
+  <header class="m">
+    <p class="kick">NeurIPS 2026 · Runner-Up, Main Track</p>
+    <h1>How close to the best explanation is close enough?</h1>
+    <p class="intro">Prediction Under Imperfect Compression: A Theory of Approximate MDL</p>
+    <p class="by">Qian Li, Xinyu Mao, Shang-Hua Teng, Guangxu Yang. </p>
+    <div class="links"><a class="btn primary" href="https://arxiv.org/abs/2606.04834" target="_blank" rel="noopener">Read the paper</a><a class="btn" href="https://openreview.net/forum?id=id5F8lsOvb" target="_blank" rel="noopener">OpenReview</a><a class="btn" href="https://neurips.cc/virtual/2026/oral/150364" target="_blank" rel="noopener">NeurIPS talk page</a></div>
+  </header>
+  <div class="cols">
+    <nav class="toc" aria-label="On this page"><ol><li><a href="#problem"><b>1</b>The problem</a></li><li><a href="#lit"><b>2</b>Literature survey</a></li><li><a href="#idea"><b>3</b>The proposed idea</a></li><li><a href="#detail"><b>4</b>The idea in detail</a></li><li><a href="#why"><b>5</b>How and why it works</a></li><li><a href="#results"><b>6</b>Results and comparison</a></li><li><a href="#limits"><b>7</b>Limits and open questions</a></li><li><a href="#credits"><b>8</b>Credits and sources</a></li></ol></nav>
+    <main class="body">
+      <div class="tldr"><p class="lab">TL;DR</p><p>A classic rule says the best model is the one that describes the data in the fewest bits. Real training only gets near the fewest. This paper shows that missing by a fixed number of bits is safe for prediction, while missing by a fixed percentage can spoil it for ever.</p></div>
+<h2 id="problem"><i>1</i>The problem</h2>
+<p>Suppose a model watches a sequence, such as words or coin flips, and predicts what comes next. Which model should it trust? An old and successful answer is the principle of <b>minimum description length (MDL)</b>: prefer the model that gives the shortest total message, counting both the model and the data described with its help.</p>
+<p>Theory shows that this works very well, but only if we find the <em>exact</em> shortest description. In practice nobody does. Training stops at a good solution, not the perfect one. <b>The question is which kinds of imperfection are harmless, and which are not.</b></p>
+<h2 id="lit"><i>2</i>Literature survey</h2>
+<ul><li><b>Occam's razor as compression.</b> Solomonoff (1964) linked prediction to short programs. Rissanen (1978) turned the idea into the practical MDL principle. Grünwald's 2007 book is the standard reference.</li><li><b>Exact MDL predicts well.</b> Poland and Hutter (2005) proved that the total prediction error over an endless sequence stays finite. Hutter (2009) and Milovanov (2024) extended this kind of result.</li><li><b>Compression and modern AI.</b> Blier and Ollivier (2018) measured how well deep networks compress data. <a href="https://arxiv.org/abs/2309.10668" target="_blank" rel="noopener">Delétang et al.</a> showed that language models can serve as strong general compressors.</li><li><b>An early warning.</b> Adriaans and Vitányi (2009) observed that finding a shorter description does not always mean finding a better model.</li></ul>
+<p><b>The gap:</b> the guarantees assumed perfect optimisation. They did not say what happens when the chosen model is only nearly the best.</p>
+<h2 id="idea"><i>3</i>The proposed idea</h2>
+<p>The authors separate two ways of being nearly right:</p>
+
+<div class="tbl"><table><thead><tr><th>Type of slack</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td>Additive</td><td>At most C bits longer than the best, always</td><td>“Within 3 bits”</td></tr><tr><td>Multiplicative</td><td>At most a fixed percentage longer than the best</td><td>“Within 1%”</td></tr></tbody></table></div>
+<p>They then prove that the two behave in opposite ways. Additive slack keeps the guarantee. Multiplicative slack loses it, however small the percentage.</p>
+
+<figure class="fig own">
+  <div class="svgbox"><svg viewBox="0 0 640 300" role="img" aria-label="Description length against amount of data. A fixed slack stays a constant distance above the best score. A percentage slack moves further and further away.">
+<path d="M70 250 L590 110 L590 40 L70 243 Z" fill="var(--t3)" opacity=".16"/>
+<path d="M70 250 L590 110 L590 92 L70 232 Z" fill="var(--t2)" opacity=".30"/>
+<line x1="70" y1="250" x2="590" y2="110" stroke="var(--ink)" stroke-width="2.4"/>
+<line x1="70" y1="232" x2="590" y2="92" stroke="var(--t2)" stroke-width="2.2"/>
+<line x1="70" y1="243" x2="590" y2="40" stroke="var(--t3)" stroke-width="2.2"/>
+<line x1="70" y1="262" x2="605" y2="262" stroke="var(--muted)"/><line x1="70" y1="262" x2="70" y2="24" stroke="var(--muted)"/>
+<g font-size="15"><text x="335" y="286" text-anchor="middle" fill="var(--muted)">more data →</text><text x="78" y="36" fill="var(--muted)">bits needed</text>
+<text x="330" y="112" text-anchor="end" fill="var(--t3)">percentage slack keeps growing</text>
+<text x="400" y="188" fill="var(--ink)">best possible score</text><text x="400" y="210" fill="var(--t2)">green band: fixed slack</text></g></svg></div>
+  <figcaption>Why the two differ. As data accumulates, the best score grows. A fixed slack remains a thin band above it. A percentage slack becomes an ever wider band, with room for models that are simply wrong.<span class="credit">Diagram drawn for this page. It is not a figure from the paper.</span></figcaption>
+</figure>
+<h2 id="detail"><i>4</i>The idea in detail</h2>
+<h3>What is measured</h3>
+<p>At each step, the paper compares the predicted probabilities with the true ones and squares the difference. It adds these errors up over an endless sequence. If the total is <b>finite</b>, the errors must fade to zero, and the predictor has learned. If the total is infinite, there is no such promise.</p>
+<h3>The balance between model and data</h3>
+<p>The score can also give more or less weight to the length of the model. This weight is written λ (lambda). The classic rule uses λ = 1. A larger value is a stronger push towards simple models.</p>
+<h3>The main results</h3>
+<ol><li><b>Additive slack is safe when λ is at least 1.</b> The total error stays finite. The bound grows with the slack, and a larger λ softens that growth.</li><li><b>The bound is close to the best possible.</b> The authors build cases in which the error really does grow in nearly this way.</li><li><b>Below λ = 1, the guarantee fails.</b> The model can memorise the past instead of learning from it.</li><li><b>Multiplicative slack fails for every λ.</b> No amount of preference for simplicity repairs it.</li></ol>
+
+<details class="deep"><summary>The maths, simply<span>What a few spare bits cost</span></summary><div class="deep-body"><div class="mathbox"><div class="mx-step"><div class="mx-t">Error bound with C bits of slack, relative to exact MDL</div><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>factor</mtext><mo>=</mo><mn>16</mn><mo>×</mo><msup><mn>2</mn><mi>C</mi></msup></mrow></math><div class="mx-n">This is for λ = 1. With stronger weight on simplicity it becomes 16 λ × 2 to the power C / λ.</div></div><div class="mx-step"><div class="mx-t">Example: 3 bits of slack</div><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>16</mn><mo>×</mo><msup><mn>2</mn><mn>3</mn></msup><mo>=</mo><mrow class="mx-res"><mn>128</mn></mrow></mrow></math><div class="mx-n">The bound is 128 times larger, but still finite. The errors still fade to zero.</div></div><div class="mx-step"><div class="mx-t">Slack hidden in “within 1%” after 100 bits</div><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>0.01</mn><mo>×</mo><mn>100</mn><mo>=</mo><mrow class="mx-res"><mrow><mn>1</mn><mtext> bit</mtext></mrow></mrow></mrow></math></div><div class="mx-step"><div class="mx-t">The same 1% after 1,000,000 bits</div><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>0.01</mn><mo>×</mo><mn>1000000</mn><mo>=</mo><mrow class="mx-res"><mrow><mn>10000</mn><mtext> bits</mtext></mrow></mrow></mrow></math><div class="mx-n">The allowed slack keeps growing with the data, so it never becomes harmless.</div></div></div><p class="tnote">The factor is the paper's Theorem 3.1. The examples are illustrative.</p></div></details>
+<h2 id="why"><i>5</i>How and why it works</h2>
+<h3>Why fixed slack is harmless</h3>
+<p>A wrong model describes the data slightly less efficiently than the true one. The loss is small for each symbol, but it adds up. Sooner or later it exceeds any fixed allowance, and the wrong model drops out.</p>
+<h3>Why percentage slack is not</h3>
+<p>Take a fair coin, and a wrong model that believes heads comes up 55% of the time. The wrong model needs about 0.7% more bits than the true one. If the rule is “within 1% of the best”, it is <b>never</b> ruled out, no matter how many flips are seen.</p>
+
+<details class="deep"><summary>The coin example, worked out<span>Where the 0.7% comes from</span></summary><div class="deep-body"><div class="mathbox"><div class="mx-step"><div class="mx-t">Cost per flip under the true model</div><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi mathvariant="normal">log</mi><mn>2</mn></msub><mn>2</mn><mo>=</mo><mn>1</mn><mtext> bit</mtext></mrow></math></div><div class="mx-step"><div class="mx-t">Average cost per flip under the 55% model</div><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>0.863</mn><mo>+</mo><mn>1.152</mn></mrow><mn>2</mn></mfrac><mo>≈</mo><mrow class="mx-res"><mrow><mn>1.007</mn><mtext> bits</mtext></mrow></mrow></mrow></math><div class="mx-n">0.863 bits for a head and 1.152 for a tail, each half of the time.</div></div><div class="mx-step"><div class="mx-t">With 3 bits of fixed slack, the wrong model drops out after about</div><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mn>3</mn><mn>0.00725</mn></mfrac><mo>≈</mo><mrow class="mx-res"><mrow><mn>414</mn><mtext> flips</mtext></mrow></mrow></mrow></math></div><div class="mx-step"><div class="mx-t">With 1% slack</div><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>0.7</mn><mo lspace="0" rspace="0">%</mo><mo>&lt;</mo><mn>1</mn><mo lspace="0" rspace="0">%</mo><mspace width="0.28em"></mspace><mo>→</mo><mspace width="0.28em"></mspace><mrow class="mx-res"><mtext>never</mtext></mrow></mrow></math></div></div><p class="tnote">This example was prepared for this page and leaves out the cost of describing each model. The paper's proof uses the same idea of a slightly biased coin.</p></div></details>
+<h3>Why simplicity needs enough weight</h3>
+<p>When λ is below 1, describing a model is cheap. The predictor can then choose a “model” that simply contains the past sequence and makes a confident, arbitrary guess about what follows. For a fair coin, its squared error is ½ at every step, for ever. This is overfitting in its purest form.</p>
+<h2 id="results"><i>6</i>Results and comparison</h2>
+
+<div class="tbl"><table><thead><tr><th>Setting</th><th>Weight on simplicity</th><th>Total prediction error</th></tr></thead><tbody><tr><td>Exact MDL (Poland and Hutter, 2005)</td><td>λ = 1</td><td>Finite</td></tr><tr><td>Exact MDL (Milovanov, 2024)</td><td>λ above 2</td><td>Finite</td></tr><tr><td><b>Additive slack (this paper)</b></td><td>λ at least 1</td><td><b>Finite</b></td></tr><tr><td>Additive slack (this paper)</td><td>λ below 1</td><td>Can be infinite</td></tr><tr><td><b>Multiplicative slack (this paper)</b></td><td>Any λ</td><td><b>Can be infinite</b></td></tr></tbody></table></div><p class="tnote">Adapted from the summary table in Section 1.1 of the paper. The negative results are for the universal class of models, which contains every distribution that a computer can approximate.</p>
+<p>The work also fills a hole in the exact theory. For λ between 1 and 2, it was not known whether the total error is finite. Setting the slack to zero in the new theorem shows that it is.</p>
+<h2 id="limits"><i>7</i>Limits and open questions</h2>
+<ul><li>This is a worst-case theory. Multiplicative slack <em>can</em> fail. It does not fail for every problem or every training method.</li><li>The main results assume that the true process is among the models considered. A corollary relaxes this under an extra condition.</li><li>In its most general form, the shortest description cannot be computed at all. The paper explains how error affects prediction. It does not provide an algorithm.</li></ul>
+<h3>Where this points</h3>
+<p>undefined</p>
+<h2 id="credits"><i>8</i>Credits and sources</h2>
+<div class="cite">
+<p><b>Paper.</b> Qian Li, Xinyu Mao, Shang-Hua Teng, Guangxu Yang. <em>Prediction Under Imperfect Compression: A Theory of Approximate MDL.</em> NeurIPS 2026. <a href="https://arxiv.org/abs/2606.04834" target="_blank" rel="noopener">arXiv:2606.04834</a> (v3, 16 December 2026).</p>
+<p><b>Figures.</b> The diagrams on this page were drawn for this site. The paper contains no figures.</p>
+<p><b>Award.</b> <a href="https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/" target="_blank" rel="noopener">NeurIPS 2026 Best Paper Awards</a>, NeurIPS Blog, 8 December 2026.</p>
+<p><b>This page</b> is a plain-language summary written with AI assistance and curated by Yathish Reddy. Numbers come from the paper. Where this page and the paper differ, the paper is correct.</p>
+</div>
+<div class="next"><a href="../index.html">← All nine papers and themes</a><a href="../propagation-of-chaos/index.html">Next: Does a real network stay close to its ideal version? →</a></div>
+    </main>
+  </div>
+  <footer class="f">© 2026 Yathish Reddy · Explanations are written for this site. Figures belong to the authors of each paper and are credited where they appear.</footer>
+</div>
+</body>
+</html>

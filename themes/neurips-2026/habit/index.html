@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://yathishreddy.github.io/themes/neurips-2026/habit/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#14202A">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HABIT explained · NeurIPS 2026 Runner-Up</title>
+<meta name="description" content="Most robot training data is recorded with nobody else present, so robots never learn to wait, give way or follow a pointing finger. HABIT provides 164 hours of robots working beside people. In one shared-table task, collisions fell from 60% of trials to none.">
+<meta name="author" content="Yathish Reddy">
+<meta property="og:title" content="HABIT explained · NeurIPS 2026 Runner-Up">
+<meta property="og:description" content="Most robot training data is recorded with nobody else present, so robots never learn to wait, give way or follow a pointing finger. HABIT provides 164 hours of robots working beside people. In one shared-table task, collisions fell from 60% of trials to none.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yathishreddy.github.io/themes/neurips-2026/habit/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../signal/assets/math.css">
+<link rel="stylesheet" href="../../../themes/assets/themes.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Robots learn manners only when people are in the room: HABIT explained","datePublished":"2026-12-19","author":{"@type":"Person","name":"Yathish Reddy","url":"https://yathishreddy.github.io/"},"mainEntityOfPage":"https://yathishreddy.github.io/themes/neurips-2026/habit/","about":{"@type":"ScholarlyArticle","name":"HABIT: Human-Aware Behavior and Interaction Training Dataset for Robot Manipulation","url":"https://arxiv.org/abs/2606.31682"}}</script>
+</head>
+<body>
+<div class="wrap paper">
+  <div class="sitebar">
+    <a class="home" href="../../../index.html">Yathish Reddy</a>
+    <nav aria-label="Site"><a href="../index.html">All nine papers</a><a href="../../index.html">Research Themes</a><a href="../../../signal/index.html">Signal Weekly</a></nav>
+  </div>
+  <header class="m">
+    <p class="kick">NeurIPS 2026 · Runner-Up, Evaluations and Datasets Track</p>
+    <h1>Robots learn manners only when people are in the room</h1>
+    <p class="intro">HABIT: Human-Aware Behavior and Interaction Training Dataset for Robot Manipulation</p>
+    <p class="by">Jaehwi Song, Suchae Jeong, Byeongguk Jeon, Sungdong Kim, Hyungmok Son, Kimin Lee. Config, KAIST.</p>
+    <div class="links"><a class="btn primary" href="https://arxiv.org/abs/2606.31682" target="_blank" rel="noopener">Read the paper</a><a class="btn" href="https://openreview.net/forum?id=2MmzwEyeO2" target="_blank" rel="noopener">OpenReview</a><a class="btn" href="https://neurips.cc/virtual/2026/oral/139829" target="_blank" rel="noopener">NeurIPS talk page</a><a class="btn" href="https://habit-dataset.github.io" target="_blank" rel="noopener">Project page</a></div>
+  </header>
+  <div class="cols">
+    <nav class="toc" aria-label="On this page"><ol><li><a href="#problem"><b>1</b>The problem</a></li><li><a href="#lit"><b>2</b>Literature survey</a></li><li><a href="#idea"><b>3</b>The proposed idea</a></li><li><a href="#detail"><b>4</b>The idea in detail</a></li><li><a href="#why"><b>5</b>How and why it works</a></li><li><a href="#results"><b>6</b>Results and comparison</a></li><li><a href="#limits"><b>7</b>Limits and open questions</a></li><li><a href="#credits"><b>8</b>Credits and sources</a></li></ol></nav>
+    <main class="body">
+      <div class="tldr"><p class="lab">TL;DR</p><p>Most robot training data is recorded with nobody else present, so robots never learn to wait, give way or follow a pointing finger. HABIT provides 164 hours of robots working beside people. In one shared-table task, collisions fell from 60% of trials to none.</p></div>
+<h2 id="problem"><i>1</i>The problem</h2>
+<p>Robots are beginning to learn household and factory skills from large collections of demonstrations. In almost all of these collections, <b>the robot is alone</b>. It learns to pick and place, but it has never seen a hand reach across the table.</p>
+<p>That matters because robots are meant to work near people. A robot cannot learn to hand over a tool if no one is there to take it. It cannot learn to pause for a hand if no hand ever appears. The skill is not difficult. It is simply absent from the data.</p>
+<h2 id="lit"><i>2</i>Literature survey</h2>
+<ul><li><b>Large robot datasets.</b> <a href="https://arxiv.org/abs/2310.08864" target="_blank" rel="noopener">Open X-Embodiment</a>, <a href="https://arxiv.org/abs/2403.12945" target="_blank" rel="noopener">DROID</a>, <a href="https://arxiv.org/abs/2308.12952" target="_blank" rel="noopener">BridgeData V2</a>, <a href="https://arxiv.org/abs/2307.00595" target="_blank" rel="noopener">RH20T</a> and <a href="https://arxiv.org/abs/2503.06669" target="_blank" rel="noopener">AgiBot World</a> expanded the range of robots, scenes and tasks. They share one assumption: the robot is the only one acting.</li><li><b>Models that see, read and act.</b> Vision-language-action models such as <a href="https://arxiv.org/abs/2504.16054" target="_blank" rel="noopener">π0.5</a> and <a href="https://arxiv.org/abs/2503.14734" target="_blank" rel="noopener">GR00T</a> learn from this data and carry skills over to new settings.</li><li><b>Human-robot interaction research.</b> Scholtz (2003) and Onnasch and Roesler (2021) described the roles that people and robots can take towards each other. HABIT borrows its three roles from this field.</li><li><b>Earlier datasets with people.</b> In HARMONIC (2022), the person steers the robot as a tool. In LiHRA (2025), the robot follows a fixed script. In neither does the robot respond to an independent person.</li></ul>
+<p><b>The gap:</b> no large dataset showed a robot watching and responding to another person across many tasks.</p>
+<h2 id="idea"><i>3</i>The proposed idea</h2>
+<p><b>HABIT</b> is a dataset in which a person shares the workspace in every recording. It contains 10,563 recordings, 164 hours and 60 tasks, divided evenly among three roles.</p>
+
+<div class="tbl"><table><thead><tr><th>Role of the person</th><th>Relationship</th><th>What the robot must learn</th></tr></thead><tbody><tr><td>Collaborator</td><td>Both do one job together</td><td>Timing: act when the partner is ready</td></tr><tr><td>Coworker</td><td>Each does a separate part in the same space</td><td>Giving way: avoid collisions</td></tr><tr><td>Supervisor</td><td>The person directs the robot</td><td>Reading gestures, such as pointing</td></tr></tbody></table></div>
+
+<figure class="fig" style="--h:440px">
+  <a class="zoom" href="https://arxiv.org/html/2606.31682v2/habit-teaser-1.png" target="_blank" rel="noopener" aria-label="Open figure at full size"><img src="https://arxiv.org/html/2606.31682v2/habit-teaser-1.png" alt="Photographs of the three roles: collaborator, coworker and supervisor, with 20 tasks each" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').classList.add('broken')"></a>
+  <p class="missing">The figure could not be loaded from arXiv. <a href="https://arxiv.org/html/2606.31682v2" target="_blank" rel="noopener">View it in the paper</a>.</p>
+  <figcaption>The three roles, with 20 tasks each. One operator controls the robot arms remotely while another person works at the same table.<span class="credit">Source: Figure 1, Song et al., <a href="https://arxiv.org/html/2606.31682v2" target="_blank" rel="noopener">arXiv:2606.31682</a>. Licence: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Figure unmodified.</span></figcaption>
+</figure>
+<h2 id="detail"><i>4</i>The idea in detail</h2>
+<h3>The rule that makes the data useful</h3>
+<p>There is a subtle trap. The operators know the plan. A robot operator who knows that the person will point to the second box may start moving <em>before</em> the person points. To a learning robot, the action then appears to come from nowhere, and the gesture seems irrelevant.</p>
+<p>HABIT therefore follows one strict rule: <b>act only after seeing the partner act</b>. No signal is allowed that the cameras cannot record. Every movement of the robot has a visible cause.</p>
+<h3>Three habits, built in on purpose</h3>
+<ul><li><b>Giving way.</b> If a collision is about to happen, the robot operator pulls the arms back.</li><li><b>Matching pace.</b> The person works at different speeds, so the robot cannot learn a fixed rhythm.</li><li><b>Waiting for the gesture.</b> The delay before pointing varies, so the robot must watch for it.</li></ul>
+<h3>Workflow maps</h3>
+<p>Each task has a small diagram of who does what, and in which order. This keeps recordings consistent, and it allows a trial to be judged on more than the final result.</p>
+
+<figure class="fig" style="--h:560px">
+  <a class="zoom" href="https://arxiv.org/html/2606.31682v2/task_workflow_ex.png" target="_blank" rel="noopener" aria-label="Open figure at full size"><img src="https://arxiv.org/html/2606.31682v2/task_workflow_ex.png" alt="Workflow diagrams for one task per role, with robot and human camera views" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').classList.add('broken')"></a>
+  <p class="missing">The figure could not be loaded from arXiv. <a href="https://arxiv.org/html/2606.31682v2" target="_blank" rel="noopener">View it in the paper</a>.</p>
+  <figcaption>One example per role. H marks a step by the person and R a step by the robot. Arrows show which step must wait for another.<span class="credit">Source: Figure 2, Song et al., <a href="https://arxiv.org/html/2606.31682v2" target="_blank" rel="noopener">arXiv:2606.31682</a>. Licence: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Figure unmodified.</span></figcaption>
+</figure>
+<h2 id="why"><i>5</i>How and why it works</h2>
+<p>Imitation learning copies what it sees. If the cue is visible and always comes before the action, the model can connect the two. If the cue is missing or comes too late, it cannot. HABIT's contribution is mainly about <b>cause and effect in the recordings</b>, and only then about quantity.</p>
+<p>The comparison is designed to isolate this. For the tasks that can be done alone, the team recorded the same task with the same operator and setting, but with no person present. The models, the number of training steps and the settings were the same. Only the data differed.</p>
+<p>A trial counts as a success only if the robot handles the object correctly, respects the order of steps, and does not touch the person or anything the person is holding.</p>
+<h2 id="results"><i>6</i>Results and comparison</h2>
+
+<div class="tbl"><table><thead><tr><th>Task (role)</th><th class="n">π0.5, robot-only data</th><th class="n">π0.5, HABIT</th><th class="n">GR00T N1.6, robot-only data</th><th class="n">GR00T N1.6, HABIT</th></tr></thead><tbody><tr><td>Waste Sorting (coworker)</td><td class="n">40%</td><td class="n"><b>65%</b></td><td class="n">0%</td><td class="n"><b>35%</b></td></tr><tr><td>Box Packaging (coworker)</td><td class="n">10%</td><td class="n"><b>85%</b></td><td class="n">0%</td><td class="n"><b>25%</b></td></tr><tr><td>Food Storage (supervisor)</td><td class="n">50%</td><td class="n"><b>70%</b></td><td class="n">10%</td><td class="n"><b>25%</b></td></tr><tr><td>Donut Serving (supervisor)</td><td class="n">95%</td><td class="n">95%</td><td class="n">55%</td><td class="n"><b>65%</b></td></tr><tr><td>Shelf Cleaning (collaborator)</td><td class="n">n/a</td><td class="n">45%</td><td class="n">n/a</td><td class="n">0%</td></tr><tr><td>Table Serving (collaborator)</td><td class="n">n/a</td><td class="n">95%</td><td class="n">n/a</td><td class="n">0%</td></tr></tbody></table></div><p class="tnote">Success rate over 20 trials per cell, from Figure 6 of the paper. Collaborator tasks cannot be recorded without a person, so there is no robot-only version.</p>
+<p>The gains are largest when both work in the same space. On Donut Serving, π0.5 shows no gain, because the written instruction already says which donut to pick.</p>
+
+<figure class="fig" style="--h:330px">
+  <a class="zoom" href="https://arxiv.org/html/2606.31682v2/failure_analysis_set_1.svg" target="_blank" rel="noopener" aria-label="Open figure at full size"><img src="https://arxiv.org/html/2606.31682v2/failure_analysis_set_1.svg" alt="Bar charts of precondition violations, collisions and gesture-following failures for robot-only and HABIT training" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').classList.add('broken')"></a>
+  <p class="missing">The figure could not be loaded from arXiv. <a href="https://arxiv.org/html/2606.31682v2" target="_blank" rel="noopener">View it in the paper</a>.</p>
+  <figcaption>Failures that involve the person (lower is better). In Waste Sorting, collisions with π0.5 drop from 60% to 0%. In Food Storage, missed gestures drop from 50% to 15%.<span class="credit">Source: Figure 8, Song et al., <a href="https://arxiv.org/html/2606.31682v2" target="_blank" rel="noopener">arXiv:2606.31682</a>. Licence: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Figure unmodified.</span></figcaption>
+</figure>
+<h3>A head start on new tasks</h3>
+<p>The team also trained a model on HABIT first and then taught it a new task. In Waste Sorting, 50 demonstrations were then enough to match what took 200 without that first step.</p>
+
+<figure class="fig" style="--h:360px">
+  <a class="zoom" href="https://arxiv.org/html/2606.31682v2/sample_efficiency.svg" target="_blank" rel="noopener" aria-label="Open figure at full size"><img src="https://arxiv.org/html/2606.31682v2/sample_efficiency.svg" alt="Success rate against number of demonstrations for two tasks, with HABIT pre-training above direct fine-tuning" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').classList.add('broken')"></a>
+  <p class="missing">The figure could not be loaded from arXiv. <a href="https://arxiv.org/html/2606.31682v2" target="_blank" rel="noopener">View it in the paper</a>.</p>
+  <figcaption>Success rate against the number of demonstrations of a new task. Solid blue: trained on HABIT first. Dashed red: trained directly.<span class="credit">Source: Figure 9, Song et al., <a href="https://arxiv.org/html/2606.31682v2" target="_blank" rel="noopener">arXiv:2606.31682</a>. Licence: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Figure unmodified.</span></figcaption>
+</figure>
+<h2 id="limits"><i>7</i>Limits and open questions</h2>
+<ul><li>All recordings come from one environment, with ten human operators and one person per robot.</li><li>Each result rests on 20 trials, so small differences should be read with caution.</li><li>Results depend on the model. GR00T N1.6 failed every collaborator trial even with HABIT.</li><li>The authors used only the three robot-side cameras. The two extra views in the dataset remain to be explored.</li></ul>
+<h3>Where this points</h3>
+<p>undefined</p>
+<h2 id="credits"><i>8</i>Credits and sources</h2>
+<div class="cite">
+<p><b>Paper.</b> Jaehwi Song, Suchae Jeong, Byeongguk Jeon, Sungdong Kim, Hyungmok Son, Kimin Lee. <em>HABIT: Human-Aware Behavior and Interaction Training Dataset for Robot Manipulation.</em> NeurIPS 2026. <a href="https://arxiv.org/abs/2606.31682" target="_blank" rel="noopener">arXiv:2606.31682</a> (v2, 10 November 2026).</p>
+<p><b>Figures.</b> Figures from the paper are loaded from its arXiv version and shown unmodified. Any diagram drawn for this site says so in its caption. All rights remain with the authors. Licence: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+<p><b>Award.</b> <a href="https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/" target="_blank" rel="noopener">NeurIPS 2026 Best Paper Awards</a>, NeurIPS Blog, 8 December 2026.</p>
+<p><b>This page</b> is a plain-language summary written with AI assistance and curated by Yathish Reddy. Numbers come from the paper. Where this page and the paper differ, the paper is correct.</p>
+</div>
+<div class="next"><a href="../index.html">← All nine papers and themes</a><a href="../nemotron-cascade/index.html">Next: Teach a model one subject at a time →</a></div>
+    </main>
+  </div>
+  <footer class="f">© 2026 Yathish Reddy · Explanations are written for this site. Figures belong to the authors of each paper and are credited where they appear.</footer>
+</div>
+</body>
+</html>

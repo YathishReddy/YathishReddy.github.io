@@ -83,6 +83,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   .top .wrap{flex-wrap:nowrap;min-height:52px}
   .top nav{flex-wrap:nowrap;overflow-x:auto;gap:16px;scrollbar-width:none}
   .top nav a:not(.hl){display:none}
+  .top nav a{white-space:nowrap}
+  .top .wrap{gap:10px}
+  .top nav{gap:12px;font-size:13px}
+  .brand{font-size:16px;white-space:nowrap}
 }
 @media (max-width:760px){
   .hero{grid-template-columns:1fr;gap:32px;padding-block:40px 40px}
@@ -173,7 +177,8 @@ section.s{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px 48px;p
 @media (max-width:640px){.latest{grid-template-columns:1fr}}
 
 /* research themes */
-.edlist{list-style:none;margin:20px 0 22px;padding:0;border-top:1px solid var(--line)}
+.edtrack{font:600 15px/1.4 var(--sans);margin:24px 0 8px}
+.edlist{list-style:none;margin:0 0 22px;padding:0;border-top:1px solid var(--line)}
 .edlist li{border-bottom:1px solid var(--line)}
 .edlist a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;padding-block:13px;text-decoration:none;color:var(--ink)}
 .edlist a:hover b{color:var(--accent)}
@@ -210,7 +215,7 @@ footer.f{padding-block:28px 0;font-size:13.5px;color:var(--muted);display:flex;j
       <a href="#work">Work</a>
       <a href="#patents">Patents</a>
       <a href="#education">Education</a>
-      <a class="hl" href="themes/index.html">Themes</a>
+      <a class="hl" href="themes/index.html">Research Themes</a>
       <a class="hl" href="signal/index.html">Signal Weekly</a>
     </nav>
   </div>
@@ -269,13 +274,21 @@ footer.f{padding-block:28px 0;font-size:13.5px;color:var(--muted);display:flex;j
     <div class="s-label"><h2>Research Themes</h2></div>
     <div class="s-body">
       <h3>NeurIPS 2026: what the best papers tell us</h3>
-      <p>Signal Weekly covers the week. Research Themes steps back to show where the field is moving. The first edition draws four themes from this year's NeurIPS awards and explains each of the five Best Papers in plain language, from the problem to the results.</p>
+      <p>Where is AI research moving? The first edition draws four themes from this year's NeurIPS awards. It explains all nine awarded papers, from both tracks, in plain language, from the problem to the results.</p>
+      <h4 class="edtrack">Main Track</h4>
       <ul class="edlist">
-        <li><a href="themes/neurips-2026/nemotron-cascade/index.html"><b>Teach a model one subject at a time</b><span>Nemotron-Cascade</span></a></li>
-        <li><a href="themes/neurips-2026/metric-similarity-analysis/index.html"><b>Compare how networks think, not how their activations look</b><span>Metric similarity analysis</span></a></li>
-        <li><a href="themes/neurips-2026/scale-sensitive-shattering/index.html"><b>Exactly how precisely can we learn from examples?</b><span>Learning theory</span></a></li>
-        <li><a href="themes/neurips-2026/acorn/index.html"><b>Ask the expert only the questions that change the answer</b><span>ACORN</span></a></li>
-        <li><a href="themes/neurips-2026/movebench/index.html"><b>Where will the animal go next, and how sure are we?</b><span>MoveBench</span></a></li>
+        <li><a href="themes/neurips-2026/nemotron-cascade/index.html"><b>Teach a model one subject at a time</b><span>Best Paper</span></a></li>
+        <li><a href="themes/neurips-2026/metric-similarity-analysis/index.html"><b>Compare how networks think, not how their activations look</b><span>Best Paper</span></a></li>
+        <li><a href="themes/neurips-2026/scale-sensitive-shattering/index.html"><b>Exactly how precisely can we learn from examples?</b><span>Best Paper</span></a></li>
+        <li><a href="themes/neurips-2026/acorn/index.html"><b>Ask the expert only the questions that change the answer</b><span>Best Paper</span></a></li>
+        <li><a href="themes/neurips-2026/approximate-mdl/index.html"><b>How close to the best explanation is close enough?</b><span>Runner-Up</span></a></li>
+        <li><a href="themes/neurips-2026/propagation-of-chaos/index.html"><b>Does a real network stay close to its ideal version?</b><span>Runner-Up</span></a></li>
+      </ul>
+      <h4 class="edtrack">Evaluations and Datasets Track</h4>
+      <ul class="edlist">
+        <li><a href="themes/neurips-2026/movebench/index.html"><b>Where will the animal go next, and how sure are we?</b><span>Best Paper</span></a></li>
+        <li><a href="themes/neurips-2026/evaluation-design/index.html"><b>Same question, different test, different answer</b><span>Runner-Up</span></a></li>
+        <li><a href="themes/neurips-2026/habit/index.html"><b>Robots learn manners only when people are in the room</b><span>Runner-Up</span></a></li>
       </ul>
       <div class="actions">
         <a class="btn primary" href="themes/neurips-2026/index.html">See the themes</a>

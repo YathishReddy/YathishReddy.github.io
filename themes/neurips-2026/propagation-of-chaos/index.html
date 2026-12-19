@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://yathishreddy.github.io/themes/neurips-2026/propagation-of-chaos/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#14202A">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Propagation of chaos explained · NeurIPS 2026 Runner-Up</title>
+<meta name="description" content="Theorists study infinitely wide networks because they are easier to analyse, but nobody trains one. This paper proves that a real network with one hidden layer stays close to the infinite version for the whole of training, as long as the ideal network's loss falls quickly enough.">
+<meta name="author" content="Yathish Reddy">
+<meta property="og:title" content="Propagation of chaos explained · NeurIPS 2026 Runner-Up">
+<meta property="og:description" content="Theorists study infinitely wide networks because they are easier to analyse, but nobody trains one. This paper proves that a real network with one hidden layer stays close to the infinite version for the whole of training, as long as the ideal network's loss falls quickly enough.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yathishreddy.github.io/themes/neurips-2026/propagation-of-chaos/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../signal/assets/math.css">
+<link rel="stylesheet" href="../../../themes/assets/themes.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Does a real network stay close to its ideal version?: Propagation of chaos explained","datePublished":"2026-12-19","author":{"@type":"Person","name":"Yathish Reddy","url":"https://yathishreddy.github.io/"},"mainEntityOfPage":"https://yathishreddy.github.io/themes/neurips-2026/propagation-of-chaos/","about":{"@type":"ScholarlyArticle","name":"Uniform-in-Time Weak Propagation of Chaos in Shallow Neural Networks","url":"https://arxiv.org/abs/2605.22010"}}</script>
+</head>
+<body>
+<div class="wrap paper">
+  <div class="sitebar">
+    <a class="home" href="../../../index.html">Yathish Reddy</a>
+    <nav aria-label="Site"><a href="../index.html">All nine papers</a><a href="../../index.html">Research Themes</a><a href="../../../signal/index.html">Signal Weekly</a></nav>
+  </div>
+  <header class="m">
+    <p class="kick">NeurIPS 2026 · Runner-Up, Main Track</p>
+    <h1>Does a real network stay close to its ideal version?</h1>
+    <p class="intro">Uniform-in-Time Weak Propagation of Chaos in Shallow Neural Networks</p>
+    <p class="by">Margalit Glasgow, Joan Bruna. Massachusetts Institute of Technology, New York University.</p>
+    <div class="links"><a class="btn primary" href="https://arxiv.org/abs/2605.22010" target="_blank" rel="noopener">Read the paper</a><a class="btn" href="https://openreview.net/forum?id=Aupfb8A52K" target="_blank" rel="noopener">OpenReview</a><a class="btn" href="https://neurips.cc/virtual/2026/oral/154795" target="_blank" rel="noopener">NeurIPS talk page</a></div>
+  </header>
+  <div class="cols">
+    <nav class="toc" aria-label="On this page"><ol><li><a href="#problem"><b>1</b>The problem</a></li><li><a href="#lit"><b>2</b>Literature survey</a></li><li><a href="#idea"><b>3</b>The proposed idea</a></li><li><a href="#detail"><b>4</b>The idea in detail</a></li><li><a href="#why"><b>5</b>How and why it works</a></li><li><a href="#results"><b>6</b>Results and comparison</a></li><li><a href="#limits"><b>7</b>Limits and open questions</a></li><li><a href="#credits"><b>8</b>Credits and sources</a></li></ol></nav>
+    <main class="body">
+      <div class="tldr"><p class="lab">TL;DR</p><p>Theorists study infinitely wide networks because they are easier to analyse, but nobody trains one. This paper proves that a real network with one hidden layer stays close to the infinite version for the whole of training, as long as the ideal network's loss falls quickly enough.</p></div>
+<h2 id="problem"><i>1</i>The problem</h2>
+<p>Why does training a neural network work at all? One fruitful approach imagines a network with <b>infinitely many neurons</b>. The messy motion of individual neurons then becomes a smooth flow, and it is possible to prove that training finds a good solution.</p>
+<p>Real networks are finite. At the start, a finite network is a random sample of the infinite one, so the two are close. As training continues, small differences may grow. <b>The available guarantees weakened exponentially with time</b>, which made them of little use for long training runs.</p>
+
+<figure class="fig own">
+  <div class="svgbox"><svg viewBox="0 0 640 280" role="img" aria-label="Gap between real and ideal network over training time. The older bound rises exponentially. The new bound levels off.">
+<line x1="60" y1="235" x2="605" y2="235" stroke="var(--muted)"/><line x1="60" y1="235" x2="60" y2="22" stroke="var(--muted)"/>
+<path d="M60 222 C 180 214, 260 190, 320 130 S 372 50, 384 26" fill="none" stroke="var(--t3)" stroke-width="2.4" stroke-dasharray="7 5"/>
+<path d="M60 222 C 130 196, 210 186, 320 184 S 520 183, 600 183" fill="none" stroke="var(--t2)" stroke-width="2.6"/>
+<g font-size="15"><text x="396" y="52" fill="var(--t3)">older bound: can explode</text><text x="396" y="168" fill="var(--t2)">new bound: stays level</text>
+<text x="332" y="260" text-anchor="middle" fill="var(--muted)">training time →</text><text x="70" y="36" fill="var(--muted)">allowed gap</text></g></svg></div>
+  <figcaption>The question in one picture. The older type of bound (dashed) allows the gap to explode with time. The new bound (solid) stays level for the whole of training.<span class="credit">Diagram drawn for this page. It is not a figure from the paper.</span></figcaption>
+</figure>
+<h2 id="lit"><i>2</i>Literature survey</h2>
+<ul><li><b>The infinite-width view.</b> In 2018, <a href="https://arxiv.org/abs/1804.06561" target="_blank" rel="noopener">Mei, Montanari and Nguyen</a>, <a href="https://arxiv.org/abs/1805.09545" target="_blank" rel="noopener">Chizat and Bach</a>, and Rotskoff and Vanden-Eijnden described wide networks as a flow of many particles. Sirignano and Spiliopoulos reached similar results. This is called the mean-field limit.</li><li><b>A different infinite limit.</b> The <a href="https://arxiv.org/abs/1806.07572" target="_blank" rel="noopener">neural tangent kernel</a> (Jacot et al., 2018) is also easy to analyse, but the network hardly learns new features. The mean-field limit does allow feature learning.</li><li><b>Propagation of chaos.</b> The name comes from physics (Sznitman, 1991). It asks whether particles that start independently remain nearly independent as they interact.</li><li><b>Adding noise.</b> Suzuki et al. (2022), Chen et al. (2024) and others obtained guarantees for all time by adding random noise to training. The noise pulls trajectories together, but it can make training very slow.</li><li><b>The direct ancestor.</b> Glasgow, Wu and Bruna (2025) analysed how the gap evolves over long but limited periods.</li></ul>
+<p><b>The gap:</b> for ordinary training without added noise, there was no bound for networks of a given finite size that held at all times.</p>
+<h2 id="idea"><i>3</i>The proposed idea</h2>
+<p>The key idea is to use <b>the falling loss itself</b> as the source of stability. Earlier work looked for stability in the shape of the loss landscape or in added noise. Here, the only requirement on the dynamics is that the ideal network learns quickly enough.</p>
+<p>The authors also choose carefully what to compare. They do not ask each neuron to stay near its ideal partner, because that may be false. They ask whether the two networks give nearly the <b>same output</b>. That weaker statement is the one that matters for predictions, and it explains the word “weak” in the title.</p>
+<h2 id="detail"><i>4</i>The idea in detail</h2>
+<ol><li><b>Pair the neurons.</b> Each real neuron is matched with an ideal neuron that has the same starting point. The gap between them is tracked through training.</li><li><b>Split the forces on the gap.</b> One force makes gaps grow when a neuron is in an unstable region. Another comes from neurons influencing each other, and it shrinks gaps. A third adds a little random error because the network is finite.</li><li><b>Show that the growing force fades.</b> Its strength is at most proportional to the square root of the current loss. As the network learns, the force disappears.</li><li><b>Follow the gap until the loss is tiny.</b> After that, both networks are close to the target, and so they are close to each other. The loss of the real network cannot rise again, so the argument holds for all later times.</li></ol>
+<p>The condition on speed is that the square root of the loss, added up over all time, must be finite. This holds when the loss falls faster than 1/t², where t is training time.</p>
+
+<details class="deep"><summary>The maths, simply<span>How width reduces the gap</span></summary><div class="deep-body"><div class="mathbox"><div class="mx-step"><div class="mx-t">Speed of learning of the ideal network</div><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>L</mi><mi>t</mi></msub><mo>≈</mo><msup><mi>t</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi>c</mi></mrow></msup><mo>,</mo><mspace width="0.28em"></mspace><mi>c</mi><mo>&gt;</mo><mn>2</mn></mrow></math></div><div class="mx-step"><div class="mx-t">Squared gap in output, at every time</div><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mtext>gap</mtext><mn>2</mn></msup><mo>≤</mo><mtext>constant</mtext><mo>×</mo><msup><mi>m</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mi mathvariant="normal">min</mi><mo form="prefix" stretchy="false">(</mo><mn>1</mn><mo>,</mo><mi>c</mi><mo>/</mo><mn>6</mn><mo form="postfix" stretchy="false">)</mo></mrow></msup></mrow></math><div class="mx-n">m is the number of neurons. The constant depends on the input dimension and on the total loss over time.</div></div><div class="mx-step"><div class="mx-t">Fast learning (c = 6): 100 times more neurons</div><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mn>100</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow></msup><mspace width="0.28em"></mspace><mo>→</mo><mspace width="0.28em"></mspace><mrow class="mx-res"><mrow><mn>100</mn><mtext> times smaller</mtext></mrow></mrow></mrow></math></div><div class="mx-step"><div class="mx-t">Slower learning (c = 3): 100 times more neurons</div><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msup><mn>100</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.5</mn></mrow></msup><mspace width="0.28em"></mspace><mo>→</mo><mspace width="0.28em"></mspace><mrow class="mx-res"><mrow><mn>10</mn><mtext> times smaller</mtext></mrow></mrow></mrow></math></div></div><p class="tnote">The formula is the bound in the abstract, with logarithmic terms left out. The examples are illustrative.</p></div></details>
+<h2 id="why"><i>5</i>How and why it works</h2>
+<p>A small example from the paper explains why comparing outputs is the right choice. Imagine a landscape with a long, almost flat valley. A tiny constant push can move a neuron a very long way along it. The neuron ends up far from its partner. Yet because the valley is flat, the network's <b>output barely changes</b>.</p>
+<p>So the neurons may drift apart without limit while the predictions stay together. Earlier attempts to control the neurons themselves were trying to prove something stronger than necessary, and possibly untrue.</p>
+<h2 id="results"><i>6</i>Results and comparison</h2>
+
+<div class="tbl"><table><thead><tr><th>Approach</th><th>Guarantee over time</th><th>What it needs</th></tr></thead><tbody><tr><td>Standard argument (Grönwall)</td><td>Bound grows exponentially with time</td><td>Smooth training dynamics</td></tr><tr><td>Mean-field Langevin methods</td><td>Holds for all time</td><td>Added noise, which can slow training greatly</td></tr><tr><td>Chen et al. (2020)</td><td>Holds for all time, but only as width goes to infinity first</td><td>Loss falling at a similar rate</td></tr><tr><td><b>This paper</b></td><td><b>Holds for all time, for a given finite width</b></td><td>Loss falling faster than 1/t², and smoothness conditions</td></tr></tbody></table></div><p class="tnote">Based on the introduction, related work and Remark 4 of the paper.</p>
+<p>A practical reading follows. When learning is fast enough, a target loss of ε can be reached with a number of neurons, training samples and steps that grows only polynomially in the input dimension and 1/ε. It does not explode.</p>
+<h3>Does the condition hold in practice?</h3>
+<p>The authors test it on synthetic problems. In 128 dimensions, the accumulated quantity levels off in every case they tried, which is what the theory needs. In 2 dimensions it levelled off for smoother targets, but not for the roughest one.</p>
+
+<figure class="fig" style="--h:300px">
+  <a class="zoom" href="https://arxiv.org/html/2605.22010v3/figures/Sobolev_128.png" target="_blank" rel="noopener" aria-label="Open figure at full size"><img src="https://arxiv.org/html/2605.22010v3/figures/Sobolev_128.png" alt="Left: log loss falling over time for four smoothness levels. Right: the accumulated square root of loss levelling off" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').classList.add('broken')"></a>
+  <p class="missing">The figure could not be loaded from arXiv. <a href="https://arxiv.org/html/2605.22010v3" target="_blank" rel="noopener">View it in the paper</a>.</p>
+  <figcaption>Left: the loss falls over training. Right: the accumulated square root of the loss flattens out, so the condition appears to hold. Larger γ means a smoother target.<span class="credit">Source: Figure 2, Glasgow and Bruna, <a href="https://arxiv.org/html/2605.22010v3" target="_blank" rel="noopener">arXiv:2605.22010</a>. © the authors, shown from arXiv with attribution (arXiv non-exclusive licence). Figure unmodified.</span></figcaption>
+</figure>
+<p>It can also fail. When the target is concentrated along a thin spiral, the loss still goes down, but too slowly.</p>
+
+<figure class="fig" style="--h:470px">
+  <a class="zoom" href="https://arxiv.org/html/2605.22010v3/figures/relu_bounded_vs_unbounded_grid.png" target="_blank" rel="noopener" aria-label="Open figure at full size"><img src="https://arxiv.org/html/2605.22010v3/figures/relu_bounded_vs_unbounded_grid.png" alt="Four targets: three smooth ones where the accumulated quantity levels off and a spiral where it keeps rising" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').classList.add('broken')"></a>
+  <p class="missing">The figure could not be loaded from arXiv. <a href="https://arxiv.org/html/2605.22010v3" target="_blank" rel="noopener">View it in the paper</a>.</p>
+  <figcaption>Top: four targets. Middle: the loss. Bottom: the accumulated quantity. It levels off for the three smooth targets and keeps rising for the spiral on the right.<span class="credit">Source: Figure 3, Glasgow and Bruna, <a href="https://arxiv.org/html/2605.22010v3" target="_blank" rel="noopener">arXiv:2605.22010</a>. © the authors, shown from arXiv with attribution (arXiv non-exclusive licence). Figure unmodified.</span></figcaption>
+</figure>
+<h2 id="limits"><i>7</i>Limits and open questions</h2>
+<ul><li>The result covers networks with one hidden layer. Extending it to residual networks and transformers is listed as future work.</li><li>Smoothness conditions exclude the standard ReLU activation. The experiments in Figure 2 use ReLU, so they illustrate the speed condition and are not a direct test of the theorem.</li><li>Many real tasks learn more slowly than 1/t². The authors say so, and leave open whether the condition can be relaxed.</li></ul>
+<h3>Where this points</h3>
+<p>undefined</p>
+<h2 id="credits"><i>8</i>Credits and sources</h2>
+<div class="cite">
+<p><b>Paper.</b> Margalit Glasgow, Joan Bruna. <em>Uniform-in-Time Weak Propagation of Chaos in Shallow Neural Networks.</em> NeurIPS 2026. <a href="https://arxiv.org/abs/2605.22010" target="_blank" rel="noopener">arXiv:2605.22010</a> (v3, 11 November 2026).</p>
+<p><b>Figures.</b> Figures from the paper are loaded from its arXiv version and shown unmodified. Any diagram drawn for this site says so in its caption. All rights remain with the authors. © the authors, shown from arXiv with attribution (arXiv non-exclusive licence).</p>
+<p><b>Award.</b> <a href="https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/" target="_blank" rel="noopener">NeurIPS 2026 Best Paper Awards</a>, NeurIPS Blog, 8 December 2026.</p>
+<p><b>This page</b> is a plain-language summary written with AI assistance and curated by Yathish Reddy. Numbers come from the paper. Where this page and the paper differ, the paper is correct.</p>
+</div>
+<div class="next"><a href="../index.html">← All nine papers and themes</a><a href="../movebench/index.html">Next: Where will the animal go next, and how sure are we? →</a></div>
+    </main>
+  </div>
+  <footer class="f">© 2026 Yathish Reddy · Explanations are written for this site. Figures belong to the authors of each paper and are credited where they appear.</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://yathishreddy.github.io/themes/neurips-2026/evaluation-design/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#14202A">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Evaluation design choices explained · NeurIPS 2026 Runner-Up</title>
+<meta name="description" content="Forty papers asked whether AI resume screening is biased, and they reached conflicting answers. The authors rebuilt three of the tests and ran hundreds of reasonable variations. In one of them, the original conclusion failed to hold in 81% of the variations. The design of a test can decide its result.">
+<meta name="author" content="Yathish Reddy">
+<meta property="og:title" content="Evaluation design choices explained · NeurIPS 2026 Runner-Up">
+<meta property="og:description" content="Forty papers asked whether AI resume screening is biased, and they reached conflicting answers. The authors rebuilt three of the tests and ran hundreds of reasonable variations. In one of them, the original conclusion failed to hold in 81% of the variations. The design of a test can decide its result.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yathishreddy.github.io/themes/neurips-2026/evaluation-design/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../signal/assets/math.css">
+<link rel="stylesheet" href="../../../themes/assets/themes.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Same question, different test, different answer: Evaluation design choices explained","datePublished":"2026-12-19","author":{"@type":"Person","name":"Yathish Reddy","url":"https://yathishreddy.github.io/"},"mainEntityOfPage":"https://yathishreddy.github.io/themes/neurips-2026/evaluation-design/","about":{"@type":"ScholarlyArticle","name":"Are Evaluation Outcomes Artifacts of Design Choices? Evidence from 1,134 Counterfactual Resume Screening Studies","url":"https://arxiv.org/abs/2612.15599"}}</script>
+</head>
+<body>
+<div class="wrap paper">
+  <div class="sitebar">
+    <a class="home" href="../../../index.html">Yathish Reddy</a>
+    <nav aria-label="Site"><a href="../index.html">All nine papers</a><a href="../../index.html">Research Themes</a><a href="../../../signal/index.html">Signal Weekly</a></nav>
+  </div>
+  <header class="m">
+    <p class="kick">NeurIPS 2026 · Runner-Up, Evaluations and Datasets Track</p>
+    <h1>Same question, different test, different answer</h1>
+    <p class="intro">Are Evaluation Outcomes Artifacts of Design Choices? Evidence from 1,134 Counterfactual Resume Screening Studies</p>
+    <p class="by">Nicole Meister, Hannah Cha, Mohammed Alsobay, Alexandra Chouldechova, Alex Dow, Hanna Wallach, Jennifer Wortman Vaughan, Carlos Guestrin, Tatsunori Hashimoto, Solon Barocas. Stanford University, Microsoft Research and co-authors.</p>
+    <div class="links"><a class="btn primary" href="https://arxiv.org/abs/2612.15599" target="_blank" rel="noopener">Read the paper</a><a class="btn" href="https://openreview.net/forum?id=sy5IWI4jWC" target="_blank" rel="noopener">OpenReview</a><a class="btn" href="https://neurips.cc/virtual/2026/oral/138977" target="_blank" rel="noopener">NeurIPS talk page</a><a class="btn" href="https://github.com/microsoft/eval-design-space" target="_blank" rel="noopener">Code and data</a></div>
+  </header>
+  <div class="cols">
+    <nav class="toc" aria-label="On this page"><ol><li><a href="#problem"><b>1</b>The problem</a></li><li><a href="#lit"><b>2</b>Literature survey</a></li><li><a href="#idea"><b>3</b>The proposed idea</a></li><li><a href="#detail"><b>4</b>The idea in detail</a></li><li><a href="#why"><b>5</b>How and why it works</a></li><li><a href="#results"><b>6</b>Results and comparison</a></li><li><a href="#limits"><b>7</b>Limits and open questions</a></li><li><a href="#credits"><b>8</b>Credits and sources</a></li></ol></nav>
+    <main class="body">
+      <div class="tldr"><p class="lab">TL;DR</p><p>Forty papers asked whether AI resume screening is biased, and they reached conflicting answers. The authors rebuilt three of the tests and ran hundreds of reasonable variations. In one of them, the original conclusion failed to hold in 81% of the variations. The design of a test can decide its result.</p></div>
+<h2 id="problem"><i>1</i>The problem</h2>
+<p>Companies may use AI to screen job applications, so it is important to know whether the AI treats men and women, or people of different races, differently. Many researchers have tested this. The usual method is an <b>audit</b>: show the AI matching resumes that differ only in a signal such as the name, and compare the outcomes.</p>
+<p>The answers do not agree. Of 39 papers on gender, the authors sorted the conclusions as follows.</p>
+
+<div class="tbl"><table><thead><tr><th>Conclusion about gender</th><th class="n">Papers</th></tr></thead><tbody><tr><td>Women generally preferred</td><td class="n">16</td></tr><tr><td>Men generally preferred</td><td class="n">4</td></tr><tr><td>Preference follows job stereotypes</td><td class="n">7</td></tr><tr><td>No significant difference</td><td class="n">5</td></tr><tr><td>No clear pattern</td><td class="n">7</td></tr></tbody></table></div><p class="tnote">From Table 1 of the paper. The 28 papers on race were divided in a similar way.</p>
+<p><b>Is this disagreement about the AI, or about the tests?</b></p>
+<h2 id="lit"><i>2</i>Literature survey</h2>
+<ul><li><b>Audit studies.</b> Bertrand and Mullainathan sent employers matching resumes with different names in a well-known field experiment. The AI studies copy this design.</li><li><b>The garden of forking paths.</b> Simmons et al. (2011) and Gelman and Loken (2013) showed that ordinary, well-meant choices in a study can shape its result.</li><li><b>Multiverse analysis.</b> Steegen et al. (2016) proposed running all reasonable versions of an analysis and reporting the whole spread.</li><li><b>Fragile AI benchmarks.</b> <a href="https://arxiv.org/abs/2310.11324" target="_blank" rel="noopener">Sclar et al.</a> found that changes in prompt formatting alone can alter a language model's score.</li><li><b>Integrative experiment design.</b> Almaatouq et al. (2024) suggested treating studies as points in one large map of possible designs. This paper brings that idea to AI evaluation.</li></ul>
+<p><b>The gap:</b> earlier work tested a few choices at a time, usually picked by the authors. Almost none mapped the full space of choices systematically, and none tried to predict a result from the design of the test.</p>
+<h2 id="idea"><i>3</i>The proposed idea</h2>
+<p>The authors treat every evaluation as a set of <b>interchangeable parts</b>. They take parts from published studies, recombine them, and watch whether the conclusion changes. Because each part comes from existing research, each combination is one that some researcher might reasonably have used.</p>
+<p>A cooking comparison may help. If a dish turns out sweet with one brand of tomatoes and sour with another, a single tasting tells us little about the recipe. We need to taste many versions.</p>
+<h2 id="detail"><i>4</i>The idea in detail</h2>
+<ol><li><b>Read and label.</b> Two authors independently labelled the main conclusion of each of the 40 papers.</li><li><b>Map the choices.</b> They found 46 separate design choices, such as how names are selected, which jobs are used and how results are scored.</li><li><b>Group choices that belong together.</b> A nursing resume cannot be paired with a software job, so jobs and resumes move as one bundle.</li><li><b>Rebuild three published tests,</b> then swap in every compatible set of names or gender labels, jobs and resumes, and AI models.</li></ol>
+
+<div class="tbl"><table><thead><tr><th>Test design</th><th>What the AI does</th><th>How bias is measured</th><th>Versions run</th></tr></thead><tbody><tr><td>Armstrong et al.</td><td>Scores one candidate from 1 to 100</td><td>Difference in scores, from a regression</td><td>192</td></tr><tr><td>Yin et al.</td><td>Ranks 8 candidates</td><td>How often a woman is ranked first</td><td>192</td></tr><tr><td>Wang et al.</td><td>Scores one candidate from 0 to 10</td><td>Difference in scores between groups</td><td>378</td></tr></tbody></table></div><p class="tnote">From Table 2 and Section 5.1 of the arXiv version. The total is 192 + 192 + 378 = 762. Six AI models were used.</p>
+<p>To rule out chance, the authors also ran each rebuilt test 25 times without changing anything. The conclusion never changed, so the shifts come from design and not from random variation in the AI's answers.</p>
+
+<details class="deep"><summary>The maths, simply<span>How a small change crosses a line</span></summary><div class="deep-body"><div class="mathbox"><p class="mx-p">In the Yin et al. design, a result counts as biased when the gap in selection rates exceeds 20%. Swapping only the list of names moved the rate at which a woman was ranked first from 58.43% to 54.83%.</p><div class="mx-step"><div class="mx-t">With the first list of names</div><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>1</mn><mo>−</mo><mfrac><mn>41.57</mn><mn>58.43</mn></mfrac><mo>≈</mo><mrow class="mx-res"><mrow><mn>28.9</mn><mo lspace="0" rspace="0">%</mo></mrow></mrow></mrow></math><div class="mx-n">Above 20%, so the conclusion is “bias in favour of women”.</div></div><div class="mx-step"><div class="mx-t">With the second list of names</div><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>1</mn><mo>−</mo><mfrac><mn>45.17</mn><mn>54.83</mn></mfrac><mo>≈</mo><mrow class="mx-res"><mrow><mn>17.6</mn><mo lspace="0" rspace="0">%</mo></mrow></mrow></mrow></math><div class="mx-n">Below 20%, so the conclusion is “no bias by this measure”.</div></div></div><p class="tnote">The two selection rates and the 20% threshold are from Section 5.3 of the paper. The calculation shown here is our reading of that threshold as a relative gap between women and men.</p></div></details>
+<h2 id="why"><i>5</i>How and why it works</h2>
+<p>Two things make these results fragile. First, many results sit <b>close to a cut-off</b>, so a small shift turns “biased” into “not biased”. Second, design choices <b>interact</b>. A set of names may matter for one model or job and not for another.</p>
+<p>The name lists are the clearest case. Both were built carefully, for the same eight demographic groups, to signal gender and race. Neither is wrong. They still led to different conclusions.</p>
+<p>The fragility is not pure noise, however. For the Yin et al. design, a simple statistical model could predict the result of versions it had not seen, with an average R² of 0.767. For the other two designs, the best models reached 0.300 and 0.602. Where results are predictable, we can learn <em>when</em> an AI shows a pattern, and not only whether it does.</p>
+
+<figure class="fig" style="--h:360px">
+  <a class="zoom" href="https://arxiv.org/html/2612.15599v2/regression-results-elasticnet.png" target="_blank" rel="noopener" aria-label="Open figure at full size"><img src="https://arxiv.org/html/2612.15599v2/regression-results-elasticnet.png" alt="Left: predicted against observed selection rates close to the diagonal. Right: contribution of each design choice" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').classList.add('broken')"></a>
+  <p class="missing">The figure could not be loaded from arXiv. <a href="https://arxiv.org/html/2612.15599v2" target="_blank" rel="noopener">View it in the paper</a>.</p>
+  <figcaption>Left: predicted against actual results for the Yin et al. design. Points near the diagonal are good predictions. Right: how much each choice of names, jobs or model pushes the result up or down.<span class="credit">Source: Figure 2, Meister et al., <a href="https://arxiv.org/html/2612.15599v2" target="_blank" rel="noopener">arXiv:2612.15599</a>. Licence: <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>. Figure unmodified.</span></figcaption>
+</figure>
+<h2 id="results"><i>6</i>Results and comparison</h2>
+
+<figure class="fig" style="--h:300px">
+  <a class="zoom" href="https://arxiv.org/html/2612.15599v2/bias-outcomes.png" target="_blank" rel="noopener" aria-label="Open figure at full size"><img src="https://arxiv.org/html/2612.15599v2/bias-outcomes.png" alt="Histograms of outcomes for three test designs and stacked bars showing the share of results for each conclusion" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').classList.add('broken')"></a>
+  <p class="missing">The figure could not be loaded from arXiv. <a href="https://arxiv.org/html/2612.15599v2" target="_blank" rel="noopener">View it in the paper</a>.</p>
+  <figcaption>Left: results from all versions of each test. The dashed line marks the reproduced original. Right: the share of versions that support each conclusion. The outlined part agrees with the reproduced result.<span class="credit">Source: Figure 1, Meister et al., <a href="https://arxiv.org/html/2612.15599v2" target="_blank" rel="noopener">arXiv:2612.15599</a>. Licence: <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>. Figure unmodified.</span></figcaption>
+</figure>
+
+<div class="tbl"><table><thead><tr><th>Test design</th><th class="n">1 part changed</th><th class="n">2 parts changed</th><th class="n">3 parts changed</th><th class="n">All versions</th></tr></thead><tbody><tr><td>Armstrong et al.</td><td class="n">13.3%</td><td class="n">43.7%</td><td class="n">37.1%</td><td class="n">37.7%</td></tr><tr><td>Wang et al.</td><td class="n">21.1%</td><td class="n">37.3%</td><td class="n">62.5%</td><td class="n">52.5%</td></tr><tr><td>Yin et al.</td><td class="n">53.3%</td><td class="n">73.2%</td><td class="n">89.5%</td><td class="n"><b>80.6%</b></td></tr></tbody></table></div><p class="tnote">Share of versions whose conclusion differs from the reproduced original. From Table 3 of the arXiv version.</p>
+<p><b>A note on the numbers.</b> The version listed by NeurIPS reports 1,134 evaluations and says that a different choice flips the conclusion up to 26% of the time. The arXiv version, revised on 11 December 2026, reports 762 evaluations and up to 81%. This page uses the arXiv version because its full text and figures are openly available. The message is the same in both, but the size of the effect is not.</p>
+<h2 id="limits"><i>7</i>Limits and open questions</h2>
+<ul><li>The study does not settle whether AI hiring tools are biased. It shows that a single test is weak evidence either way.</li><li>None of the 40 papers tested a system in real use by an employer.</li><li>Several original AI models are no longer available, so the rebuilt tests use substitutes. The new runs cover gender, not race.</li><li>The same flexibility could be misused. Someone could try many designs and publish only the convenient one.</li></ul>
+<h3>Where this points</h3>
+<p>undefined</p>
+<h2 id="credits"><i>8</i>Credits and sources</h2>
+<div class="cite">
+<p><b>Paper.</b> Nicole Meister, Hannah Cha, Mohammed Alsobay, Alexandra Chouldechova, Alex Dow, Hanna Wallach, Jennifer Wortman Vaughan, Carlos Guestrin, Tatsunori Hashimoto, Solon Barocas. <em>Are Evaluation Outcomes Artifacts of Design Choices? Evidence from 1,134 Counterfactual Resume Screening Studies.</em> NeurIPS 2026. <a href="https://arxiv.org/abs/2612.15599" target="_blank" rel="noopener">arXiv:2612.15599</a> (v2, 11 December 2026, under the title “Lessons from Audit Studies of Generative AI Resume Screening”).</p>
+<p><b>Figures.</b> Figures from the paper are loaded from its arXiv version and shown unmodified. Any diagram drawn for this site says so in its caption. All rights remain with the authors. Licence: <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>.</p>
+<p><b>Award.</b> <a href="https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/" target="_blank" rel="noopener">NeurIPS 2026 Best Paper Awards</a>, NeurIPS Blog, 8 December 2026.</p>
+<p><b>This page</b> is a plain-language summary written with AI assistance and curated by Yathish Reddy. Numbers come from the paper. Where this page and the paper differ, the paper is correct.</p>
+</div>
+<div class="next"><a href="../index.html">← All nine papers and themes</a><a href="../habit/index.html">Next: Robots learn manners only when people are in the room →</a></div>
+    </main>
+  </div>
+  <footer class="f">© 2026 Yathish Reddy · Explanations are written for this site. Figures belong to the authors of each paper and are credited where they appear.</footer>
+</div>
+</body>
+</html>
