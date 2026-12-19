@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://yathishreddy.github.io/signal/2026-12-19/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#14202A">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Signal Weekly 13</title>
+<meta name="description" content="Signal Weekly, Issue 13 (13 – 19 Dec 2026): 18 AI research picks across LLMs, vision, agents, on-device inference, small models and infrastructure, each with a summary, key chart, results and a technical deep dive.">
+<meta property="og:title" content="Signal Weekly · Issue 13">
+<meta property="og:description" content="Agents stop waiting: 18 AI picks from 13 – 19 Dec 2026, from one-line summaries to technical deep dives.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yathishreddy.github.io/signal/2026-12-19/">
+<link rel="alternate" type="application/rss+xml" title="Signal Weekly" href="../../feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/lineage.css">
+<link rel="stylesheet" href="../assets/math.css">
+<style>
+:root{
+  --bg:#F2F4F6; --surface:#FFFFFF; --surface-2:#E8ECF0; --ink:#15202B; --muted:#586674; --line:#D5DCE3;
+  --accent:#1F5FAD; --fig-bg:#FFFFFF;
+  --c-llm:#4B4FC4; --c-vision:#B06A12; --c-agent:#0D7F7A; --c-device:#3C7D2A; --c-infra:#A8394F; --c-slm:#8A3F8F;
+  --shadow:0 1px 2px rgba(21,32,43,.06),0 6px 20px rgba(21,32,43,.06);
+  --serif:"Literata",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0E141A; --surface:#161E26; --surface-2:#1E2831; --ink:#E4EAF0; --muted:#98A6B3; --line:#2A3641;
+    --accent:#7FB0F0; --fig-bg:#F4F6F8;
+    --c-llm:#9A9EF5; --c-vision:#E3A55A; --c-agent:#4FC7C0; --c-device:#86C66F; --c-infra:#EE8499; --c-slm:#DE9AE3;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0E141A; --surface:#161E26; --surface-2:#1E2831; --ink:#E4EAF0; --muted:#98A6B3; --line:#2A3641;
+  --accent:#7FB0F0; --fig-bg:#F4F6F8;
+  --c-llm:#9A9EF5; --c-vision:#E3A55A; --c-agent:#4FC7C0; --c-device:#86C66F; --c-infra:#EE8499; --c-slm:#DE9AE3;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;padding-inline:16px;padding-block:0 48px}
+.wrap{max-width:1180px;margin:0 auto}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+/* site bar */
+.sitebar{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;padding-block:14px;border-bottom:1px solid var(--line);font-size:14px}
+.sitebar a{text-decoration:none}
+.sitebar .home{font-family:var(--serif);font-weight:700;color:var(--ink);font-size:16px}
+.sitebar nav{display:flex;gap:16px;flex-wrap:wrap}
+.sitebar nav a{color:var(--muted)}
+.sitebar nav a:hover{color:var(--ink)}
+
+/* masthead */
+.mast{display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:end;padding-block:28px 18px;border-bottom:2px solid var(--ink)}
+.mast h1{font-family:var(--serif);font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1;margin:0;letter-spacing:-.01em}
+.mast .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.issue{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:right;line-height:1.7}
+.issue b{color:var(--ink);font-weight:500}
+.lede{font-family:var(--serif);font-size:18px;line-height:1.5;max-width:70ch;margin:18px 0 18px;text-wrap:pretty}
+@media (max-width:620px){.mast{grid-template-columns:1fr}.issue{text-align:left}}
+
+/* week at a glance */
+.glance{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px 6px;margin-bottom:6px}
+.glance h2{font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.glance ul{list-style:none;margin:0;padding:0}
+.glance li{border-top:1px solid var(--line)}
+.glance li:first-child{border-top:0}
+.glance a{display:grid;grid-template-columns:190px minmax(0,1fr);gap:4px 16px;padding-block:10px;text-decoration:none;color:var(--ink)}
+.glance a:hover .g-line{text-decoration:underline;text-underline-offset:3px}
+.glance .g-col{font:500 13px/1.4 var(--sans);color:var(--c);display:flex;gap:8px;align-items:center}
+.glance .g-col i{width:8px;height:8px;border-radius:50%;background:var(--c);flex-shrink:0}
+.glance .g-line{font-size:14.5px}
+@media (max-width:640px){.glance a{grid-template-columns:1fr}}
+
+/* how to read */
+.levels{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);padding-block:12px 2px}
+.levels b{font:500 11px/1 var(--mono);color:var(--ink);background:var(--surface-2);padding:3px 6px;border-radius:3px;margin-right:6px}
+
+/* filter bar */
+.filters{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:8px;flex-wrap:wrap;padding-block:14px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.chip{font:500 13px/1 var(--sans);border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 12px;border-radius:999px;cursor:pointer;display:inline-flex;gap:7px;align-items:center}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* sections */
+section.col{padding-block:22px 6px;scroll-margin-top:70px}
+.col-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.col-head h2{font-family:var(--serif);font-size:24px;margin:0;font-weight:600;text-wrap:balance}
+.col-head .tag{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--c);border:1px solid var(--c);padding:4px 7px;border-radius:3px}
+.col-head p{margin:0;color:var(--muted);font-size:14px;flex-basis:100%}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.grid{grid-template-columns:1fr}}
+
+/* cards: level 1 */
+.card{all:unset;box-sizing:border-box;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s ease,box-shadow .15s ease}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.thumb{aspect-ratio:16/9;max-width:100%;background:var(--fig-bg);border-bottom:3px solid var(--c);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:contain;padding:6px;display:block}
+.thumb.chart-thumb{background:var(--surface-2);padding:14px 16px}
+.thumb.chart-thumb svg{width:100%;height:100%}
+.thumb.stat-only{background:var(--surface-2);flex-direction:column;gap:6px;padding:12px;text-align:center}
+.thumb.stat-only b{font:500 clamp(24px,3vw,32px)/1.1 var(--mono);color:var(--c);font-variant-numeric:tabular-nums}
+.thumb.stat-only span{font-size:12.5px;color:var(--muted);max-width:26ch}
+.c-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{display:flex;justify-content:space-between;gap:8px;font:12px/1.3 var(--mono);color:var(--muted)}
+.card h3{font-family:var(--serif);font-size:18px;line-height:1.28;margin:0;font-weight:600;text-wrap:balance}
+.card .tldr{margin:0;font-size:14px;color:var(--ink)}
+.card .tldr b{font:600 10.5px/1 var(--mono);letter-spacing:.06em;color:var(--c);margin-right:6px}
+.c-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.c-foot .s b{font:500 15px/1 var(--mono);color:var(--c);font-variant-numeric:tabular-nums;margin-right:6px}
+.c-foot .s span{font-size:12px;color:var(--muted)}
+.c-foot .more{font:500 12px/1 var(--sans);color:var(--accent);white-space:nowrap}
+
+/* also strip */
+.also{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.also h2{font:600 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px;color:var(--muted)}
+.also ul{margin:0;padding-left:18px;display:grid;gap:8px}
+.also li a{text-underline-offset:3px;display:inline-block;padding-block:2px}
+
+
+.foot{margin-top:36px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px;display:grid;gap:6px}
+
+/* dialog: level 2 and 3 */
+dialog{border:none;padding:0;background:var(--surface);color:var(--ink);border-radius:10px;width:min(880px,calc(100vw - 20px));max-height:calc(100vh - 28px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,15,20,.55)}
+.d-inner{padding:22px 26px 28px;overflow:auto;max-height:calc(100vh - 28px);border-top:4px solid var(--c)}
+@media (max-width:560px){.d-inner{padding:18px 16px 22px}}
+.d-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.d-top h2{font-family:var(--serif);font-size:25px;line-height:1.2;margin:4px 0 0;text-wrap:balance}
+.close{all:unset;cursor:pointer;font:500 13px/1 var(--mono);padding:8px 10px;border:1px solid var(--line);border-radius:4px;color:var(--muted);flex-shrink:0}
+.d-meta{font:12px/1.4 var(--mono);color:var(--muted)}
+.d-tldr{font-family:var(--serif);font-size:18px;line-height:1.5;margin:14px 0 0;max-width:70ch}
+.d-body h4{font:600 11.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--c);margin:22px 0 8px}
+.d-body p{margin:0 0 10px;max-width:70ch}
+.d-body ol{margin:0;padding-left:20px;display:grid;gap:6px;max-width:68ch}
+figure.fig{margin:18px 0 0;background:var(--fig-bg);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+figure.fig img{display:block;width:100%;max-height:420px;object-fit:contain;padding:10px}
+figure.fig figcaption{background:var(--surface);border-top:1px solid var(--line);padding:9px 12px;font-size:13px;color:var(--muted)}
+figure.fig figcaption a{white-space:nowrap}
+figure.fig .missing{display:none;padding:22px 14px;text-align:center;font-size:14px;color:#41505C}
+figure.fig.broken img{display:none}
+figure.fig.broken .missing{display:block}
+figure.chart{margin:18px 0 0;background:var(--surface-2);border-radius:6px;padding:14px 16px 10px}
+figure.chart figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+figure.chart .ct{font:600 13px/1.3 var(--sans);margin:0 0 8px}
+figure.chart svg{display:block;width:100%;height:auto}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--muted);margin:0 0 6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.tbl{overflow-x:auto;margin-top:6px;border:1px solid var(--line);border-radius:6px}
+.tbl table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:420px}
+.tbl th,.tbl td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font:600 11.5px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:var(--surface-2)}
+.tbl td.n,.tbl th.n{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:13px;white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tr.hl td{background:color-mix(in srgb,var(--c) 12%,transparent);font-weight:600}
+.tnote{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media (max-width:640px){.two{grid-template-columns:1fr}}
+.caveat{border-left:3px solid var(--line);padding-left:12px;color:var(--muted);font-size:14px;max-width:68ch}
+details.deep{margin-top:24px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+details.deep > summary{cursor:pointer;list-style:none;padding:14px 16px;font:600 14px/1.3 var(--sans);display:flex;justify-content:space-between;gap:10px;align-items:center}
+details.deep > summary::-webkit-details-marker{display:none}
+details.deep > summary span{font:400 12.5px/1.3 var(--sans);color:var(--muted)}
+details.deep > summary::after{content:"+";font:500 18px/1 var(--mono);color:var(--c)}
+details.deep[open] > summary::after{content:"−"}
+details.deep .deep-body{padding:0 16px 18px;border-top:1px solid var(--line)}
+.mathbox{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:12px 14px;font-size:14px;max-width:70ch}
+.mathbox code{font-family:var(--mono);font-size:13px}
+.builds{display:flex;flex-wrap:wrap;gap:8px}
+.builds a{font:500 12.5px/1 var(--sans);text-decoration:none;border:1px solid var(--line);padding:7px 10px;border-radius:999px;color:var(--ink);background:var(--surface)}
+.links{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+
+/* touch targets */
+.sitebar nav a{padding-block:10px;display:inline-block}
+.links a{display:inline-block;padding-block:6px}
+/* tables: keep first column readable, compact on phones */
+.tbl td:first-child,.tbl th:first-child{min-width:130px}
+/* dialog: full screen sheet on phones */
+@media (max-width:560px){
+  dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
+  .d-inner{max-height:100dvh;height:100%;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+  .d-top h2{font-size:21px}
+  .d-tldr{font-size:16.5px}
+  .tbl table{font-size:12.5px;min-width:360px}
+  .tbl th,.tbl td{padding:7px 8px}
+  details.deep > summary span{display:none}
+  figure.fig img{max-height:300px}
+}
+/* tablet: two card columns already; widen dialog */
+@media (min-width:561px) and (max-width:1024px){ dialog{width:calc(100vw - 48px)} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="sitebar">
+    <a class="home" href="../../index.html">Yathish Reddy</a>
+    <nav aria-label="Site"><a href="../index.html">All issues</a><a href="../subscribe/index.html">Subscribe</a></nav>
+  </div>
+  <header class="mast">
+    <div>
+      <p class="kicker">An AI research digest curated by Yathish Reddy</p>
+      <h1>Signal Weekly</h1>
+    </div>
+    <div class="issue"><b>Issue 13</b><br>13 – 19 Dec 2026<br>18 picks · 6 columns</div>
+  </header>
+  <p class="lede">This week, waiting became the thing to remove. OpenAI's Skydive controls a Mac from a live video stream instead of screenshots and, by the company's figures, cuts a desktop task from about 11 minutes to 2; BlinkAgent, from three Korean universities, chooses a tap on a phone in 2.05 seconds without writing it out as text; Google's LiteRT decodes a 26B Gemma 4 model at 160 tokens per second on a gaming GPU; and the University of Washington's CoKV shortens the longest waits for coding agents by up to five times. Among models, Gemini Helium ties Claude Opus 5.5 on an independent index at about a third of the cost per task, Mistral previews two open-weight models pre-trained with NVIDIA, and Meta's Muse Glimmer 1.5 puts an Apache 2.0 coding agent on one consumer graphics card. Two studies add caution: extra loops in looped language models mostly polish a guess they already hold, and adding agents to a group can drown out the one fact that matters. Among small models, WorldSeek fits text and image search into 196 MB, and Gradium's Phonon speaks from an 11.5 MB download.</p>
+
+  <section class="glance" aria-label="The week at a glance">
+    <h2>The week at a glance</h2>
+    <ul id="glance"></ul>
+  </section>
+  <div class="levels" aria-label="How to read this issue"><span><b>1</b>Card: a one-line summary</span><span><b>2</b>Open: key figure, results and why it matters</span><span><b>3</b>Deep dive: method, worked maths and prior work</span></div>
+
+  <nav class="filters" id="filters" aria-label="Filter columns"></nav>
+  <main id="columns"></main>
+
+  <aside class="also">
+    <h2>Also shipped this week</h2>
+    <ul>
+      <li><b><a href="https://api-docs.deepseek.com/news/news261214/" target="_blank" rel="noopener">DeepSeek-V4.1-Flash-1214 ↗</a></b> (DeepSeek, 14 Dec): An update to DeepSeek's open-weight Flash model that issues several tool calls in parallel and adds a computer-use agent, with API calls unchanged. Weights are on Hugging Face and ModelScope. DeepSeek says parallel calls shorten whole tasks at a comparable output length.</li>
+      <li><b><a href="https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/" target="_blank" rel="noopener">Muse Image 2 and Muse Video 2 ↗</a></b> (Meta, 16 Dec): New image and video generators for Meta's apps and for developers through the Meta Model API. Muse Video 2 makes clips of up to 30 seconds with synchronised sound, and images carry an invisible watermark.</li>
+      <li><b><a href="https://arxiv.org/abs/2612.29160" target="_blank" rel="noopener">ESPA ↗</a></b> (Peking University and others, 17 Dec): A private assistant that spreads model weights across GPU memory, RAM and storage. The authors report running a 1.6T-parameter model on a laptop with a 24 GB GPU and a 748B model on a phone with 12 GB of memory, with bit-exact results; code is public.</li>
+      <li><b><a href="https://arxiv.org/abs/2612.24460" target="_blank" rel="noopener">One-core multilingual speech ↗</a></b> (University of Belgrade and Factory Group, 15 Dec): A 4.6M-parameter text-to-speech model that covers eight languages with a mean word error rate of 2.4% and runs 16 to 69 times faster than real time on one processor core, according to the authors.</li>
+      <li><b><a href="https://huggingface.co/blog/TMK-AI/introducing-slm4all-v1-a-135m-parameter-open-weigh" target="_blank" rel="noopener">SLM4ALL-v1 ↗</a></b> (TMK-AI, 14 Dec): A 134.5M-parameter Apache 2.0 language model in a 257 MB file with an 8,192-token context, meant for light local tasks. The announcement gives estimated speeds but no accuracy results.</li>
+    </ul>
+  </aside>
+
+  <section class="lineage" id="lineage" aria-label="Where these ideas come from"></section>
+
+  <footer class="foot">
+    <div><b>Sources scanned for this issue:</b> arXiv, Hugging Face papers, models and blog, GitHub repositories, vendor announcements, newsletters and news coverage, and public release trackers. Charts drawn on this page use only numbers stated in those sources, and charts reproduced from a source carry a note that their numbers are the authors' or vendor's own.</div>
+    <div>Charts are drawn from numbers published in the original papers, blogs and repositories, with a link to each source. Most numbers are reported by the vendors or authors themselves, and each item says so. A benchmark result should be treated as a claim until it is independently reproduced.</div>
+    <div><a href="../index.html">← All issues</a> · <a href="../../index.html">About Yathish</a></div>
+  </footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="d-title"><div class="d-inner" id="d-inner"></div></dialog>
+
+<script src="../assets/math.js"></script>
+<script src="../assets/lineage.js"></script>
+<script>
+const COLS=[
+ {"id": "llm", "name": "LLMs & language models", "c": "--c-llm", "blurb": "Google's Gemini Helium matches a larger rival on an independent index at about a third of the cost per task, and Mistral released preview weights for two mixture-of-experts models trained with NVIDIA. A University of Illinois and Princeton study looks inside looped language models and finds that extra loops mostly sharpen a prediction instead of adding reasoning steps.", "glance": "Gemini Helium ties Claude Opus 5.5 on an independent index at a third of the cost; Mistral 5 Flash and Nano ship as open-weight previews; loops refine predictions more than they reason."},
+ {"id": "vision", "name": "Vision models", "c": "--c-vision", "blurb": "JiT-World lets coding agents lay out a world as simple boxes while a video model paints it, a Hong Kong University and Meta team trains better image and video autoencoders by aligning noisy latents, and Physical Intelligence's π1 learns vision and robot action together in one pre-training run.", "glance": "Boxes let agents build video worlds 9 times faster than meshes; NoLA-VAE leads 13 rival image autoencoders on generation; π1 handles robot tasks about 10.6 times longer than its predecessor."},
+ {"id": "agent", "name": "Agentic AI", "c": "--c-agent", "blurb": "OpenAI's Skydive replaces the screenshot loop with a live video stream for computer use. A new benchmark asks frontier models to build vision systems instead of acting as them, and a Zhejiang University study explains why adding agents can make a group decision worse, with a cheap fix.", "glance": "Skydive cuts desktop task time from about 11 to 2 minutes; frontier models reach human-reference scores when they engineer vision systems; 8-byte fingerprints lift multi-agent accuracy from 30.0% to 93.8%."},
+ {"id": "device", "name": "On-device inference", "c": "--c-device", "blurb": "Google's LiteRT gains faster desktop backends for NVIDIA, Apple and Intel hardware, Meta released a 30B agent model under Apache 2.0 that fits a 24 GB graphics card, and BlinkAgent removes most text decoding from a phone agent to reach about two seconds per step.", "glance": "LiteRT decodes Gemma 4 26B at 160 tokens/s on an RTX 5080; Muse Glimmer 1.5 runs a 30B coding agent on one consumer GPU; BlinkAgent takes 2.05 s per step on a Galaxy S26 Ultra."},
+ {"id": "slm", "name": "SLMs under 1B parameters", "c": "--c-slm", "blurb": "This week's sub-1B picks are components for retrieval and audio: a 439M text and image embedding model stored in 196 MB, English text-to-speech models from 4.5M to 13M parameters that run faster than real time on a Raspberry Pi 5, and a 452M model that answers 17 questions about an audio clip in one pass.", "glance": "WorldSeek-Embedding-Mini searches text and images from 196 MB of weights; Phonon speaks from an 11.5 MB download; Gemjev-EG2 makes 17 audio decisions in one pass."},
+ {"id": "infra", "name": "AI infrastructure", "c": "--c-infra", "blurb": "IsoExec makes a reinforcement-learning trainer and its inference engine agree on every bit, CoKV lets all eight GPUs in a server share one KV cache for coding agents, and Physion Labs' NexTron trains very large models by keeping their state in host memory.", "glance": "IsoExec reaches zero training-inference mismatch with no slowdown; CoKV cuts tail latency for coding agents by up to 5 times; NexTron trains a 2.8T-parameter model on 224 GPUs."}
+];
+
+/* Each card: level 1 = title, tldr, stat, thumbnail; level 2 = fig/chart, table, short, why, caveat; level 3 = how, math, deepTable, deepFig, builds, links */
+const CARDS=[
+{"id": "helium", "col": "llm", "org": "Google DeepMind", "date": "18 Dec", "title": "Gemini Helium: a mid-range model that ties Claude Opus 5.5 on an independent index at a third of the cost", "tldr": "Gemini Helium replaces Gemini 4 Hydrogen at the same $1.50/$7.50 token price, with a 1M-token context and five thinking levels for coding and high-volume agent work.", "stat": ["54.8 vs 55.1", "Artificial Analysis Index v5.1, Gemini Helium (xhigh) against Claude Opus 5.5, at $3.80 vs $12.22 per task"], "badge": "model release · API",
+ "chart": {"title": "Cost per Artificial Analysis Index task (US$, lower is better; index score in brackets)", "fmt": v=>"$"+v.toFixed(2), "rows": [["Claude Opus 5.5 (55.1)", 12.22], ["GPT-6.3 Astra (61.5)", 8.06], ["Gemini 4 Neon (59.1)", 7.52], ["Gemini Helium (54.8)", 3.80], ["GPT-6.2 Sol (53.8)", 1.14]], "hl": [3], "caption": "Artificial Analysis Intelligence Index v5.1, each model at its highest effort, as compiled by Aleksei Aleinikov on 18 Dec 2026."},
+ "table": {"title": "Independent results by Artificial Analysis (highest effort setting)", "cols": ["Measure", "Gemini Helium", "Claude Opus 5.5", "GPT-6.2 Sol", "Gemini 4 Neon"], "num": [1,2,3,4], "rows": [["Intelligence Index v5.1", "54.8", "55.1", "53.8", "59.1"], ["Minutes per task", "11.0", "29.1", "12.0", "21.5"], ["Terminal-Bench 4.1 (%)", "61.6", "59.1", "60.1", "65.2"], ["FrontierCode-AA 2.0 (%)", "40.2", "46.9", "44.4", "44.4"], ["HLE-Diamond (%)", "64.7", "67.9", "64.0", "71.3"], ["Hallucination rate (%, lower is better)", "18.1", "50.3", "55.4", "14.4"]], "hl": [0,1], "note": "Artificial Analysis figures as compiled by Aleksei Aleinikov (18 Dec 2026). Index v5.1 is re-based and cannot be compared with v5.0.2 scores in earlier issues."},
+ "short": "Google released Gemini Helium as the successor to Gemini 4 Hydrogen at an unchanged list price. On Artificial Analysis' index it sits level with Claude Opus 5.5 while finishing tasks in about 40% of the time and at about a third of the cost. GPT-6.2 Sol is close behind at a lower cost still, and Gemini 4 Neon remains stronger.", "why": "It moves a score that recently needed a top-tier model into the price range used for sub-agents and routine coding.", "caveat": "Google's own comparison table leaves out its strongest rivals, Helium trails on the FrontierCode-AA coding test, and at the two lowest thinking levels its index score falls to 20.9 and 25.1.",
+ "how": ["The model accepts text, images, video, audio and documents, returns text only, and has a context window of 1,048,576 tokens.", "Five thinking levels (minimal, low, medium, high and xhigh) trade cost and time for accuracy; high is the default.", "Cached input costs $0.075 per million tokens, which matters because long agent sessions resend most of their context."],
+ "math": [{"t": "Cost against Claude Opus 5.5", "m": "\\frac{\\$3.80}{\\$12.22} \\approx \\res{31\\%}", "n": "per index task, for scores 0.3 points apart"}, {"t": "Speed against Claude Opus 5.5", "m": "\\frac{29.1\\text{ min}}{11.0\\text{ min}} \\approx \\res{2.6\\times}"}, {"t": "Price of the last thinking level", "m": "\\frac{\\$3.80}{\\$2.28} \\approx \\res{1.7\\times}", "n": "from high to xhigh, for 54.8 − 49.8 = 5.0 index points"}],
+ "deepTable": {"title": "What each thinking level buys (Artificial Analysis)", "cols": ["Level", "Index v5.1", "Cost per task", "Minutes", "Terminal-Bench 4.1 (%)"], "num": [1,2,3,4], "rows": [["minimal", "20.9", "$0.15", "0.8", "7.1"], ["low", "25.1", "$0.21", "1.1", "9.6"], ["medium", "39.9", "$0.91", "2.9", "39.4"], ["high (default)", "49.8", "$2.28", "6.4", "58.1"], ["xhigh", "54.8", "$3.80", "11.0", "61.6"]], "hl": [3], "note": "As compiled by Aleksei Aleinikov (18 Dec 2026)."},
+ "builds": ["testtime"], "links": [["Independent comparison (Aleinikov)", "https://www.alekseialeinikov.com/en/blog/topics/ai/gemini-helium-explained-benchmarks-pricing-vs-claude-opus-5-5"], ["Guide with Google's table (Agentpedia)", "https://agentpedia.codes/blog/gemini-helium-guide"], ["AlphaSignal summary", "https://alphasignal.ai/news/google-deepmind-s-gemini-helium-matches-claude-opus-at-one-third-the-cost"], ["Google announcement", "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"]]},
+
+{"id": "mistral5", "col": "llm", "org": "Mistral AI, NVIDIA", "date": "17 Dec", "title": "Mistral 5 Flash and Nano: open-weight previews pre-trained jointly with NVIDIA, the smaller one for a single GPU", "tldr": "Two mixture-of-experts models with image input: Flash has 422B parameters (24B active) and Nano 95B (7B active). Nano ships in 4-bit weights for one data-centre GPU.", "stat": ["40.4", "Artificial Analysis Index v5.0.2 for Mistral 5 Flash, level with DeepSeek V4.1 Flash 1214 at 40.6"], "badge": "model release · open weights (preview)",
+ "chart": {"title": "Artificial Analysis Intelligence Index v5.0.2 (higher is better)", "fmt": v=>v.toFixed(1), "rows": [["Kimi K3.1 Pro (2.8T)", 46.5], ["DeepSeek V4.1 Flash", 40.6], ["Mistral 5 Flash (422B)", 40.4], ["Amazon Ergo (1.1T)", 38.0], ["Claude Haiku 5.5", 36.5], ["Mistral 5 Nano (95B)", 35.6], ["Inkling 2 Small (594B)", 30.7]], "hl": [2,5], "caption": "Artificial Analysis scores as charted in Mistral's announcement, 17 Dec 2026."},
+ "table": {"title": "Where the models lead and where they trail", "cols": ["Measure", "Mistral 5 Flash", "Mistral 5 Nano", "DeepSeek V4.1 Flash 1214"], "num": [1,2,3], "rows": [["AA Intelligence Index v5.0.2", "40.4", "35.6", "40.6"], ["AA Coding Agent Index", "43", "31", "49"], ["CritPt v2, hard physics", "54", "40", "42"], ["AA cost per index task", "$0.83", "$0.48", "$0.86"], ["Input price per 1M tokens", "$0.21", "$0.105", "n/a"], ["Output price per 1M tokens", "$0.60", "$0.30", "n/a"]], "hl": [0], "note": "Index, coding and cost rows are Artificial Analysis figures reported by Mistral and MarkTechPost; CritPt is from Mistral's page; n/a means the price was not given in those sources."},
+ "short": "Mistral published preview weights for two models that it pre-trained together with NVIDIA. Flash is close to DeepSeek V4.1 Flash on an independent general index and ahead on hard physics questions, but behind on agentic coding. Nano gives up about five index points and runs on one H100 or H200.", "why": "Nano offers a strong open-weight agent model that an organisation can host on a single data-centre GPU.", "caveat": "Both are previews, many of the launch charts are Mistral's internal tests, and the modified MIT licence requires a separate agreement for model hosts and for companies with more than $1B in annual revenue.",
+ "how": ["Both models route each token to 10 of 512 experts plus one shared expert, so only a small share of the weights is used per token.", "Flash was pre-trained on 30 trillion tokens in two phases with the Muon optimiser in an 8-bit number format, and then post-trained by Mistral.", "Multi-token prediction is trained into the models so a serving engine can draft three tokens at a time and verify them together."],
+ "math": [{"t": "Share of Flash active per token", "m": "\\frac{24.1\\text{B}}{422.1\\text{B}} \\approx \\res{5.7\\%}"}, {"t": "Nano weights at 4 bits", "m": "95.2\\text{B} \\times \\frac{4\\text{ bits}}{8} \\approx \\res{47.6\\text{ GB}}", "n": "an estimate without scales or cache; an H100 has 80 GB"}, {"t": "Flash weights at 4 bits", "m": "422.1\\text{B} \\times \\frac{4\\text{ bits}}{8} \\approx \\res{211\\text{ GB}}", "n": "which is why Flash needs several GPUs"}],
+ "builds": ["moe", "mtp"], "links": [["Mistral announcement", "https://mistral.ai/news/mistral-5/"], ["MarkTechPost analysis", "https://www.marktechpost.com/2026/12/18/mistral-5-flash-nano-open-weight-moe/?amp=1"], ["Model card, Flash (Hugging Face)", "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"]]},
+
+{"id": "loops", "col": "llm", "org": "University of Illinois, Princeton University", "date": "15 Dec", "title": "Do loops count as reasoning steps? Looped models mostly refine a prediction they already hold", "tldr": "Looped models reuse the same layers several times per token. Across eight open models, later loops usually reinforce the first guess, and a written chain of thought uses compute better.", "stat": ["42–68% vs 3–22%", "share of generated tokens where later loops reinforce the top prediction, against the share where they change it"], "badge": "paper · analysis",
+ "chart": {"title": "Maths questions answered correctly by Inkling-V, of 128 (one loop vs three loops)", "fmt": v=>String(v), "pair": ["1 loop per token", "3 loops per token"], "rows": [["No chain of thought", 44, 64], ["Up to 192 tokens", 98, 111], ["No length limit", 120, 119]], "caption": "Section 6, arXiv 2612.25599; GSM8K questions, authors' measurements."},
+ "table": {"title": "What the loops were found to do", "cols": ["Question", "Finding"], "num": [], "rows": [["Does a later loop change the top token?", "For 3% to 22% of tokens"], ["Do corrected maths answers pass through an intermediate result?", "At most 16% do"], ["Does doubling the default loop count help?", "−9 to +11 points, no clear effect"], ["Does an unlimited chain of thought get shorter?", "173 tokens with three loops, 260 with one"], ["Latency with drafts from an early loop, one request", "8% to 37% lower per token"]], "hl": [0], "note": "Sections 3 to 6, arXiv 2612.25599."},
+ "short": "Looped language models run one block of layers repeatedly, and it is tempting to read each pass as a silent reasoning step. The authors tested eight open models and found that later loops mostly raise the probability of the token already in first place. Extra loops help when the written reasoning must be short, but longer reasoning gave more accuracy for the same compute.", "why": "It gives a practical rule for a fast-growing model family: use loops to shorten reasoning, not to replace it, and exploit the early predictions to serve faster.", "caveat": "The trade-off against chain of thought was measured mainly on one model and 128 grade-school maths questions, and some loops do use intermediate results, for example on in-context lookups.",
+ "how": ["The output layer is applied after every loop, which shows how the next-token prediction evolves inside a single token.", "Hidden states are swapped or edited between loops to test whether later loops really read earlier intermediate results.", "The early predictions are then used as drafts that later loops verify, and later tokens read the cache of a single loop to save memory."],
+ "math": [{"t": "Shorter chain of thought with three loops", "m": "\\frac{260 - 173}{260} \\approx \\res{33\\%}\\text{ fewer tokens}"}, {"t": "Loop passes needed in total", "m": "173 \\times 3 = 519 \\text{ vs } 260 \\times 1 = 260", "n": "so three loops cost about twice the block passes for 119 against 120 correct answers"}, {"t": "Gain when no reasoning is written", "m": "\\frac{64 - 44}{128} \\approx \\res{15.6\\text{ points}}"}],
+ "builds": ["looped", "ouro", "specdec"], "links": [["arXiv abstract", "https://arxiv.org/abs/2612.25599"], ["arXiv PDF", "https://arxiv.org/pdf/2612.25599"]]},
+
+{"id": "jitworld", "col": "vision", "org": "Zhejiang University, Tencent ARC Lab, Nanjing University", "date": "14 Dec", "title": "Just-in-Time Worlds: coding agents place boxes, and a video model turns them into an explorable world", "tldr": "Agents build new regions as plain 3D boxes before the user arrives, an engine tracks what changes off screen, and a streaming video model paints the detail.", "stat": ["1.52 s vs 14.09 s", "average time to build one new region from boxes, against coarse 3D meshes"], "badge": "paper · world model",
+ "chart": {"title": "Overlap between requested and generated object positions (IoU, higher is better)", "fmt": v=>v.toFixed(3), "rows": [["JiT-World", 0.691], ["EdenLive", 0.512], ["LynnReal-Omni", 0.501], ["SolarRenderer", 0.422], ["LingBot-World-Fast*", 0.140], ["SANA-WM*", 0.131]], "hl": [0], "caption": "Table 1, arXiv 2612.22951; 30 scenes. * These two models accept only camera paths, not boxes, so they are a reference, not an equal comparison."},
+ "table": {"title": "Video quality and control on 30 scenes", "cols": ["Method", "Action completion (0–4)", "Visual quality (0–4)", "VBench quality"], "num": [1,2,3], "rows": [["JiT-World", "3.80", "3.53", "77.34"], ["LynnReal-Omni", "3.60", "3.33", "78.03"], ["SolarRenderer", "2.93", "2.47", "78.95"], ["EdenLive", "2.60", "2.47", "77.33"]], "hl": [0], "note": "Table 1, arXiv 2612.22951; the 0–4 ratings were given by GPT Astra on anonymised frames."},
+ "short": "Video world models look realistic but forget what happens off camera, while coding agents can keep a precise world but cannot model every surface in time. JiT-World joins the two through boxes: agents say where each object is, and the video model decides how it looks and moves. Characters and objects keep moving when the camera turns away and reappear in the right place.", "why": "Boxes can be tracked in ordinary videos, so the video model learns this interface without scarce 3D training data.", "caveat": "The test covers only 30 scenes, the baselines score higher on the automated VBench measure, and the authors note imperfect appearance and fine motion because training was small in scale.",
+ "how": ["A construction agent plans each region and writes object names, sizes and positions as 3D boxes, while character agents write small programs that move them.", "A world engine runs the programs, stores every change and projects the 3D boxes into 2D boxes for the current camera.", "A video model, adapted from MiniMax-H3 on about 100,000 clips, generates short blocks from the boxes, text and earlier views found by camera position."],
+ "math": [{"t": "Text an agent must write per scene", "m": "\\frac{11{,}214.3}{981.0} \\approx \\res{11.4\\times}\\text{ fewer tokens}", "n": "coarse mesh against boxes, 96 objects"}, {"t": "Time to build one region", "m": "\\frac{14.09\\text{ s}}{1.52\\text{ s}} \\approx \\res{9.3\\times}\\text{ faster}"}],
+ "deepTable": {"title": "Which control signal matters (box-conditioning ablation)", "cols": ["Setting", "Keyframe IoU", "VBench quality"], "num": [1,2], "rows": [["Box video only", "0.874", "82.82"], ["Regional attention only", "0.695", "82.30"], ["Both", "0.960", "82.67"]], "hl": [2], "note": "Table 3, arXiv 2612.22951; non-streaming models."},
+ "builds": ["codeworld"], "links": [["arXiv abstract", "https://arxiv.org/abs/2612.22951"], ["Project page", "https://volcverse.github.io/JiT-World"]]},
+
+{"id": "nolavae", "col": "vision", "org": "The University of Hong Kong, Meta AI", "date": "16 Dec", "title": "NoLA-VAE: training image and video autoencoders on noisy latents improves both fidelity and generation", "tldr": "Image generators work in a compressed latent space. Teaching the compressor to keep meaning readable under noise gives sharper reconstruction, better images and much better text rendering.", "stat": ["65.8%", "of requested title words rendered legibly, against 59.7% for the best external autoencoder (authors' tests)"], "badge": "paper · autoencoder",
+ "chart": {"title": "Qwen-Image-Bench score of a generator trained on each autoencoder (higher is better)", "fmt": v=>v.toFixed(2), "rows": [["NoLA-VAE", 26.37], ["FLUX.2", 25.27], ["MAGE-VAE", 24.32], ["MiniMax-H3", 24.12], ["SD3.5", 22.64], ["FLUX.1", 22.11], ["Qwen-Image", 21.46]], "hl": [0], "caption": "Table 3, arXiv 2612.27231; selected from 13 external image autoencoders, each paired with the same generator design and data."},
+ "table": {"title": "Reconstruction, generation and text (same generator for every row)", "cols": ["Autoencoder", "PSNR (dB)", "Qwen-Image-Bench", "EditReward", "Title words read back (%)"], "num": [1,2,3,4], "rows": [["NoLA-VAE", "32.83", "26.37", "58.4", "65.8"], ["FLUX.2", "32.61", "25.27", "52.9", "33.2"], ["MAGE-VAE", "31.73", "24.32", "50.2", "35.5"], ["VTP-L", "25.82", "20.85", "54.4", "59.7"], ["SD-VAE", "25.69", "19.87", "24.0", "45.0"]], "hl": [0], "note": "Table 3, arXiv 2612.27231; authors' measurements."},
+ "short": "Latent diffusion models generate inside the compressed space of an autoencoder, and autoencoders that reconstruct better are often harder to generate with. The authors argue that meaning must stay readable after noise is added, because that is what the generator actually sees. Their NoLA autoencoders lead the 13 external image autoencoders on the PSNR fidelity measure and on every generation and editing score in the comparison.", "why": "The autoencoder is a shared part of most image and video generators, so a better one can lift quality without a larger model.", "caveat": "The generators are small and trained from scratch by the authors, FLUX.2 still has the better reconstruction FID (0.158 against 0.233), and no results are given inside a full-size production model.",
+ "how": ["During training, the latent is mixed with noise at a random level, as it will be when a generator learns from it.", "A temporary network reads the noisy latent and the caption and must recover the features of a vision model such as SigLIP2; this network is discarded afterwards.", "The choice of vision model steers the result: targets that recognise words improve text, and features of a video model improve motion."],
+ "math": [{"t": "What the generator sees at noise level t", "m": "z_t = (1 - t) \\times z_0 + t \\times \\epsilon", "n": "at t = 0.5, half of the mixture is noise, so clean-image features alone are not enough"}, {"t": "Lead over the best external autoencoder", "m": "26.37 - 25.27 = \\res{1.10\\text{ points}}", "n": "Qwen-Image-Bench, against FLUX.2"}, {"t": "Effect of a word-aware target", "m": "65.8 - 35.9 = \\res{29.9\\text{ points}}", "n": "title words read back, SigLIP2 against DINOv2 as the target"}],
+ "builds": ["ldm", "vavae"], "links": [["arXiv abstract", "https://arxiv.org/abs/2612.27231"], ["arXiv PDF", "https://arxiv.org/pdf/2612.27231"]]},
+
+{"id": "pi1", "col": "vision", "org": "Physical Intelligence", "date": "17 Dec", "title": "π1: a robot model that learns to see and to act in the same pre-training run", "tldr": "Physical Intelligence starts from a text-only 8B language model and trains vision, video prediction and robot action together. The robot then completes much longer household and assembly tasks.", "stat": ["6 min 53 s", "length of task, in expert time, at which π1 makes 50% progress; the previous π0.7 reached 39 s (company tests)"], "badge": "paper · robot foundation model",
+ "chart": {"title": "Task horizon at 50% progress (seconds of expert time, higher is better)", "fmt": v=>v+" s", "rows": [["π1", 413], ["π0.7 (previous)", 39], ["GPT-6.2 Astra", 32], ["Claude Fable 5.2", 20], ["π0.5", 8]], "hl": [0], "caption": "Section 5.1 of the π1 report; more than 300 tasks in eight unseen environments, run by Physical Intelligence."},
+ "table": {"title": "Horizon and speed in unseen rooms", "cols": ["Model", "Task horizon", "Successes per hour"], "num": [1,2], "rows": [["π1", "6 min 53 s", "30.6"], ["π0.7", "39 s", "9.9"], ["GPT-6.2 Astra", "32 s", "4.6"], ["Claude Fable 5.2", "20 s", "2.3"], ["π0.5", "8 s", "3.3"]], "hl": [0], "note": "Figure 7 and Section 5.1; over 600 hours of robot evaluation. The two general models controlled the robot through the open inspect-robots harness."},
+ "short": "Most robot models take a finished vision-language model and add actions later. π1 trains its own vision encoder together with robot actions, starting from a language-only model, so that what it sees is shaped by what it must do. In rooms and with objects kept out of training, it makes meaningful progress on tasks that take a person about seven minutes.", "why": "It offers evidence that training vision and action together, instead of in sequence, extends how long a robot can work without help.", "caveat": "All tests were designed and run by the company, progress of 50% is not completion, and average progress falls to between 24% and 67% in the examples shown for tasks longer than three minutes.",
+ "how": ["A vision encoder is trained from scratch on image-text data plus action prediction, object locations, depth and segmentation.", "During training, one expert network predicts both robot motion and future video; video prediction is switched off when the robot runs, so it adds no delay.", "While working, the model plans the next subtask every one to two seconds and reasons about the next motion about every 250 ms."],
+ "math": [{"t": "Longer tasks than the previous model", "m": "\\frac{413\\text{ s}}{39\\text{ s}} \\approx \\res{10.6\\times}"}, {"t": "Faster than the previous model", "m": "\\frac{30.6}{9.9} \\approx \\res{3.1\\times}", "n": "successful tasks per hour"}, {"t": "Average time per success", "m": "\\frac{60\\text{ min}}{30.6} \\approx \\res{2.0\\text{ min}}"}],
+ "builds": ["pi0", "metr"], "links": [["Report (alphaXiv)", "https://www.alphaxiv.org/abs/2612.action-native-robot-reasoning-control"], ["Project page", "https://pi.website/pi1"]]},
+
+{"id": "skydive", "col": "agent", "org": "OpenAI", "date": "14 Dec", "title": "Skydive: computer use from a live video stream instead of one screenshot at a time", "tldr": "A ChatGPT mode for macOS watches the screen continuously, takes spoken instructions and acts while it is still seeing and listening. OpenAI reports far faster reactions at similar accuracy.", "stat": ["11 → 2 min", "average time per OSWorld 2.1 task, existing computer use against Skydive (OpenAI's figures)"], "badge": "product release · macOS",
+ "chart": {"title": "Speed against OpenAI's existing computer use (×, higher is better)", "fmt": v=>v.toFixed(1)+"×", "rows": [["Reaction, Fastest tier", 26], ["Reaction, Default tier", 17], ["Whole desktop task", 5.5]], "hl": [2], "caption": "Reaction figures are OpenAI's, as reported by MacStories and MarkTechPost; the last bar is an OSWorld 2.1 task, 11 minutes divided by 2 minutes."},
+ "table": {"title": "Weekly Skydive time if the whole allowance is used on it", "cols": ["Plan", "Hours per week"], "num": [1], "rows": [["Pro 100", "5"], ["Pro 200", "10"], ["Pro 500, Default tier", "25"], ["Pro 500, Fastest tier", "2.7"], ["Business Premium", "5"]], "hl": [], "note": "As reported by MarkTechPost, MacStories and Developers Digest; the allowance is shared with other ChatGPT and Codex use."},
+ "short": "Earlier computer-use agents took a screenshot, chose an action and repeated. Skydive sends a live video of the desktop and raw speech to a fast version of GPT-6.1 Terra, which can start acting before the instruction is finished. OpenAI says this cuts a benchmark task from about 11 minutes to about 2.", "why": "Waiting between steps has been a main reason to avoid computer-use agents, and these figures suggest that much of the delay came from the loop itself.", "caveat": "Speed and quality claims come from OpenAI and press demonstrations, no accuracy score for Skydive was published, and it is limited to macOS and to certain paid plans and regions.",
+ "how": ["The desktop is streamed as video, so the model sees the result of an action while it is happening.", "Speech enters the model directly as audio tokens, and text can be mixed in during the same session.", "Safety checks run alongside the model; it pauses for a few seconds before sending a message or deleting files, and moving the mouse returns control to the person."],
+ "math": [{"t": "Time saved per benchmark task", "m": "\\frac{11\\text{ min}}{2\\text{ min}} = \\res{5.5\\times}"}, {"t": "Peak clicking rate, Fastest tier", "m": "\\frac{60\\text{ s}}{300\\text{ clicks}} = \\res{0.2\\text{ s per click}}", "n": "300 clicks per minute, reported by TechCrunch via MarkTechPost"}, {"t": "Allowance used by the Fastest tier", "m": "\\frac{25\\text{ h}}{2.7\\text{ h}} \\approx \\res{9.3\\times}\\text{ faster}"}],
+ "builds": ["osworld"], "links": [["MacStories hands-on", "https://www.macstories.net/stories/openais-skydive-redefines-computer-use-again/"], ["MarkTechPost analysis", "https://www.marktechpost.com/2026/12/15/openai-skydive-brings-real-time-voice-computer-use-to-chatgpt-on-mac/"], ["Latent Space recap", "https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89/"], ["OpenAI announcement", "https://openai.com/index/meet-skydive/"]]},
+
+{"id": "autocv", "col": "agent", "org": "MBZUAI, University of Central Florida, UC Merced, Apertix", "date": "17 Dec", "title": "AutoCV-Bench: frontier models are better at building vision systems than at being one", "tldr": "Across 46 practical vision problems, agents design, train and refine a specialist pipeline within a fixed GPU budget. On average they reach the score of a human expert's reference solution.", "stat": ["72.8 vs 67.4", "mean score (0–100) of the best frontier model as planner, against the human expert reference"], "badge": "paper · benchmark",
+ "chart": {"title": "Mean score: working alone vs planning for a cheaper coding agent (0–100)", "fmt": v=>v.toFixed(1), "pair": ["Independent agent", "Planner with a fixed coding agent"], "rows": [["Claude Fable 5.2", 72.1, 70.2], ["Gemini 4 Neon", 71.2, 72.8], ["GPT-6 Astra", 68.5, 68.5], ["Muse Wonder Full", 64.0, 66.5]], "caption": "Table 2, arXiv 2612.29408. The human reference scores 67.4 and the coding agent alone 50.7."},
+ "table": {"title": "Cost per run in both settings", "cols": ["Model", "Alone", "As planner", "Change in score"], "num": [1,2,3], "rows": [["GPT-6 Astra", "$22.61", "$7.65", "0.0"], ["Claude Fable 5.2", "$22.78", "$6.33", "−1.9"], ["Gemini 4 Neon", "$11.22", "$8.57", "+1.6"], ["Muse Wonder Full", "$8.16", "$3.81", "+2.5"], ["Average", "$16.19", "$6.59", "+0.5"]], "hl": [4], "note": "Table 2, arXiv 2612.29408; the fixed coding agent is Claude Code with Claude Sonnet 5.5."},
+ "short": "Instead of asking a large model to count cells or find defects itself, the benchmark asks it to build a small, deployable system that does. The four frontier models beat a coding agent working without expert planning by 16 to 22 points and match the human reference on average. Letting a strong model plan while a cheaper one writes the code kept quality and cut cost by 59%.", "why": "It points to a practical division of labour: use an expensive model once to engineer a cheap vision system, not on every image.", "caveat": "The human references came from graduate researchers given one to three days per problem, and agents still fall short of them when the test data shifts in ways the validation data does not show.",
+ "how": ["Each of the 46 problems provides a specification, training data and a limit of 4 to 8 hours on one to four GPUs; test labels stay hidden.", "Models are scored twice: once doing everything, and once giving orders to a fixed coding agent, which separates vision expertise from coding skill.", "Agents use their own eyesight as a checking tool, for example to spot missed objects in error overlays and then change the pipeline."],
+ "math": [{"t": "Cost saved by delegating the code", "m": "\\frac{16.19 - 6.59}{16.19} \\approx \\res{59\\%}"}, {"t": "Value of expert planning", "m": "72.8 - 50.7 = \\res{22.1\\text{ points}}", "n": "Gemini 4 Neon as planner against the same coding agent alone"}, {"t": "Hidden distribution shift", "m": "85.7\\% < 100\\%", "n": "average share of the human reference reached by planners on these problems"}],
+ "builds": ["mlebench", "hardvision"], "links": [["arXiv abstract", "https://arxiv.org/abs/2612.29408"], ["Project page", "https://mbzuai-oryx.github.io/autocv-bench"], ["Code and benchmark", "https://github.com/mbzuai-oryx/autocv-bench"]]},
+
+{"id": "echo", "col": "agent", "org": "Zhejiang University, Nanyang Technological University and others", "date": "15 Dec", "title": "More agents, more echo: why groups of LLM agents miss what only one of them knows", "tldr": "Facts held by every agent get repeated and drown out facts held by one. Letting agents first exchange 8-byte fingerprints of what they know fixes most of the problem.", "stat": ["30.0% → 93.8%", "accuracy of four Gemma 4 E4B agents on hidden-information tasks, default discussion against the new protocol"], "badge": "paper · multi-agent",
+ "chart": {"title": "Accuracy of a four-agent discussion (%): default vs back-channel", "fmt": v=>v.toFixed(1), "pair": ["Default discussion", "With back-channel"], "rows": [["GPT-6 Luna", 34.7, 96.8], ["Qwen3.6-Plus", 20.7, 96.6], ["Gemma 4 E4B", 30.0, 93.8], ["Ministral 3 3B", 33.5, 73.9]], "caption": "Table 1, arXiv 2612.24280; HiddenBench, five sessions per task."},
+ "table": {"title": "Accuracy and cost with Gemma 4 E4B", "cols": ["Method", "Accuracy (%)", "Tokens per decision (thousands)"], "num": [1,2], "rows": [["Back-channel", "93.8", "22.7"], ["Reveal everything first", "78.5", "30.9"], ["Consilience (coordinator)", "74.7", "202.7"], ["Theory-of-mind prompt", "53.0", "48.4"], ["Default discussion", "30.0", "26.7"]], "hl": [0], "note": "Table 1, arXiv 2612.24280."},
+ "short": "When the facts that point to the right answer are split between agents, a group tends to follow the facts that everyone already shares. Each extra agent repeats those shared facts once more, so larger groups do worse. The proposed back-channel shows each agent which facts the others lack, and agents then say only those.", "why": "Many agent products split work across sub-agents, and this shows a cause of poor group decisions that adding agents makes worse, together with a fix that needs no training.", "caveat": "Fingerprints match only identical text, so when facts are reworded the gain is smaller (28.5% to 71.2% with Gemma), and most tests use short puzzle-like tasks instead of long real work.",
+ "how": ["Before the discussion, every agent broadcasts the first 8 bytes of a SHA-256 hash of each fact it holds.", "Each speaker compares the lists and relays only facts that at least one listener lacks and nobody has sent yet.", "The discussion then continues as usual, and the same filter works for coordinator-and-worker systems and for agents that exchange KV caches."],
+ "math": [{"t": "Why more agents hurt", "m": "\\text{mentions of a shared fact} = N \\times p_s", "n": "a fact held by one agent is mentioned about p_h times, whatever the group size N"}, {"t": "From 4 to 17 agents", "m": "\\frac{17}{4} \\approx \\res{4.3\\times}\\text{ more repeats}", "n": "default accuracy falls from 30.0% to 10.2%, while the back-channel stays above 91%"}, {"t": "Cost of the broadcast", "m": "17\\text{ facts} \\times 8\\text{ bytes} = \\res{136\\text{ bytes}}", "n": "in the paper's worked example"}],
+ "builds": ["hiddenprofile"], "links": [["arXiv abstract", "https://arxiv.org/abs/2612.24280"], ["Code and data", "https://github.com/EonHao/AgentEcho"]]},
+
+{"id": "litert", "col": "device", "org": "Google", "date": "17 Dec", "title": "LiteRT desktop accelerators: Gemma 4 runs faster on NVIDIA, Apple and Intel computers", "tldr": "Google's on-device runtime adds tuned backends for NVIDIA RTX GPUs, the Apple Neural Engine and Intel NPUs. The gains are speed on GPUs and much lower energy use on NPUs.", "stat": ["159.8 vs 108.2", "tokens per second decoding Gemma 4 26B-A4B on an RTX 5080, LiteRT against llama.cpp (Google's tests)"], "badge": "runtime release",
+ "chart": {"title": "Time to first token, Gemma 4 26B-A4B (seconds, lower is better; context length in brackets)", "fmt": v=>v.toFixed(1)+" s", "pair": ["llama.cpp", "LiteRT"], "rows": [["RTX 5080 (64K)", 15.1, 9.0], ["RTX Spark (32K)", 14.8, 8.6]], "caption": "Google Developers Blog, 17 Dec 2026; Google's internal benchmarks."},
+ "table": {"title": "Published results by device", "cols": ["Device and model", "Result", "Compared with"], "num": [], "rows": [["RTX 5080 (16 GB), 26B-A4B, 64K context", "7,157 tokens/s prefill, 159.8 decode", "llama.cpp: 108.2 decode"], ["RTX Spark laptop, 26B-A4B, 32K context", "3,687 tokens/s prefill, 72.7 decode", "First token 42% sooner than llama.cpp"], ["MacBook Pro M4 Pro, E2B on the Neural Engine", "1.5× faster, 13.2× less chip energy", "LiteRT on the same Mac's GPU"], ["Intel Core Ultra 9 386H, 12B on the NPU", "332.5 tokens/s prefill, 11.8 decode", "About 1.3× the integrated GPU, at half the energy per token"]], "hl": [0], "note": "Google Developers Blog; run without multi-token-prediction drafters. Energy covers the chip only."},
+ "short": "LiteRT is the runtime Google uses to ship models inside apps, and it now has optimised paths for common desktop chips. On NVIDIA GPUs it processes long prompts up to 1.6 times faster than llama.cpp in Google's tests. On Apple and Intel neural processors the largest gain is in energy: one Mac summarisation test used 13.2 times less chip energy than the GPU.", "why": "It gives developers one runtime that covers phones and the main desktop accelerators, and it makes background use of local models easier on a battery.", "caveat": "All figures are Google's own, the two runtimes used different 4-bit versions of the model, and the page does not compare LiteRT with Apple's MLX.",
+ "how": ["The model is stored with 4-bit weights from quantisation-aware training, in the block layout each chip handles best.", "On a 16 GB graphics card the mixture-of-experts model has about 11.6 GB of expert weights, and very long contexts also need at least 20 GB of free host memory.", "On Apple and Intel machines the work is compiled for the neural processor instead of the GPU, which lowers power use."],
+ "math": [{"t": "Decode speed-up on the RTX 5080", "m": "\\frac{159.8}{108.2} \\approx \\res{1.48\\times}"}, {"t": "Where the first-token time comes from", "m": "\\frac{64{,}000\\text{ tokens}}{7{,}157\\text{ tokens/s}} \\approx \\res{8.9\\text{ s}}", "n": "close to the 9.0 s reported"}, {"t": "First token on the RTX 5080", "m": "\\frac{15.1 - 9.0}{15.1} \\approx \\res{40\\%}\\text{ sooner}"}],
+ "builds": ["qat", "moe"], "links": [["Google Developers Blog", "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/"]]},
+
+{"id": "glimmer15", "col": "device", "org": "Meta", "date": "18 Dec", "title": "Muse Glimmer 1.5: an Apache 2.0 coding agent that fits a 24 GB graphics card", "tldr": "Meta's 30B dense model reads images and video and uses tools. Two 4-bit versions keep the weights and a million-token cache in about 22 GB of memory.", "stat": ["4.4 → 74.1", "DeepSWE v1.1 coding score, Muse Glimmer 1.0 against 1.5 (Meta's evaluation table)"], "badge": "model release · open weights",
+ "chart": {"title": "Decode speed with a 32K-token context (tokens per second, one user)", "fmt": v=>v.toFixed(1), "rows": [["RTX 5090 (INT4)", 230.3], ["RTX 5090 (NVFP4)", 226.7], ["NVIDIA A100", 175.3], ["AMD MI300X", 117.8], ["Apple M5 Max", 49.8]], "hl": [0,1,4], "caption": "Meta's measurements with the DFlash-2 draft model, 18 Dec 2026."},
+ "table": {"title": "Evaluation results published by Meta", "cols": ["Benchmark", "Muse Glimmer 1.5", "Qwen4-35B-A3B", "Qwen 3.8-27B", "Inkling 2 Mini"], "num": [1,2,3,4], "rows": [["DeepSWE v1.1", "74.1", "63.0", "49.1", "48.2"], ["Terminal-Bench 4.1-AA", "34.9", "21.2", "5.6", "5.6"], ["FrontierCode-AA 2.0", "26.2", "16.1", "14.9", "15.1"], ["OSWorld v2.1", "32.1", "17.2", "22.4", "10.0"], ["VideoMME v2", "66.0", "62.8", "61.1", "56.6"], ["AA-Omniscience v1.1", "−5.9", "2.0", "−6.0", "−9.0"]], "hl": [0], "note": "Meta's table; all models at their xhigh setting."},
+ "short": "Muse Glimmer 1.5 keeps the size and design of version 1.0 but is trained much further for coding, tool use and computer control. Meta also released 4-bit weights, matching draft models for faster decoding and an open-source package that runs a local server. In its own comparison it leads similar-sized open models on nearly every row.", "why": "A permissively licensed model of this strength makes an offline coding agent realistic on a single consumer GPU or a recent Mac.", "caveat": "The benchmark table is Meta's, the model's factual-recall score is below zero, meaning wrong answers outweigh right ones, and the 4-bit versions lose 1.3% to 2.0% of accuracy on average.",
+ "how": ["The release includes full-precision weights, an INT4 version for Macs and most GPUs, and an NVFP4 version for RTX 50-series cards.", "The KV cache is also stored in 4 bits, which is what lets a million-token context fit next to the weights.", "A small DFlash-2 model drafts up to 15 tokens at once, and the 30B model verifies them in one pass."],
+ "math": [{"t": "Weights at 4 bits", "m": "30\\text{B} \\times \\frac{4\\text{ bits}}{8} = \\res{15\\text{ GB}}"}, {"t": "Meta's total with a 1M-token cache", "m": "22.1\\text{ GiB} < 24\\text{ GiB}", "n": "INT4; another 2.5 to 3.5 GiB is needed at run time, so Meta lists 512K tokens of context for 24 GB cards"}, {"t": "Time to write 1,000 tokens", "m": "\\frac{1{,}000}{49.8} \\approx \\res{20\\text{ s on an M5 Max}}", "n": "against about 4.3 s on an RTX 5090"}],
+ "builds": ["glimmer1", "specdec"], "links": [["Meta research blog", "https://research.meta.ai/blog/muse-glimmer-1-5"], ["Model card (Hugging Face)", "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"], ["muse-inference (GitHub)", "https://github.com/meta-models/muse-inference"]]},
+
+{"id": "blinkagent", "col": "device", "org": "Korea University, Chung-Ang University, Sungkyunkwan University", "date": "16 Dec", "title": "BlinkAgent: a phone agent that chooses its next tap without writing it out as text", "tldr": "Running fully on a Galaxy S26 Ultra, it drops redundant screen tokens and predicts each tap in one pass. It beats the other on-device agents tested on speed and accuracy.", "stat": ["2.05 s", "model time per step on a Galaxy S26 Ultra NPU, 2.2 times faster than the fastest on-device baseline"], "badge": "paper · mobile agent",
+ "chart": {"title": "Model time per step on the phone (seconds, lower is better)", "fmt": v=>v.toFixed(2)+" s", "rows": [["ScaleCUA-3B (on)", 16.93], ["ScaleCUA-3B (off)", 7.33], ["ShowUI-2B", 4.60], ["BlinkAgent", 2.05]], "hl": [3], "caption": "Figure 10, arXiv 2612.26032; on and off refer to written reasoning; average over MobileAgentBench, AndroidWorld and AndroidLab."},
+ "table": {"title": "What each idea contributes", "cols": ["Version", "Seconds per step", "Task success (%)"], "num": [1,2], "rows": [["Writes the action as text", "4.61", "28.37"], ["Predicts the action directly", "2.52", "46.04"], ["+ fewer screen tokens", "1.98", "47.00"], ["+ compact history (BlinkAgent)", "2.05", "49.33"]], "hl": [3], "note": "Figure 12, arXiv 2612.26032; all versions use the same 3B base model and training data."},
+ "short": "Phone agents are slow because they process more than a thousand image tokens and then spell out each action word by word. BlinkAgent groups image tokens by on-screen element, picks the action and the place to tap in one pass, and writes text only when it needs to type. It succeeds on 49.33% of tasks, 10.7 points above the most accurate on-device baseline.", "why": "It shows that changing how a small model outputs actions can improve speed and accuracy together, without sending screens to the cloud.", "caveat": "About half of the tasks still fail, results come from one phone and one base model, question-answering tasks were left out, and it needs 0.66 GB more memory than a comparable agent.",
+ "how": ["The phone's accessibility tree shows which image patches belong to the same button or background, and only a few patches per group are kept.", "Two learned tokens feed small output heads that choose the action type and the tap location directly.", "Each past step is stored as a few dozen learned tokens instead of a full screenshot."],
+ "math": [{"t": "Against the fastest baseline", "m": "\\frac{4.60\\text{ s}}{2.05\\text{ s}} \\approx \\res{2.2\\times}"}, {"t": "What limits it now", "m": "0.70 \\times 2.05 \\approx \\res{1.4\\text{ s per step}}", "n": "spent encoding the screenshot, about 70% of the step"}, {"t": "Energy for ten tasks", "m": "\\frac{5.81\\text{ kJ}}{2.92\\text{ kJ}} \\approx \\res{2.0\\times}\\text{ less}", "n": "against ScaleCUA-3B with reasoning"}],
+ "builds": ["showui"], "links": [["arXiv abstract", "https://arxiv.org/abs/2612.26032"], ["arXiv PDF", "https://arxiv.org/pdf/2612.26032"]]},
+
+{"id": "worldseek", "col": "slm", "org": "WorldSeek AI", "date": "17 Dec", "title": "WorldSeek-Embedding-Mini: text and image search from 196 MB of weights", "tldr": "A 438.8M-parameter embedding model trained directly in a 3/4-bit format. On image tasks it scores higher than the full-precision model it started from, at 22% of the storage.", "stat": ["60.8 vs 57.3", "MMEB-V2 image score, the 196 MB model against the published score of its 878 MB source"], "badge": "439M parameters · Apache 2.0",
+ "chart": {"title": "MMEB-V2 image tasks, mean Hit@1 (%), with storage in brackets", "fmt": v=>v.toFixed(1), "rows": [["Qwen3-VL 2B (4 GB)", 75.0], ["VLM2Vec-V2 (4 GB)", 64.9], ["WorldSeek (196 MB)", 60.8], ["EG2 16-bit (878 MB)", 57.3], ["EG2 4-bit (388 MB)", 51.1], ["jina-v5 (1.89 GB)", 42.2]], "hl": [2], "caption": "Table 4, arXiv 2612.28382; 36 tasks. EG2 is EmbeddingGemma 2; its 4-bit release was measured by the authors at its limit of 140 image tokens."},
+ "table": {"title": "Size, quality and speed against the source model", "cols": ["Measure", "WorldSeek-Embedding-Mini", "EmbeddingGemma 2 (16-bit)"], "num": [1,2], "rows": [["Parameters", "438.8M", "438.8M"], ["Weights on disk", "196.2 MB", "877.6 MB"], ["MMEB-V2, tasks seen in training", "62.7", "55.6"], ["MMEB-V2, other tasks", "58.4", "59.4"], ["MMTEB multilingual text", "57.8", "60.5"], ["GPU memory for one text query", "0.27 GB", "0.91 GB"], ["GPU time for one text query", "19.1 ms", "14.9 ms"]], "hl": [1], "note": "Tables 1 and 4 to 6, arXiv 2612.28382; image scores of the source are its published ones, the MMTEB scores are the authors' runs."},
+ "short": "Embedding models turn text and images into vectors so that similar items can be found quickly. The authors trained EmbeddingGemma 2 directly in its final 3/4-bit storage format while copying the rankings of two much larger models. The result is stronger on image tasks, slightly weaker on multilingual text and small enough to sit next to the search index it serves.", "why": "It offers multimodal retrieval for RAG and image search on servers or appliances where storage and memory are tight.", "caveat": "The gain comes from task types whose training data was used, other image tasks are level with the source, the packed version is slower on a GPU, and image encoding does not yet keep its accuracy on phone NPUs.",
+ "how": ["Every training step rounds the weights to 3 or 4 bits, so the model that is trained is the model that is shipped.", "The small model learns the order in which two 8B and 9B teachers rank candidates, instead of copying their vectors.", "Two training stages are combined by averaging their weights, which recovers skills lost in the later stage."],
+ "math": [{"t": "Average bits per parameter", "m": "\\frac{196.2\\text{ MB} \\times 8}{438.8\\text{M}} \\approx \\res{3.58\\text{ bits}}"}, {"t": "Storage against the source", "m": "\\frac{196.2}{877.6} \\approx \\res{22\\%}"}, {"t": "Gain on image tasks", "m": "60.8 - 57.3 = \\res{3.5\\text{ points}}"}],
+ "builds": ["embgemma2", "qat"], "links": [["arXiv abstract", "https://arxiv.org/abs/2612.28382"], ["Model (Hugging Face)", "https://huggingface.co/WorldSeek-AI/WorldSeek-Embedding-Mini"], ["Code (GitHub)", "https://github.com/WorldSeek-AI/WorldSeek-Embedding-Mini"]]},
+
+{"id": "phonon", "col": "slm", "org": "Gradium", "date": "15 Dec", "title": "Phonon small: natural text-to-speech in downloads of 11.5 to 22 MB", "tldr": "Three open-weight English speech models of 4.5M, 6.8M and 13M parameters. The smallest runs 9.6 times faster than real time on one core of a Raspberry Pi 5.", "stat": ["11.5 MB", "8-bit download of Phonon 4.5M, audio codec included; it starts speaking after 12 ms on a Raspberry Pi 5"], "badge": "4.5M–13M parameters · non-commercial",
+ "chart": {"title": "Phonon 4.5M, speed relative to real time (×, higher is better)", "fmt": v=>v.toFixed(1)+"×", "rows": [["M5 Pro, WebGPU", 288], ["NVIDIA L4, CUDA", 127], ["M5 Pro, one core", 93.5], ["iPhone 16 Pro", 86.2], ["VENTUNO Q, NPU", 35.6], ["Pi 5, one core", 9.6]], "hl": [3,5], "caption": "Gradium's measurements, Hugging Face blog, 15 Dec 2026."},
+ "table": {"title": "The three models", "cols": ["Model", "8-bit download", "Full-precision download", "iPhone 16 Pro", "Raspberry Pi 5"], "num": [1,2,3,4], "rows": [["Phonon 4.5M (9 voices)", "11.5 MB", "21.9 MB", "86.2×", "9.6×"], ["Phonon 6.8M (custom voices)", "14.6 MB", "26.2 MB", "81.5×", "9.2×"], ["Phonon 13M (custom voices)", "22.1 MB", "39.3 MB", "77.3×", "8.5×"]], "hl": [0], "note": "Hugging Face blog (Gradium); speeds are multiples of real time. Each model also uses a shared codec of 2.7M parameters."},
+ "short": "Gradium shrank its Phonon text-to-speech models so that they fit in a mobile app or a web page. In its blind listening test, the 13M model was preferred over the earlier 31M model in 89 of 152 comparisons. On difficult sentences with numbers, dates and names it also made slightly fewer errors, 1.83% against 2.08%.", "why": "Speech output this small can be bundled with an app or a device and run offline without a GPU.", "caveat": "The models are English only, the licence forbids commercial use, and the listening tests and speeds are Gradium's own.",
+ "how": ["A main network turns text and a voice into a compact audio representation, in three sizes.", "A shared codec turns that representation into sound; it was reduced from 10.3M to 2.7M parameters in this release.", "Separate builds target CPUs, WebGPU, Core ML, CUDA and an embedded NPU, so the same voice can run in a browser, on a phone or on a small board."],
+ "math": [{"t": "Parameters of the smallest model with its codec", "m": "4.5\\text{M} + 2.7\\text{M} = \\res{7.2\\text{M}}"}, {"t": "Size if every parameter took 8 bits", "m": "7.2\\text{M} \\times \\frac{8\\text{ bits}}{8} = 7.2\\text{ MB}", "n": "the published 8-bit download is 11.5 MB, so it is larger than this simple estimate"}, {"t": "Ten seconds of speech on a Raspberry Pi 5", "m": "\\frac{10\\text{ s}}{9.6} \\approx \\res{1.0\\text{ s of computing}}"}],
+ "builds": ["soundstream"], "links": [["Hugging Face blog (Gradium)", "https://huggingface.co/blog/phonon-small"]]},
+
+{"id": "gemjev", "col": "slm", "org": "Google", "date": "16 Dec", "title": "Gemjev-EG2: one small model that answers 17 questions about an audio clip at once", "tldr": "Built on EmbeddingGemma 2, this 452.4M-parameter model rates quality, checks the speaker and describes noise in one pass. New questions can be added without changing existing answers.", "stat": ["17 in 1 pass", "audio decisions, with a speaker-verification equal error rate of 1.85% on VoxCeleb1-O"], "badge": "452M parameters · paper",
+ "chart": {"title": "Where the 452.4M parameters are (millions)", "fmt": v=>v.toFixed(1)+"M", "rows": [["Audio encoder", 303.3], ["EG2 text trunk", 136.4], ["Added decision layers", 11.2], ["Speaker class centres", 1.5]], "hl": [2], "caption": "Section G, arXiv 2612.27526. EG2 is EmbeddingGemma 2; the audio encoder is frozen."},
+ "table": {"title": "Test results on speakers and recordings kept out of training", "cols": ["Decision", "Result"], "num": [1], "rows": [["Spatial audio quality, 9 ratings (correlation)", "0.770"], ["Mono speech quality, 4 ratings (correlation)", "0.864"], ["Same speaker? (equal error rate)", "1.85%"], ["Is there noise? (accuracy)", "99.28%"], ["Which of 6 noise types? (accuracy)", "87.5%"], ["Signal-to-noise ratio (average error)", "1.14 dB"], ["Spoofed speech, added later (equal error rate)", "13.9%"]], "hl": [2], "note": "Table 4 and Section 6, arXiv 2612.27526; authors' measurements."},
+ "short": "A phone may need to know who is speaking, how clean a recording is and what noise is present, and today each question often has its own model. Gemjev adds one learned token per question to a small multimodal model and reads a typed answer from each, with no text generation. Because question tokens cannot see each other, a new one leaves all earlier answers unchanged.", "why": "Replacing many small specialist networks with one shared pass saves memory and avoids re-testing every feature when one is added.", "caveat": "Compute was calculated and not measured on a phone, no quantised size is given, and the added spoofing check, at 13.9% error on unseen attacks, is far from dependable.",
+ "how": ["A frozen audio encoder turns the clip into tokens, and one learned decision token per question is added after them.", "A mask lets each decision token read the audio and itself only, which makes every answer independent of the others.", "Small output heads return a score, a yes-or-no margin or a class, so nothing is decoded word by word."],
+ "math": [{"t": "Extra work for one more question", "m": "\\frac{0.30\\text{ GFLOP}}{234\\text{ GFLOP}} \\approx \\res{0.13\\%}", "n": "of a full pass over a 10-second clip"}, {"t": "Size estimate at 8 bits", "m": "452.4\\text{M} \\times \\frac{8\\text{ bits}}{8} \\approx \\res{452\\text{ MB}}", "n": "simple arithmetic; the paper gives no quantised size"}, {"t": "Change in old answers after adding a question", "m": "1.3 \\times 10^{-12} \\text{ vs } 0.38", "n": "with the mask, against letting question tokens see each other"}],
+ "builds": ["embgemma2"], "links": [["arXiv abstract", "https://arxiv.org/abs/2612.27526"], ["arXiv PDF", "https://arxiv.org/pdf/2612.27526"]]},
+
+{"id": "isoexec", "col": "infra", "org": "UC Berkeley, Carnegie Mellon University, Anyscale and others", "date": "16 Dec", "title": "IsoExec: the same bits in training and inference, without losing speed", "tldr": "In reinforcement learning, trainer and inference engine compute slightly different probabilities for the same token. IsoExec fixes the order of arithmetic so both match exactly, even across GPU generations.", "stat": ["0 of 220", "training steps with any mismatch, while time per generated token fell by 4.1% to 28.7%"], "badge": "paper · open source",
+ "chart": {"title": "Training time per 1,000 generated tokens (seconds, lower is better)", "fmt": v=>v.toFixed(2)+" s", "pair": ["Native", "IsoExec"], "rows": [["DeepSeek-V4.1-Flash", 9.57, 6.82], ["GLM-5.3-Flash", 3.10, 2.95], ["Qwen3.8-27B, SkyRL", 1.54, 1.23], ["Qwen3.8-27B, veRL", 1.45, 1.14], ["Qwen3.8-27B, Slime", 0.867, 0.831]], "caption": "Figure 5, arXiv 2612.27534; H100 and B200 nodes, authors' measurements."},
+ "table": {"title": "Positions where vLLM and Megatron disagree (single GPU, Qwen3.5-35B-A3B)", "cols": ["GPU", "Native", "IsoExec"], "num": [1,2], "rows": [["GH200", "606 of 606 (100%)", "0 of 830 (0%)"], ["B200", "558 of 558 (100%)", "0 of 575 (0%)"]], "hl": [], "note": "Table 2a, arXiv 2612.27534; every vocabulary log-probability is compared bit by bit."},
+ "short": "Computer arithmetic rounds after every step, so adding the same numbers in a different order gives slightly different results. Training and inference software split the work differently, and their probabilities therefore never quite agree, which can destabilise reinforcement learning. IsoExec states which orderings must stay fixed for each part of a model, proves that a schedule obeys them and leaves everything else free for speed.", "why": "Exact agreement removes a hard-to-trace source of training instability, and here it costs no overall speed.", "caveat": "Generation itself is slower, for example 0.88 times native speed in one H100 test, training runs lasted only 10 to 50 steps, and some kernels are well behind the native ones.",
+ "how": ["Each model is divided into regions with contracts, for example that a result must not depend on how many GPUs share the sum.", "A checker proves that a candidate schedule meets the contracts in every allowed setting before it is used.", "Among the schedules that pass, the system measures speed on the target hardware and keeps the fastest."],
+ "math": [{"t": "Why order matters, with three-digit rounding", "m": "(100 + 0.4) + 0.4 \\to 100 \\text{ but } 100 + (0.4 + 0.4) \\to \\res{101}", "n": "the same three numbers, two different answers"}, {"t": "Time saved on DeepSeek-V4.1-Flash", "m": "\\frac{9.57 - 6.82}{9.57} \\approx \\res{28.7\\%}"}, {"t": "Across GPU generations", "m": "\\frac{47{,}995}{24{,}930} \\approx \\res{1.93\\times}", "n": "scoring speed on B200 of tokens sampled on H100, with all 106,008 log-probabilities identical"}],
+ "builds": ["nondeterminism", "zeromismatch"], "links": [["arXiv abstract", "https://arxiv.org/abs/2612.27534"], ["Code (GitHub)", "https://github.com/FirstLight-org/IsoExec"]]},
+
+{"id": "cokv", "col": "infra", "org": "University of Washington", "date": "15 Dec", "title": "CoKV: eight GPUs share one KV cache so that coding agents wait less", "tldr": "Each page of the cache gets one owner GPU, which loads it and passes it to whichever GPU needs it. Requests can then go to the least busy GPU.", "stat": ["up to 5×", "lower 95th-percentile time to first token on real coding-agent traces, with up to 37% more prefill throughput"], "badge": "paper · serving system",
+ "chart": {"title": "KV restore speed from host memory, one request (GB/s, higher is better)", "fmt": v=>v.toFixed(1), "pair": ["SGLang HiCache", "CoKV"], "rows": [["B200 server", 51.5, 328.8], ["H200 server", 42.5, 231.1]], "caption": "Table 1, arXiv 2612.23532; GLM-5.3 on eight GPUs."},
+ "table": {"title": "Effect on the shared cache (163 coding sub-agents replayed on B200)", "cols": ["Measure", "Result for CoKV"], "num": [], "rows": [["Cache footprint against HiCache", "22.3% smaller"], ["Cache footprint against LMCache with load balancing", "33.7% smaller"], ["Data moved from host memory to GPUs against HiCache", "92.2% less"], ["Tokens recomputed for first sub-agent requests", "47.3% fewer than HiCache"], ["95th-percentile cache transfer time", "230 ms, down from 750 ms"]], "hl": [], "note": "Sections 5.3 and 5.4, arXiv 2612.23532; the transfer-time row uses a 192-session trace."},
+ "short": "Coding agents resend a long and mostly unchanged context at every step, so servers keep it in a KV cache. Usually each GPU keeps a private cache, and a request must either wait for its own busy GPU or reload everything over one slow link. CoKV gives every page a single owner, loads pages over all eight links at once and forwards them over the fast connection between GPUs.", "why": "Tail latency decides how long a parent agent waits for its slowest sub-agent, and this improves it without extra hardware.", "caveat": "The headline gains are the best cases, tests cover one model on one eight-GPU server, the LMCache baseline was emulated, and on H200 the latency gain over it was 11% in the reported case.",
+ "how": ["All GPUs keep an identical directory of cached prefixes, so any of them can find the longest match.", "A hash assigns each cache page to one owner, which stores it in GPU memory, host memory or storage.", "Pages are loaded layer by layer while earlier layers are already computing, which hides most of the transfer."],
+ "math": [{"t": "Faster restore on B200", "m": "\\frac{328.8}{51.5} \\approx \\res{6.4\\times}", "n": "eight links instead of one"}, {"t": "Share of the ideal", "m": "\\frac{328.8}{8 \\times 64} \\approx \\res{64\\%}", "n": "PCIe Gen5 carries 64 GB/s per link"}, {"t": "Shorter 95th-percentile transfer", "m": "\\frac{750 - 230}{750} \\approx \\res{69\\%}"}],
+ "builds": ["mooncake", "lmcache"], "links": [["arXiv abstract", "https://arxiv.org/abs/2612.23532"], ["arXiv PDF", "https://arxiv.org/pdf/2612.23532"]]},
+
+{"id": "nextron", "col": "infra", "org": "Physion Labs", "date": "12 Dec · catch-up", "title": "NexTron: training very large models by keeping their state in ordinary memory", "tldr": "Weights and optimiser states stay in host RAM, and GPUs hold only what they are computing. The company reports training a 2.8T-parameter model on 224 H100 GPUs.", "stat": ["1.13–6.6×", "tokens per second per GPU against NVIDIA's fastest published Megatron Bridge runs on the same models (company's comparison)"], "badge": "technical report · training engine",
+ "chart": {"title": "Training throughput per H100 GPU (tokens per second, higher is better)", "fmt": v=>v.toLocaleString("en-US"), "pair": ["Megatron Bridge (published)", "NexTron"], "rows": [["Gemma-4-26B-A4B", 1028, 6805], ["Nemotron-3-Super", 2969, 4046], ["Muse-Glimmer-30B", 2622, 2954], ["Qwen3.8-27B", 1784, 2884]], "caption": "Figure 7, arXiv 2612.20313; NVIDIA's values are its fastest published runs, and the Muse-Glimmer-30B run uses 8-bit arithmetic."},
+ "table": {"title": "One round of reinforcement learning on Qwen3.8-27B (16 H100 GPUs)", "cols": ["Training backend", "Policy update (s)", "Whole iteration (s)", "NexTron speed-up"], "num": [1,2,3], "rows": [["NexTron in veRL", "80.4", "239.6", "n/a"], ["PyTorch FSDP2 in veRL", "129.6", "310.9", "1.30×"], ["Megatron Core in veRL", "274.9", "525.6", "2.19×"], ["Megatron Core in Miles", "299.3", "780.1", "3.26×"]], "hl": [0], "note": "Figure 11, arXiv 2612.20313; baseline times come from the company's earlier benchmarking."},
+ "short": "Training stores about 16 bytes for every parameter, far more than is in use at any moment. NexTron keeps that state in host memory and streams layers to the GPU as they are needed, overlapping the transfers with computation. The freed GPU memory is used for larger batches and longer contexts, which is where the report finds most of the speed.", "why": "If it holds up, smaller GPU clusters could fine-tune models that today need far more hardware just to fit.", "caveat": "This is a company report with no independent test, and its comparisons with NVIDIA's published runs use different data, sequence lengths and batch sizes.",
+ "how": ["Full-precision weights, gradients and Adam states live in host RAM, and the optimiser step runs on the CPU.", "The runtime streams each layer to the GPU just before it is used and sends gradients back while the next layer computes.", "On identical data the training loss stayed within 0.35% of Megatron's for Qwen3.8-27B."],
+ "math": [{"t": "Training state of a 27B model", "m": "27\\text{B} \\times 16\\text{ bytes} = \\res{432\\text{ GB}}", "n": "before activations; eight H100 GPUs have 640 GB together"}, {"t": "Training state of a 2.8T model", "m": "2.8\\text{T} \\times 16\\text{ bytes} = \\res{44.8\\text{ TB}}"}, {"t": "GPU memory of the cluster that trained it", "m": "224 \\times 80\\text{ GB} \\approx \\res{17.9\\text{ TB}}", "n": "so the state could not fit on the GPUs alone"}],
+ "builds": ["zerooffload"], "links": [["arXiv abstract", "https://arxiv.org/abs/2612.20313"], ["arXiv PDF", "https://arxiv.org/pdf/2612.20313"]]}
+];
+const LINEAGE=[
+ {"id": "testtime", "title": "Scaling LLM test-time compute optimally", "src": "Snell et al., 2024 · arXiv 2408.03314", "kind": "background", "url": "https://arxiv.org/abs/2408.03314", "idea": "Shows that letting a model spend more computation on a hard question can help more than using a larger model.", "used": [["helium", "Helium's five thinking levels expose this trade-off directly: the index score rises from 20.9 to 54.8 as cost per task grows."]], "group": "arch"},
+ {"id": "moe", "title": "Sparsely-gated mixture-of-experts", "src": "Shazeer et al., 2017 · arXiv 1701.06538", "kind": "background", "url": "https://arxiv.org/abs/1701.06538", "idea": "A router sends each token to a few expert sub-networks, so a model can have many parameters while using only a small share per token.", "used": [["mistral5", "Both Mistral 5 models route each token to 10 of 512 experts plus one shared expert."], ["litert", "Gemma 4 26B-A4B activates about 4B parameters per token, which is why a 16 GB card can run it quickly."]], "group": "arch"},
+ {"id": "mtp", "title": "Multi-token prediction", "src": "Gloeckle et al., 2024 · arXiv 2404.19737", "kind": "background", "url": "https://arxiv.org/abs/2404.19737", "idea": "Trains a model to predict several future tokens at once, which can also be used to draft tokens for faster decoding.", "used": [["mistral5", "Mistral trained multi-token prediction from scratch and uses it to draft three tokens at a time."]], "group": "serving"},
+ {"id": "looped", "title": "Universal Transformers: reusing the same layers in a loop", "src": "Dehghani et al., 2018 · arXiv 1807.03819", "kind": "cited", "url": "https://arxiv.org/abs/1807.03819", "idea": "Applies one shared block of layers repeatedly, so depth can grow without adding parameters.", "used": [["loops", "The eight models in the study follow this idea of one shared, repeated block."]], "group": "arch"},
+ {"id": "ouro", "title": "Scaling latent reasoning via looped language models (Ouro)", "src": "Zhu et al., 2025 · arXiv 2510.25741", "kind": "cited", "url": "https://arxiv.org/abs/2510.25741", "idea": "Pre-trains looped language models of 1.4B and 2.6B parameters and proposes that loops can act as hidden reasoning.", "used": [["loops", "Both Ouro models are tested, and their hidden states keep drifting even after predictions settle."]], "group": "arch"},
+ {"id": "specdec", "title": "Speculative decoding: guess several tokens, check them in one pass", "src": "Leviathan et al., 2022 · arXiv 2211.17192", "kind": "cited", "url": "https://arxiv.org/abs/2211.17192", "idea": "A cheap draft proposes tokens and the full model verifies them together, which keeps the output unchanged and lowers latency.", "used": [["loops", "An early loop serves as the draft for later loops, cutting time per token by 8% to 37% for a single request."], ["glimmer15", "Muse Glimmer 1.5 ships with DFlash-2 draft models based on the same verify-in-one-pass idea."]], "group": "serving"},
+ {"id": "codeworld", "title": "Code World Model: coding agent as world brain", "src": "Chen, Lin & Zhang, 2026 · arXiv 2608.25927", "kind": "cited", "url": "https://arxiv.org/abs/2608.25927", "idea": "Lets a coding agent keep the state of a world in code while a video model renders it from coarse shapes and depth.", "used": [["jitworld", "JiT-World replaces the coarse shapes with boxes, which agents write faster and video models can learn from ordinary clips."]], "group": "gen"},
+ {"id": "ldm", "title": "Latent diffusion models", "src": "Rombach et al., 2021 · arXiv 2112.10752", "kind": "cited", "url": "https://arxiv.org/abs/2112.10752", "idea": "Runs diffusion in the compressed space of an autoencoder instead of on pixels, which makes high-resolution generation affordable.", "used": [["nolavae", "NoLA-VAE improves the autoencoder at the centre of this design."]], "group": "gen"},
+ {"id": "vavae", "title": "Reconstruction vs. generation: taming the optimisation dilemma in latent diffusion", "src": "Yao, Yang & Wang, 2025 · arXiv 2501.01423", "kind": "cited", "url": "https://arxiv.org/abs/2501.01423", "idea": "Aligns an autoencoder's clean latents with a pre-trained vision model so that detailed latents stay easy to generate.", "used": [["nolavae", "NoLA-VAE extends the alignment from clean latents to the noisy ones a generator actually reads."]], "group": "gen"},
+ {"id": "pi0", "title": "π0: a vision-language-action flow model for general robot control", "src": "Black et al. (Physical Intelligence), 2024 · arXiv 2410.24164", "kind": "cited", "url": "https://arxiv.org/abs/2410.24164", "idea": "Adds an action network trained with flow matching to a ready-made vision-language model, so one model controls many robots.", "used": [["pi1", "π1 keeps the flow-matching action expert but no longer starts from a ready-made vision-language model."]], "group": "agents"},
+ {"id": "metr", "title": "Measuring AI ability to complete long software tasks", "src": "Kwa et al. (METR), 2025 · arXiv 2503.14499", "kind": "cited", "url": "https://arxiv.org/abs/2503.14499", "idea": "Measures models by the length of human tasks they can finish, and finds that this time horizon has been doubling roughly every seven months.", "used": [["pi1", "Physical Intelligence applies the same idea to robots, with task length measured in expert operating time."]], "group": "eval"},
+ {"id": "osworld", "title": "OSWorld: benchmarking agents on real computers", "src": "Xie et al., 2024 · arXiv 2404.07972", "kind": "background", "url": "https://arxiv.org/abs/2404.07972", "idea": "Tests agents on open-ended tasks in real desktop applications, with scripts that check the final state.", "used": [["skydive", "OpenAI's time comparison uses OSWorld 2.1, a later version of this benchmark."]], "group": "eval"},
+ {"id": "mlebench", "title": "MLE-bench: evaluating machine learning agents on machine learning engineering", "src": "Chan et al., 2024 · arXiv 2410.07095", "kind": "cited", "url": "https://arxiv.org/abs/2410.07095", "idea": "Scores agents on 75 Kaggle competitions by whether they reach medal thresholds.", "used": [["autocv", "AutoCV-Bench calls MLE-bench its closest relative and adds varied image types, data shifts and human reference solutions."]], "group": "eval"},
+ {"id": "hardvision", "title": "Hard vision, easy vision: what GPT-6 Astra reveals across computer vision", "src": "Rasheed et al., 2026 · arXiv 2609.35718", "kind": "cited", "url": "https://arxiv.org/abs/2609.35718", "idea": "Finds that frontier models understand images well but struggle with precise measurement, dense prediction and specialist imagery.", "used": [["autocv", "The same group now asks whether models can overcome these limits by building specialist systems."]], "group": "eval"},
+ {"id": "hiddenprofile", "title": "Systematic failures in collective reasoning under distributed information in multi-agent LLMs (HiddenBench)", "src": "Li, Naito & Shirado, 2025 · arXiv 2505.11556", "kind": "cited", "url": "https://arxiv.org/abs/2505.11556", "idea": "Brings the hidden-profile test from social psychology to LLM agents and shows that groups miss answers that depend on unshared facts.", "used": [["echo", "The paper uses this benchmark, explains the failure as repetition of shared facts and adds a remedy."]], "group": "agents"},
+ {"id": "qat", "title": "Quantisation-aware training for integer-only inference", "src": "Jacob et al., 2017 · arXiv 1712.05877", "kind": "background", "url": "https://arxiv.org/abs/1712.05877", "idea": "Simulates low-precision rounding during training so the model learns to work well in the format it will be shipped in.", "used": [["litert", "The Gemma 4 versions used in LiteRT's tests come from quantisation-aware training at 4 bits."], ["worldseek", "WorldSeek trains entirely on a 3/4-bit grid and adds distillation from larger models."]], "group": "compress"},
+ {"id": "glimmer1", "title": "Muse Glimmer 30B: an on-device agentic model", "src": "Meta, 2026 · arXiv 2610.24628", "kind": "cited", "url": "https://arxiv.org/abs/2610.24628", "idea": "The first version of Meta's 30B dense model for local agents.", "used": [["glimmer15", "Version 1.5 keeps the same architecture and improves coding and tool use."]], "group": "agents"},
+ {"id": "showui", "title": "ShowUI: one vision-language-action model for GUI visual agents", "src": "Lin et al., 2024 · arXiv 2411.17465", "kind": "cited", "url": "https://arxiv.org/abs/2411.17465", "idea": "Groups similar neighbouring screen patches and samples a few from each, which reduces the image tokens a GUI agent must process.", "used": [["blinkagent", "BlinkAgent groups patches by real interface elements instead of colour, and ShowUI-2B is its fastest baseline."]], "group": "agents"},
+ {"id": "embgemma2", "title": "EmbeddingGemma 2: unified and efficient multimodal representations", "src": "Schechter Vera et al. (Google), 2026 · arXiv 2610.37364", "kind": "cited", "url": "https://arxiv.org/abs/2610.37364", "idea": "A small open model that embeds text, images and audio in one vector space and is designed for on-device use.", "used": [["worldseek", "WorldSeek keeps this architecture and retrains its text and image parts in 3 and 4 bits."], ["gemjev", "Gemjev uses its text trunk and audio encoder to answer questions instead of producing an embedding."]], "group": "arch"},
+ {"id": "soundstream", "title": "SoundStream: an end-to-end neural audio codec", "src": "Zeghidour et al., 2021 · arXiv 2107.03312", "kind": "background", "url": "https://arxiv.org/abs/2107.03312", "idea": "Compresses sound into a compact learned representation that a second network can turn back into audio.", "used": [["phonon", "Phonon also pairs a speech network with a learned codec, which this release reduces to 2.7M parameters."]], "group": "gen"},
+ {"id": "nondeterminism", "title": "Defeating nondeterminism in LLM inference", "src": "He & Thinking Machines Lab, 2025 · blog post", "kind": "cited", "url": "https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/", "idea": "Traces varying LLM outputs to kernels whose result depends on batch size, and fixes the order of arithmetic to make them repeatable.", "used": [["isoexec", "IsoExec generalises this from batch size to sharding, chunked inputs and different GPU generations."]], "group": "serving"},
+ {"id": "zeromismatch", "title": "Diagnosing training-inference mismatch in LLM reinforcement learning via a zero-mismatch reference", "src": "Zhong et al., 2026 · arXiv 2605.14220", "kind": "cited", "url": "https://arxiv.org/abs/2605.14220", "idea": "Isolates numerical mismatch from other effects and shows that it alone can lower the reward reached in training.", "used": [["isoexec", "It supplies the motivation for exact agreement and one of the earlier bit-matching systems IsoExec builds on."]], "group": "training"},
+ {"id": "mooncake", "title": "Mooncake: a KVCache-centric disaggregated architecture for LLM serving", "src": "Qin et al., 2024 · arXiv 2407.00079", "kind": "cited", "url": "https://arxiv.org/abs/2407.00079", "idea": "Build serving around a distributed KV-cache store that pools DRAM and SSD across machines for prefix reuse between prefill and decode clusters.", "used": [["cokv", "CoKV brings pooled caching inside one server and also pools the links that load the cache."]], "group": "serving"},
+ {"id": "lmcache", "title": "LMCache: an efficient KV cache layer for enterprise-scale LLM inference", "src": "Liu et al., 2025 · arXiv 2510.09665", "kind": "cited", "url": "https://arxiv.org/abs/2510.09665", "idea": "Adds a shared layer that stores KV caches in host memory, disk or remote storage and reuses them across requests.", "used": [["cokv", "An emulated version of its multi-process mode is one of the two baselines."]], "group": "serving"},
+ {"id": "zerooffload", "title": "ZeRO-Offload: democratising billion-scale model training", "src": "Ren et al., 2021 · arXiv 2101.06840", "kind": "cited", "url": "https://arxiv.org/abs/2101.06840", "idea": "Moves optimiser states and the optimiser step to the CPU so that one GPU can train larger models.", "used": [["nextron", "NexTron extends offloading to every persistent state and overlaps the transfers with GPU work across up to 224 GPUs."]], "group": "training"}
+];
+
+const byId=Object.fromEntries(CARDS.map(c=>[c.id,c]));
+const colById=Object.fromEntries(COLS.map(c=>[c.id,c]));
+const linById=Object.fromEntries(LINEAGE.map(l=>[l.id,l]));
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+
+/* ---- renderers ---- */
+function figHTML(f){
+  if(!f) return "";
+  return `<figure class="fig"><img src="${f.src}" alt="${esc(f.alt)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').classList.add('broken')">
+   <div class="missing">This figure could not be loaded here. <a href="${f.url}" target="_blank" rel="noopener">View it in the source ↗</a></div>
+   <figcaption>${esc(f.caption)} Source: <a href="${f.url}" target="_blank" rel="noopener">${esc(f.credit)} ↗</a></figcaption></figure>`;
+}
+function tableHTML(t){
+  if(!t||!t.rows) return "";
+  const num=t.num||[], hl=t.hl||[];
+  return `${t.title?`<p class="tnote" style="margin:14px 0 0;font-weight:600;color:var(--ink)">${esc(t.title)}</p>`:""}
+  <div class="tbl"><table><thead><tr>${t.cols.map((c,i)=>`<th class="${num.includes(i)?"n":""}">${esc(c)}</th>`).join("")}</tr></thead>
+  <tbody>${t.rows.map((r,ri)=>`<tr class="${hl.includes(ri)?"hl":""}">${r.map((v,i)=>`<td class="${num.includes(i)?"n":""}">${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+  ${t.note?`<p class="tnote">${esc(t.note)}</p>`:""}`;
+}
+function chartHTML(ch){
+  if(!ch) return "";
+  return `<figure class="chart"><p class="ct">${esc(ch.title)}</p>
+   ${ch.pair?`<div class="legend"><span><i style="background:var(--muted);opacity:.45"></i>${esc(ch.pair[0])}</span><span><i style="background:var(--c)"></i>${esc(ch.pair[1])}</span></div>`:""}
+   ${chartSVG(ch)}
+   ${ch.caption?`<figcaption>${esc(ch.caption)}</figcaption>`:""}</figure>`;
+}
+function chartSVG(ch,mini){
+  const W=mini?400:640, labelW=mini?165:190, valW=mini?58:70, rowH=ch.pair?40:28, top=4;
+  const max=Math.max(...ch.rows.flatMap(r=>r.slice(1)));
+  const plotW=W-labelW-valW, H=top+ch.rows.length*rowH+4;
+  const x=v=>Math.max(2,plotW*v/max);
+  let g="";
+  ch.rows.forEach((r,i)=>{
+    const y=top+i*rowH;
+    g+=`<text x="${labelW-10}" y="${y+(ch.pair?20:15)}" text-anchor="end" font-size="13" fill="var(--ink)">${esc(r[0])}</text>`;
+    if(ch.pair){
+      g+=`<rect x="${labelW}" y="${y+3}" width="${x(r[1])}" height="14" rx="2" fill="var(--muted)" opacity=".45"/>`;
+      g+=`<text x="${labelW+x(r[1])+6}" y="${y+14}" font-size="12" fill="var(--muted)">${esc(ch.fmt(r[1]))}</text>`;
+      g+=`<rect x="${labelW}" y="${y+19}" width="${x(r[2])}" height="14" rx="2" fill="var(--c)"/>`;
+      g+=`<text x="${labelW+x(r[2])+6}" y="${y+30}" font-size="12" font-weight="600" fill="var(--ink)">${esc(ch.fmt(r[2]))}</text>`;
+    }else{
+      const on=!ch.hl||ch.hl.includes(i);
+      g+=`<rect x="${labelW}" y="${y+4}" width="${x(r[1])}" height="16" rx="2" fill="var(--c)" opacity="${on?1:.4}"/>`;
+      g+=`<text x="${labelW+x(r[1])+6}" y="${y+16}" font-size="12" font-weight="${on?600:400}" fill="var(--ink)">${esc(ch.fmt(r[1]))}</text>`;
+    }
+  });
+  if(mini) g=g.replace(/font-size="1[23]"/g,'font-size="14"');
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(ch.title)}">${g}</svg>`;
+}
+
+/* ---- glance ---- */
+document.getElementById("glance").innerHTML=COLS.map(c=>`<li><a href="#col-${c.id}" style="--c:var(${c.c})"><span class="g-col"><i></i>${esc(c.name)}</span><span class="g-line">${esc(c.glance)}</span></a></li>`).join("");
+
+/* ---- filters ---- */
+const filters=document.getElementById("filters");
+let active="all";
+try{ active=localStorage.getItem("sw-filter")||"all"; }catch(e){}
+function renderFilters(){
+  filters.innerHTML=[{id:"all",name:"All columns",c:"--ink"},...COLS].map(c=>
+    `<button class="chip" style="--c:var(${c.c})" data-f="${c.id}" aria-pressed="${active===c.id}"><span class="dot"></span>${esc(c.name)}</button>`).join("");
+}
+filters.addEventListener("click",e=>{
+  const b=e.target.closest("[data-f]"); if(!b) return;
+  active=b.dataset.f; try{localStorage.setItem("sw-filter",active)}catch(e){}
+  renderFilters(); applyFilter();
+});
+function applyFilter(){ document.querySelectorAll("section.col").forEach(s=>{ s.hidden = active!=="all" && s.dataset.col!==active; }); }
+document.getElementById("glance").addEventListener("click",()=>{ if(active!=="all"){active="all";renderFilters();applyFilter();} });
+
+/* ---- cards (level 1) ---- */
+function thumbHTML(c){
+  const statPanel=`<div class="thumb stat-only"><b>${esc(c.stat[0])}</b><span>${esc(c.stat[1])}</span></div>`;
+  if(!c.fig && c.chart) return `<div class="thumb chart-thumb">${chartSVG(c.chart,true)}</div>`;
+  if(!c.fig) return statPanel;
+  return `<div class="thumb"><img src="${c.fig.src}" alt="${esc(c.fig.alt)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.outerHTML=this.parentNode.dataset.fb" ></div>`.replace('<div class="thumb">',`<div class="thumb" data-fb="${esc(statPanel)}">`);
+}
+document.getElementById("columns").innerHTML=COLS.map(col=>`
+ <section class="col" data-col="${col.id}" id="col-${col.id}" style="--c:var(${col.c})">
+  <div class="col-head"><h2>${esc(col.name)}</h2><span class="tag">${CARDS.filter(c=>c.col===col.id).length} picks</span><p>${esc(col.blurb)}</p></div>
+  <div class="grid">${CARDS.filter(c=>c.col===col.id).map(c=>`
+   <button class="card" data-card="${c.id}" aria-haspopup="dialog">
+    ${thumbHTML(c)}
+    <div class="c-body">
+     <div class="meta"><span>${esc(c.org)}</span><span>${esc(c.date)}</span></div>
+     <h3>${esc(c.title)}</h3>
+     <p class="tldr"><b>TL;DR</b>${esc(c.tldr)}</p>
+     <div class="c-foot">${c.fig?`<span class="s"><b>${esc(c.stat[0])}</b><span>${esc(c.stat[1])}</span></span>`:`<span class="s"><span>${esc(c.badge)}</span></span>`}<span class="more">Open →</span></div>
+    </div>
+   </button>`).join("")}
+  </div>
+ </section>`).join("");
+renderFilters(); applyFilter();
+
+/* ---- lineage (shared component: ../assets/lineage.js) ---- */
+SignalLineage.render({lineage:LINEAGE,cards:CARDS,cols:COLS});
+
+/* ---- dialog (levels 2 and 3) ---- */
+const dlg=document.getElementById("dlg"), inner=document.getElementById("d-inner");
+function openCard(id){
+  const c=byId[id]; if(!c) return;
+  const col=colById[c.col];
+  dlg.style.setProperty("--c",`var(${col.c})`);
+  const visual = c.fig ? figHTML(c.fig) : chartHTML(c.chart);
+  inner.innerHTML=`
+   <div class="d-top"><div><div class="d-meta">${esc(col.name)} · ${esc(c.org)} · ${esc(c.date)} · ${esc(c.badge)}</div><h2 id="d-title">${esc(c.title)}</h2></div><button class="close" id="d-close">Close</button></div>
+   <p class="d-tldr">${esc(c.tldr)}</p>
+   <div class="d-body">
+    ${visual}
+    ${c.fig && c.chart ? chartHTML(c.chart) : ""}
+    <h4>${c.table && c.table.title ? esc(c.table.title) : "Key results"}</h4>
+    ${tableHTML(Object.assign({},c.table,{title:null}))}
+    <h4>In short</h4><p>${esc(c.short)}</p>
+    <h4>Why it matters</h4><p>${esc(c.why)}</p>
+    <h4>Read with care</h4><p class="caveat">${esc(c.caveat)}</p>
+    <details class="deep"><summary>Technical deep dive <span>Method, worked maths, prior work and sources</span></summary>
+     <div class="deep-body">
+      <h4>How it works</h4><ol>${c.how.map(h=>`<li>${esc(h)}</li>`).join("")}</ol>
+      <h4>The maths, simply</h4><div class="mathbox">${SignalMath.html(c.math)}</div>
+      ${c.deepFig?figHTML(c.deepFig):""}
+      ${c.deepTable?`<h4>${esc(c.deepTable.title)}</h4>${tableHTML(Object.assign({},c.deepTable,{title:null}))}`:""}
+      <h4>Builds on</h4><div class="builds">${c.builds.map(b=>`<a href="#lin-${b}" data-lin="${b}">${esc(linById[b].title)}</a>`).join("")}</div>
+      <h4>Sources</h4><div class="links">${c.links.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}</div>
+     </div>
+    </details>
+   </div>`;
+  if(!dlg.open) dlg.showModal();
+  inner.scrollTop=0;
+  document.getElementById("d-close").onclick=()=>dlg.close();
+}
+document.addEventListener("click",e=>{
+  const card=e.target.closest("[data-card]"); if(card){openCard(card.dataset.card);return;}
+  const op=e.target.closest("[data-open]"); if(op){e.preventDefault();openCard(op.dataset.open);return;}
+  const lin=e.target.closest("[data-lin]"); if(lin){dlg.close(); if(active!=="all"){active="all";renderFilters();applyFilter();} }
+});
+dlg.addEventListener("click",e=>{ if(e.target===dlg) dlg.close(); });
+if(location.hash && byId[location.hash.slice(1)]) openCard(location.hash.slice(1));
+</script>
+</body>
+</html>
