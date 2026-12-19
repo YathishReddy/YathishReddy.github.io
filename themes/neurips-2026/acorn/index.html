@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://yathishreddy.github.io/themes/neurips-2026/acorn/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#14202A">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ACORN explained · NeurIPS 2026 Best Paper</title>
+<meta name="description" content="AI can label millions of wildlife photos and recordings, but its mistakes can distort the science. ACORN decides which few items an expert should check, based on how much each check would improve the final conclusion. By the authors' estimate, audio review falls from 217 hours to about 10 hours per species.">
+<meta name="author" content="Yathish Reddy">
+<meta property="og:title" content="ACORN explained · NeurIPS 2026 Best Paper">
+<meta property="og:description" content="AI can label millions of wildlife photos and recordings, but its mistakes can distort the science. ACORN decides which few items an expert should check, based on how much each check would improve the final conclusion. By the authors' estimate, audio review falls from 217 hours to about 10 hours per species.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yathishreddy.github.io/themes/neurips-2026/acorn/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../signal/assets/math.css">
+<link rel="stylesheet" href="../../../themes/assets/themes.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Ask the expert only the questions that change the answer: ACORN explained","datePublished":"2026-12-19","author":{"@type":"Person","name":"Yathish Reddy","url":"https://yathishreddy.github.io/"},"mainEntityOfPage":"https://yathishreddy.github.io/themes/neurips-2026/acorn/","about":{"@type":"ScholarlyArticle","name":"Targeted Review for AI-Assisted Biodiversity Surveys: Active Continuous-Score Occupancy Modeling","url":"https://arxiv.org/abs/2609.25657"}}</script>
+</head>
+<body>
+<div class="wrap paper">
+  <div class="sitebar">
+    <a class="home" href="../../../index.html">Yathish Reddy</a>
+    <nav aria-label="Site"><a href="../index.html">All five papers</a><a href="../../index.html">Research Themes</a><a href="../../../signal/index.html">Signal Weekly</a></nav>
+  </div>
+  <header class="m">
+    <p class="kick">NeurIPS 2026 · Best Paper, Main Track</p>
+    <h1>Ask the expert only the questions that change the answer</h1>
+    <p class="intro">Targeted Review for AI-Assisted Biodiversity Surveys: Active Continuous-Score Occupancy Modeling</p>
+    <p class="by">Timm Haucke, Lauren Harrell, Justin Kay, Mary K. Clapp, Sara Beery. MIT, Google Research, The Institute for Bird Populations.</p>
+    <div class="links"><a class="btn primary" href="https://arxiv.org/abs/2609.25657" target="_blank" rel="noopener">Read the paper</a><a class="btn" href="https://openreview.net/forum?id=5ZEdikiayy" target="_blank" rel="noopener">OpenReview</a><a class="btn" href="https://neurips.cc/virtual/2026/oral/181156" target="_blank" rel="noopener">NeurIPS talk page</a><a class="btn" href="https://github.com/timmh/acorn" target="_blank" rel="noopener">Code</a></div>
+  </header>
+  <div class="cols">
+    <nav class="toc" aria-label="On this page"><ol><li><a href="#problem"><b>1</b>The problem</a></li><li><a href="#lit"><b>2</b>Literature survey</a></li><li><a href="#idea"><b>3</b>The proposed idea</a></li><li><a href="#detail"><b>4</b>The idea in detail</a></li><li><a href="#why"><b>5</b>How and why it works</a></li><li><a href="#results"><b>6</b>Results and comparison</a></li><li><a href="#limits"><b>7</b>Limits and open questions</a></li><li><a href="#credits"><b>8</b>Credits and sources</a></li></ol></nav>
+    <main class="body">
+      <div class="tldr"><p class="lab">TL;DR</p><p>AI can label millions of wildlife photos and recordings, but its mistakes can distort the science. ACORN decides which few items an expert should check, based on how much each check would improve the final conclusion. By the authors' estimate, audio review falls from 217 hours to about 10 hours per species.</p></div>
+<h2 id="problem"><i>1</i>The problem</h2>
+<p>Ecologists place cameras and microphones across a landscape to find out where species live. The devices record far more than people can check. AI classifiers can label everything quickly, but they make mistakes, and even a few mistakes can bias the conclusion about where a species occurs.</p>
+<p>In practice, experts still check large parts of the data by hand. <b>The question is which items deserve their time.</b> The answer is not obvious, because the goal is not to label every photo correctly. The goal is to estimate where the species lives, and why.</p>
+<h2 id="lit"><i>2</i>Literature survey</h2>
+<ul><li><b>Occupancy models.</b> MacKenzie et al. (2002) separated two questions that are easily confused: is the species present at a site, and would we notice it if it were? Later work, including Royle and Link (2006), added false alarms.</li><li><b>Using AI scores directly.</b> Rhinehart et al. (2022) fed the classifier's raw confidence score into the occupancy model instead of a yes/no label. ACORN builds on this idea.</li><li><b>Choosing what to label.</b> <a href="https://arxiv.org/abs/1112.5745" target="_blank" rel="noopener">BALD</a> (Houlsby et al., 2011) picks the labels that teach a model most about its own parameters. Its roots lie in Bayesian experimental design, which goes back to Lindley (1956).</li><li><b>Combining AI predictions with a few true labels.</b> <a href="https://arxiv.org/abs/2301.09633" target="_blank" rel="noopener">Prediction-powered inference</a> (Angelopoulos et al., 2023) does this for statistics in general, usually with randomly chosen labels.</li></ul>
+<p><b>The gap:</b> nearly all labelling tools choose items that improve the classifier. They do not choose items that improve the ecological conclusion, or say when checking can stop.</p>
+<h2 id="idea"><i>3</i>The proposed idea</h2>
+<p><b>ACORN</b> stands for Active Continuous-Score Occupancy Modeling. It joins two parts:</p>
+<ol><li>an occupancy model that treats each AI score as <b>uncertain evidence</b>, not as fact;</li><li>a review policy that picks the next item by asking <b>how much the expert's answer is expected to sharpen the ecological conclusion</b>.</li></ol>
+<p>A detective works in a similar way. There is no need to interview everyone in town. The detective speaks to the witness whose answer could change the case.</p>
+<p>The paper's overview diagram is available as <a href="https://arxiv.org/html/2609.25657v2#S0.F1" target="_blank" rel="noopener">Figure 1 on arXiv</a>.</p>
+<h2 id="detail"><i>4</i>The idea in detail</h2>
+<h3>Part 1: scores as evidence</h3>
+<p>A high score does not prove that the species is there. It makes it more likely. ACORN learns what scores usually look like for real detections and for non-detections, and converts each score into a weight of evidence. When an expert checks an item, the expert's label replaces that evidence.</p>
+<p>One design choice proved important. The step that interprets scores is kept <b>separate</b> from the ecological model. When both are fitted together, a poor assumption about scores can distort the ecology, which then distorts the reading of scores in turn. Separation breaks that loop.</p>
+<h3>Part 2: choosing the next item</h3>
+<p>ACORN defines its targets in advance: the probability that each site is occupied, and the effects of factors such as elevation or time of day. For each unchecked item it estimates how much uncertainty about those targets would remain after a yes, and after a no. It picks the items with the largest expected reduction. The authors call this <b>Target EIG</b>, for targeted expected information gain.</p>
+<h3>The loop</h3>
+<ol><li>Fit the model to all scores and the labels so far.</li><li>Pick a small batch: 5 recordings, or 25 camera-days. Until one sighting is confirmed, the highest scores go first.</li><li>Ask the expert, update, and repeat.</li><li>Stop when the expected gain becomes small.</li></ol>
+
+<details class="deep"><summary>The maths, simply<span>How one score changes a belief</span></summary><div class="deep-body"><div class="mathbox"><p class="mx-p">Suppose the site is occupied, and the species is detected in half of all recordings from such sites. Before looking at the score, the odds are even.</p><div class="mx-step"><div class="mx-t">Evidence from the score is added to the log odds</div><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi mathvariant="normal">log</mi><mfrac><mi>P</mi><mrow><mn>1</mn><mo>−</mo><mi>P</mi></mrow></mfrac><mo>=</mo><mi mathvariant="normal">log</mi><mfrac><mi>p</mi><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow></mfrac><mo>+</mo><mi>w</mi></mrow></math><div class="mx-n">p is the usual detection rate. w is the weight of evidence: positive if the score looks like a real detection.</div></div><div class="mx-step"><div class="mx-t">Example with p = 0.5 and w = 2</div><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi mathvariant="normal">log</mi><mfrac><mi>P</mi><mrow><mn>1</mn><mo>−</mo><mi>P</mi></mrow></mfrac><mo>=</mo><mn>0</mn><mo>+</mo><mn>2</mn><mspace width="0.28em"></mspace><mo>→</mo><mspace width="0.28em"></mspace><mi>P</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn></mrow></msup></mrow></mfrac><mo>≈</mo><mrow class="mx-res"><mn>0.88</mn></mrow></mrow></math><div class="mx-n">The recording probably contains the species, but a check could still overturn this.</div></div></div><p class="tnote">The rule is equation 7 in the paper. The numbers are illustrative.</p></div></details>
+<h2 id="why"><i>5</i>How and why it works</h2>
+<p>Two simpler strategies show why the target matters.</p>
+<ul><li><b>Check the highest scores first.</b> This is common in practice, and it is a strong baseline because confirmed sightings are rare and valuable. Its weakness is repetition. Ten clear photos of the same animal at the same site add little after the first.</li><li><b>Check the most uncertain items.</b> A hard item is not always a useful one. Its site may already be settled, or its answer may change nothing.</li></ul>
+<p>ACORN avoids both traps because it values an item by its effect on the final estimate. It also starts from a better position, since the scores carry information before anyone has checked anything.</p>
+
+<figure class="fig" style="--h:440px">
+  <a class="zoom" href="https://arxiv.org/html/2609.25657v2/coefficient_conclusion_agreement_family_average_custom.svg" target="_blank" rel="noopener" aria-label="Open figure at full size"><img src="https://arxiv.org/html/2609.25657v2/coefficient_conclusion_agreement_family_average_custom.svg" alt="Eight line charts: models using AI scores start closer to the fully labelled reference than the reviewed-only model" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').classList.add('broken')"></a>
+  <p class="missing">The figure could not be loaded from arXiv. <a href="https://arxiv.org/html/2609.25657v2" target="_blank" rel="noopener">View it in the paper</a>.</p>
+  <figcaption>Agreement with a model fitted to fully human-labelled data (higher is better). Models that use AI scores (solid lines) start much closer than the model that uses checked items only (dashed red).<span class="credit">Source: Figure 2, Haucke et al., <a href="https://arxiv.org/html/2609.25657v2" target="_blank" rel="noopener">arXiv:2609.25657</a>. Licence: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Figure unmodified.</span></figcaption>
+</figure>
+<p>Before any review, average agreement rises from 0.441 to 0.735 for audio, and from 0.422 to 0.886 for camera traps, simply by using the scores well.</p>
+<h2 id="results"><i>6</i>Results and comparison</h2>
+<p>The team tested 50 bird species in forest recordings and 25 species in camera-trap images. The reference is a model fitted to all human labels.</p>
+
+<div class="tbl"><table><thead><tr><th>Reviews needed to match the reference</th><th class="n">Random</th><th class="n">Highest score first</th><th class="n">BALD</th><th class="n">ACORN</th><th class="n">Speed-up over highest score</th></tr></thead><tbody><tr><td>Audio: site occupancy</td><td class="n">305</td><td class="n">130</td><td class="n">65</td><td class="n"><b>35</b></td><td class="n">3.7×</td></tr><tr><td>Audio: ranking of sites</td><td class="n">100</td><td class="n">25</td><td class="n">20</td><td class="n"><b>15</b></td><td class="n">1.7×</td></tr><tr><td>Audio: what drives occupancy</td><td class="n">400</td><td class="n">175</td><td class="n">105</td><td class="n"><b>60</b></td><td class="n">2.9×</td></tr><tr><td>Audio: what drives detection</td><td class="n">165</td><td class="n">35</td><td class="n"><b>25</b></td><td class="n">45</td><td class="n">0.8×</td></tr><tr><td>Camera: site occupancy</td><td class="n">375</td><td class="n">125</td><td class="n">75</td><td class="n"><b>50</b></td><td class="n">2.5×</td></tr><tr><td>Camera: ranking of sites</td><td class="n">200</td><td class="n">75</td><td class="n"><b>50</b></td><td class="n"><b>50</b></td><td class="n">1.5×</td></tr></tbody></table></div><p class="tnote">Median number of reviews per species, from Table 1 of the paper. All columns use ACORN's score-aware model and differ only in how items are chosen. Two camera-trap rows are omitted because every method reached the target with no reviews. Fewer is better.</p>
+
+<figure class="fig" style="--h:440px">
+  <a class="zoom" href="https://arxiv.org/html/2609.25657v2/coefficient_conclusion_agreement_custom.svg" target="_blank" rel="noopener" aria-label="Open figure at full size"><img src="https://arxiv.org/html/2609.25657v2/coefficient_conclusion_agreement_custom.svg" alt="Eight line charts comparing five review policies; Target EIG rises fastest at small budgets" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').classList.add('broken')"></a>
+  <p class="missing">The figure could not be loaded from arXiv. <a href="https://arxiv.org/html/2609.25657v2" target="_blank" rel="noopener">View it in the paper</a>.</p>
+  <figcaption>Five ways of choosing items. ACORN's policy, Target EIG (gold), has its clearest lead when the review budget is small.<span class="credit">Source: Figure 3, Haucke et al., <a href="https://arxiv.org/html/2609.25657v2" target="_blank" rel="noopener">arXiv:2609.25657</a>. Licence: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Figure unmodified.</span></figcaption>
+</figure>
+
+<details class="deep"><summary>The arithmetic behind the hours<span>From number of reviews to expert time</span></summary><div class="deep-body"><div class="mathbox"><div class="mx-step"><div class="mx-t">Audio: checking everything</div><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>1302</mn><mo>×</mo><mn>10</mn><mtext> min</mtext><mo>=</mo><mrow class="mx-res"><mrow><mn>217</mn><mtext> hours</mtext></mrow></mrow></mrow></math></div><div class="mx-step"><div class="mx-t">Audio: ACORN, at most 60 recordings</div><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>60</mn><mo>×</mo><mn>10</mn><mtext> min</mtext><mo>=</mo><mrow class="mx-res"><mrow><mn>10</mn><mtext> hours</mtext></mrow></mrow></mrow></math></div><div class="mx-step"><div class="mx-t">Camera traps: ACORN, at most 50 camera-days</div><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mn>50</mn><mo>×</mo><mfrac><mrow><mn>35.4</mn><mtext> images</mtext></mrow><mrow><mn>500</mn><mtext> per hour</mtext></mrow></mfrac><mo>≈</mo><mrow class="mx-res"><mrow><mn>3.5</mn><mtext> hours</mtext></mrow></mrow></mrow></math><div class="mx-n">Checking every camera-day would take 125.4 hours per species.</div></div></div><p class="tnote">The figures and working rates are the paper's. The hours are estimates based on those rates, not timed studies.</p></div></details>
+<h2 id="limits"><i>7</i>Limits and open questions</h2>
+<ul><li>ACORN is not best everywhere. For the factors that affect detection in audio, BALD and the highest-score rule needed fewer reviews. With larger budgets, highest-score review catches up.</li><li>Tests covered the most common species. Very rare species were left out because even full labels give weak estimates for them.</li><li>Expert review was simulated by revealing existing labels. There is no mathematical guarantee that the process always converges.</li></ul>
+<h3>Where this points</h3>
+<p>undefined</p>
+<h2 id="credits"><i>8</i>Credits and sources</h2>
+<div class="cite">
+<p><b>Paper.</b> Timm Haucke, Lauren Harrell, Justin Kay, Mary K. Clapp, Sara Beery. <em>Targeted Review for AI-Assisted Biodiversity Surveys: Active Continuous-Score Occupancy Modeling.</em> NeurIPS 2026. <a href="https://arxiv.org/abs/2609.25657" target="_blank" rel="noopener">arXiv:2609.25657</a> (v2, 1 December 2026).</p>
+<p><b>Figures.</b> Loaded from the arXiv version of the paper and shown unmodified. All rights remain with the authors. Licence: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+<p><b>Award.</b> <a href="https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/" target="_blank" rel="noopener">NeurIPS 2026 Best Paper Awards</a>, NeurIPS Blog, 8 December 2026.</p>
+<p><b>This page</b> is a plain-language summary written with AI assistance and curated by Yathish Reddy. Numbers come from the paper. Where this page and the paper differ, the paper is correct.</p>
+</div>
+<div class="next"><a href="../index.html">← All five papers and themes</a><a href="../movebench/index.html">Next: Where will the animal go next, and how sure are we? →</a></div>
+    </main>
+  </div>
+  <footer class="f">© 2026 Yathish Reddy · Explanations are written for this site. Figures belong to the authors of each paper and are credited where they appear.</footer>
+</div>
+</body>
+</html>

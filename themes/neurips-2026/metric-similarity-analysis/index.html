@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://yathishreddy.github.io/themes/neurips-2026/metric-similarity-analysis/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#14202A">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Metric similarity analysis explained · NeurIPS 2026 Best Paper</title>
+<meta name="description" content="Two networks can solve the same task in different ways, yet standard tools call them nearly identical. This paper measures distances along the surface that the data forms inside a network, rather than the shape that surface makes in space. Differences that were hidden become visible.">
+<meta name="author" content="Yathish Reddy">
+<meta property="og:title" content="Metric similarity analysis explained · NeurIPS 2026 Best Paper">
+<meta property="og:description" content="Two networks can solve the same task in different ways, yet standard tools call them nearly identical. This paper measures distances along the surface that the data forms inside a network, rather than the shape that surface makes in space. Differences that were hidden become visible.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yathishreddy.github.io/themes/neurips-2026/metric-similarity-analysis/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../signal/assets/math.css">
+<link rel="stylesheet" href="../../../themes/assets/themes.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Compare how networks think, not how their activations look: Metric similarity analysis explained","datePublished":"2026-12-19","author":{"@type":"Person","name":"Yathish Reddy","url":"https://yathishreddy.github.io/"},"mainEntityOfPage":"https://yathishreddy.github.io/themes/neurips-2026/metric-similarity-analysis/","about":{"@type":"ScholarlyArticle","name":"Geometry-Aware Similarity Metrics for Neural Representations on Riemannian and Statistical Manifolds","url":"https://arxiv.org/abs/2603.28764"}}</script>
+</head>
+<body>
+<div class="wrap paper">
+  <div class="sitebar">
+    <a class="home" href="../../../index.html">Yathish Reddy</a>
+    <nav aria-label="Site"><a href="../index.html">All five papers</a><a href="../../index.html">Research Themes</a><a href="../../../signal/index.html">Signal Weekly</a></nav>
+  </div>
+  <header class="m">
+    <p class="kick">NeurIPS 2026 · Best Paper, Main Track</p>
+    <h1>Compare how networks think, not how their activations look</h1>
+    <p class="intro">Geometry-Aware Similarity Metrics for Neural Representations on Riemannian and Statistical Manifolds</p>
+    <p class="by">N. Alex Cayco-Gajic, Arthur Pellegrino (equal contribution). École Normale Supérieure, PSL University.</p>
+    <div class="links"><a class="btn primary" href="https://arxiv.org/abs/2603.28764" target="_blank" rel="noopener">Read the paper</a><a class="btn" href="https://openreview.net/forum?id=evbVz4WWXN" target="_blank" rel="noopener">OpenReview</a><a class="btn" href="https://neurips.cc/virtual/2026/oral/150841" target="_blank" rel="noopener">NeurIPS talk page</a></div>
+  </header>
+  <div class="cols">
+    <nav class="toc" aria-label="On this page"><ol><li><a href="#problem"><b>1</b>The problem</a></li><li><a href="#lit"><b>2</b>Literature survey</a></li><li><a href="#idea"><b>3</b>The proposed idea</a></li><li><a href="#detail"><b>4</b>The idea in detail</a></li><li><a href="#why"><b>5</b>How and why it works</a></li><li><a href="#results"><b>6</b>Results and comparison</a></li><li><a href="#limits"><b>7</b>Limits and open questions</a></li><li><a href="#credits"><b>8</b>Credits and sources</a></li></ol></nav>
+    <main class="body">
+      <div class="tldr"><p class="lab">TL;DR</p><p>Two networks can solve the same task in different ways, yet standard tools call them nearly identical. This paper measures distances along the surface that the data forms inside a network, rather than the shape that surface makes in space. Differences that were hidden become visible.</p></div>
+<h2 id="problem"><i>1</i>The problem</h2>
+<p>To understand a neural network, researchers often look at its <b>representations</b>: the patterns of activity inside its hidden layers. A common question is whether two networks represent the world in the same way. The answer matters for interpretability, for comparing architectures, and for comparing artificial networks with brains.</p>
+<p>The usual tools compare where the points sit in the activation space. That can mislead in both directions. Take a flat sheet of paper and roll it up. It looks very different, yet every distance measured along the paper is unchanged. Now stretch a flat sheet unevenly while keeping it almost flat. It looks the same, yet distances along it have changed.</p>
+
+<figure class="fig" style="--h:330px">
+  <a class="zoom" href="https://arxiv.org/html/2603.28764v2/figures/intrinsic_extrinsic.png" target="_blank" rel="noopener" aria-label="Open figure at full size"><img src="https://arxiv.org/html/2603.28764v2/figures/intrinsic_extrinsic.png" alt="Left: flat sheet and rolled sheet, high intrinsic but low extrinsic similarity. Right: flat sheet and unevenly warped sheet, the reverse" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').classList.add('broken')"></a>
+  <p class="missing">The figure could not be loaded from arXiv. <a href="https://arxiv.org/html/2603.28764v2" target="_blank" rel="noopener">View it in the paper</a>.</p>
+  <figcaption>Left: rolling a sheet changes how it looks (extrinsic) but not its inner distances (intrinsic). Right: warping a sheet does the reverse.<span class="credit">Source: Figure 1, Cayco-Gajic and Pellegrino, <a href="https://arxiv.org/html/2603.28764v2" target="_blank" rel="noopener">arXiv:2603.28764</a>. © the authors, shown from arXiv with attribution (arXiv non-exclusive licence). Figure unmodified.</span></figcaption>
+</figure>
+<h2 id="lit"><i>2</i>Literature survey</h2>
+<ul><li><b>Comparing activation patterns.</b> Representational similarity analysis, or RSA (Kriegeskorte et al., 2008), came from neuroscience. <a href="https://arxiv.org/abs/1706.05806" target="_blank" rel="noopener">SVCCA</a> (Raghu et al., 2017) and <a href="https://arxiv.org/abs/1905.00414" target="_blank" rel="noopener">CKA</a> (Kornblith et al., 2019) brought similar ideas to deep learning. Procrustes analysis rotates one cloud of points onto the other and measures what is left over.</li><li><b>Comparing dynamics.</b> <a href="https://arxiv.org/abs/2306.10168" target="_blank" rel="noopener">Dynamical similarity analysis</a> (Ostrow et al., 2023) compares how activity evolves over time in recurrent networks.</li><li><b>Geometry inside networks.</b> Hauser and Ray (2017) described layers as transformations that warp the surface on which the data lies.</li><li><b>Rich and lazy learning.</b> <a href="https://arxiv.org/abs/1812.07956" target="_blank" rel="noopener">Chizat et al.</a> (2018) showed that some networks barely move from their random starting point, while others learn real features. Both can fit the training data.</li></ul>
+<p><b>The gap:</b> earlier measures describe how a representation is placed in space. According to the authors, none defined an overall distance between networks based on how each one warps the surface of its input data.</p>
+<h2 id="idea"><i>3</i>The proposed idea</h2>
+<p>The method is called <b>metric similarity analysis (MSA)</b>. It starts from the widely held view that real data lies on a low-dimensional surface, or manifold, inside a high-dimensional space. Each network stretches and bends that surface in its own way. MSA compares the stretching.</p>
+
+<figure class="fig" style="--h:330px">
+  <a class="zoom" href="https://arxiv.org/html/2603.28764v2/figures/msa_3.png" target="_blank" rel="noopener" aria-label="Open figure at full size"><img src="https://arxiv.org/html/2603.28764v2/figures/msa_3.png" alt="An input grid passes through two networks, producing two warped surfaces whose local metrics are compared to give one similarity score" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').classList.add('broken')"></a>
+  <p class="missing">The figure could not be loaded from arXiv. <a href="https://arxiv.org/html/2603.28764v2" target="_blank" rel="noopener">View it in the paper</a>.</p>
+  <figcaption>The same input surface passes through two networks. At each point, MSA compares how the surface was stretched, then averages over the whole surface.<span class="credit">Source: Figure 4, Cayco-Gajic and Pellegrino, <a href="https://arxiv.org/html/2603.28764v2" target="_blank" rel="noopener">arXiv:2603.28764</a>. © the authors, shown from arXiv with attribution (arXiv non-exclusive licence). Figure unmodified.</span></figcaption>
+</figure>
+<h2 id="detail"><i>4</i>The idea in detail</h2>
+<ol><li><b>Measure the local stretch.</b> At one input, ask how far the hidden activity moves when the input moves slightly in each direction. This is summarised in a small matrix called the <em>pullback metric</em>.</li><li><b>Compare the two stretches.</b> For the same input, the two networks give two matrices. The paper introduces a distance between them, the <em>spectral ratio</em>. It looks at the directions in which one network stretches most and least relative to the other.</li><li><b>Average over the surface.</b> The result is one number between 0 and 1.</li></ol>
+<p>The authors prove that the score has the properties one would want. It does not change if a network's hidden space is rotated, if it is scaled uniformly, or if the input surface is described with different coordinates.</p>
+
+<div class="tbl"><table><thead><tr><th>Property</th><th class="n">MSA</th><th class="n">Procrustes</th><th class="n">CKA</th><th class="n">RSA</th></tr></thead><tbody><tr><td>Ignores rotation</td><td class="n">Yes</td><td class="n">Yes</td><td class="n">Yes</td><td class="n">Yes</td></tr><tr><td>Ignores overall scale</td><td class="n">Yes</td><td class="n">No</td><td class="n">Yes</td><td class="n">Yes</td></tr><tr><td>Bounded score</td><td class="n">Yes</td><td class="n">No</td><td class="n">Yes</td><td class="n">Yes</td></tr><tr><td>Measures intrinsic geometry</td><td class="n"><b>Yes</b></td><td class="n">No</td><td class="n">No</td><td class="n">No</td></tr></tbody></table></div><p class="tnote">Adapted from Table 1 of the paper (MSA with the spectral ratio distance).</p>
+
+<details class="deep"><summary>The maths, simply<span>The spectral ratio on a 2 × 2 example</span></summary><div class="deep-body"><div class="mathbox"><div class="mx-step"><div class="mx-t">Local stretch at a point p</div><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>G</mi><mo form="prefix" stretchy="false">(</mo><mi>p</mi><mo form="postfix" stretchy="false">)</mo><mo>=</mo><mi>J</mi><mo form="prefix" stretchy="false">(</mo><mi>p</mi><msup><mo form="postfix" stretchy="false">)</mo><mi>T</mi></msup><mi>J</mi><mo form="prefix" stretchy="false">(</mo><mi>p</mi><mo form="postfix" stretchy="false">)</mo></mrow></math><div class="mx-n">J holds the slopes of the hidden activity with respect to the input.</div></div><div class="mx-step"><div class="mx-t">Distance between two stretches</div><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>d</mi><mo>=</mo><mn>1</mn><mo>−</mo><msqrt><mfrac><msub><mi>λ</mi><mi mathvariant="normal">min</mi></msub><msub><mi>λ</mi><mi mathvariant="normal">max</mi></msub></mfrac></msqrt></mrow></math><div class="mx-n">The λ values say how much more one network stretches than the other, direction by direction.</div></div><div class="mx-step"><div class="mx-t">Example: one network stretches lengths by 2 in one direction only</div><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>λ</mi><mo>=</mo><mn>4</mn><mo>,</mo><mn>1</mn><mspace width="0.28em"></mspace><mo>→</mo><mspace width="0.28em"></mspace><mi>d</mi><mo>=</mo><mn>1</mn><mo>−</mo><msqrt><mfrac><mn>1</mn><mn>4</mn></mfrac></msqrt><mo>=</mo><mrow class="mx-res"><mn>0.5</mn></mrow></mrow></math></div><div class="mx-step"><div class="mx-t">Example: lengths stretched by 3 in both directions</div><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>λ</mi><mo>=</mo><mn>9</mn><mo>,</mo><mn>9</mn><mspace width="0.28em"></mspace><mo>→</mo><mspace width="0.28em"></mspace><mi>d</mi><mo>=</mo><mn>1</mn><mo>−</mo><msqrt><mfrac><mn>9</mn><mn>9</mn></mfrac></msqrt><mo>=</mo><mrow class="mx-res"><mn>0</mn></mrow></mrow></math><div class="mx-n">Uniform scaling does not count as a difference.</div></div></div><p class="tnote">The formula is Definition 2.1 in the paper. The two numerical examples are illustrative.</p></div></details>
+<h2 id="why"><i>5</i>How and why it works</h2>
+<p>MSA works because it asks a more relevant question. A network computes by pulling some inputs apart and pushing others together. That is exactly what local stretching records. Where the surface happens to sit in activation space says less about the computation.</p>
+<p>The clearest test uses two networks trained on the same simple task, sorting points on a square into classes. One is set up to learn features (<b>rich</b>). The other stays near its random start (<b>lazy</b>). Seen from outside, their representations look alike. The grid of inner distances tells another story: the rich network gathers points around the class centres.</p>
+
+<figure class="fig" style="--h:330px">
+  <a class="zoom" href="https://arxiv.org/html/2603.28764v2/figures/rich_lazy.png" target="_blank" rel="noopener" aria-label="Open figure at full size"><img src="https://arxiv.org/html/2603.28764v2/figures/rich_lazy.png" alt="Rich and lazy networks have similar PCA shapes but different intrinsic grids; a bar chart shows high extrinsic and lower intrinsic similarity" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').classList.add('broken')"></a>
+  <p class="missing">The figure could not be loaded from arXiv. <a href="https://arxiv.org/html/2603.28764v2" target="_blank" rel="noopener">View it in the paper</a>.</p>
+  <figcaption>Panel b: the two networks look similar from outside. Panel c: their inner geometry differs. Panel d: Procrustes (black) reports near-perfect similarity, and MSA (orange) does not.<span class="credit">Source: Figure 5, Cayco-Gajic and Pellegrino, <a href="https://arxiv.org/html/2603.28764v2" target="_blank" rel="noopener">arXiv:2603.28764</a>. © the authors, shown from arXiv with attribution (arXiv non-exclusive licence). Figure unmodified.</span></figcaption>
+</figure>
+<h2 id="results"><i>6</i>Results and comparison</h2>
+
+<div class="tbl"><table><thead><tr><th>Experiment</th><th>What older tools reported</th><th>What MSA showed</th></tr></thead><tbody><tr><td>Rich and lazy networks</td><td>Procrustes: near-perfect similarity</td><td>Low similarity compared with the variation between random seeds</td></tr><tr><td>Networks that differ in training regime, task and seed</td><td>RSA, CKA and CCA missed the nested structure</td><td>Similarity rose steadily with the number of shared settings</td></tr><tr><td>Recurrent networks and state-space models on a memory task</td><td>RSA rated trained and untrained state-space models as equally similar to a trained recurrent network. DSA rated untrained recurrent networks as most similar to trained state-space models</td><td>Similarity tracked both architecture and training</td></tr><tr><td>Stable Diffusion XL</td><td>Hard to address with standard measures</td><td>Systematic change in geometry as the guidance level changes</td></tr></tbody></table></div><p class="tnote">Summary of Sections 3.1 to 3.3 of the paper. The paper reports these results mainly as charts.</p>
+
+<figure class="fig" style="--h:470px">
+  <a class="zoom" href="https://arxiv.org/html/2603.28764v2/figures/metrics_comparison.png" target="_blank" rel="noopener" aria-label="Open figure at full size"><img src="https://arxiv.org/html/2603.28764v2/figures/metrics_comparison.png" alt="Similarity matrices for MSA, RSA and CCA, and a line chart where only MSA rises clearly with shared settings" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').classList.add('broken')"></a>
+  <p class="missing">The figure could not be loaded from arXiv. <a href="https://arxiv.org/html/2603.28764v2" target="_blank" rel="noopener">View it in the paper</a>.</p>
+  <figcaption>Panel b, lower right: as networks share more settings with a reference model, MSA (orange) climbs clearly. Most other measures stay high throughout.<span class="credit">Source: Figure 6, Cayco-Gajic and Pellegrino, <a href="https://arxiv.org/html/2603.28764v2" target="_blank" rel="noopener">arXiv:2603.28764</a>. © the authors, shown from arXiv with attribution (arXiv non-exclusive licence). Figure unmodified.</span></figcaption>
+</figure>
+<h2 id="limits"><i>7</i>Limits and open questions</h2>
+<ul><li>MSA needs access to the network itself, not only to recorded activity. For brain data, a model must first be fitted to the recordings.</li><li>The input surface must be known or approximated. For images, the authors work on low-dimensional slices built by blending a few examples.</li><li>RSA and CKA still work well when only a few samples are available. The authors present MSA as a complement, not a universal replacement.</li></ul>
+<h3>Where this points</h3>
+<p>undefined</p>
+<h2 id="credits"><i>8</i>Credits and sources</h2>
+<div class="cite">
+<p><b>Paper.</b> N. Alex Cayco-Gajic, Arthur Pellegrino (equal contribution). <em>Geometry-Aware Similarity Metrics for Neural Representations on Riemannian and Statistical Manifolds.</em> NeurIPS 2026. <a href="https://arxiv.org/abs/2603.28764" target="_blank" rel="noopener">arXiv:2603.28764</a> (v2, 7 November 2026).</p>
+<p><b>Figures.</b> Loaded from the arXiv version of the paper and shown unmodified. All rights remain with the authors. © the authors, shown from arXiv with attribution (arXiv non-exclusive licence).</p>
+<p><b>Award.</b> <a href="https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/" target="_blank" rel="noopener">NeurIPS 2026 Best Paper Awards</a>, NeurIPS Blog, 8 December 2026.</p>
+<p><b>This page</b> is a plain-language summary written with AI assistance and curated by Yathish Reddy. Numbers come from the paper. Where this page and the paper differ, the paper is correct.</p>
+</div>
+<div class="next"><a href="../index.html">← All five papers and themes</a><a href="../scale-sensitive-shattering/index.html">Next: Exactly how precisely can we learn from examples? →</a></div>
+    </main>
+  </div>
+  <footer class="f">© 2026 Yathish Reddy · Explanations are written for this site. Figures belong to the authors of each paper and are credited where they appear.</footer>
+</div>
+</body>
+</html>

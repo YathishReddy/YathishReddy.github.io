@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://yathishreddy.github.io/themes/neurips-2026/movebench/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#14202A">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MoveBench explained · NeurIPS 2026 Best Paper</title>
+<meta name="description" content="This is the first large benchmark for forecasting how wild animals move: 2.6 million GPS points from 800 animals of 110 species. It scores whole probability maps instead of single guesses. Under that test, deep learning does not reliably beat simple models, and most methods struggle with animals they have not seen.">
+<meta name="author" content="Yathish Reddy">
+<meta property="og:title" content="MoveBench explained · NeurIPS 2026 Best Paper">
+<meta property="og:description" content="This is the first large benchmark for forecasting how wild animals move: 2.6 million GPS points from 800 animals of 110 species. It scores whole probability maps instead of single guesses. Under that test, deep learning does not reliably beat simple models, and most methods struggle with animals they have not seen.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yathishreddy.github.io/themes/neurips-2026/movebench/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../signal/assets/math.css">
+<link rel="stylesheet" href="../../../themes/assets/themes.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Where will the animal go next, and how sure are we?: MoveBench explained","datePublished":"2026-12-19","author":{"@type":"Person","name":"Yathish Reddy","url":"https://yathishreddy.github.io/"},"mainEntityOfPage":"https://yathishreddy.github.io/themes/neurips-2026/movebench/","about":{"@type":"ScholarlyArticle","name":"MoveBench: A Benchmark for Global-Scale Wildlife Movement Forecasting","url":"https://arxiv.org/abs/2609.15780"}}</script>
+</head>
+<body>
+<div class="wrap paper">
+  <div class="sitebar">
+    <a class="home" href="../../../index.html">Yathish Reddy</a>
+    <nav aria-label="Site"><a href="../index.html">All five papers</a><a href="../../index.html">Research Themes</a><a href="../../../signal/index.html">Signal Weekly</a></nav>
+  </div>
+  <header class="m">
+    <p class="kick">NeurIPS 2026 · Best Paper, Evaluations and Datasets Track</p>
+    <h1>Where will the animal go next, and how sure are we?</h1>
+    <p class="intro">MoveBench: A Benchmark for Global-Scale Wildlife Movement Forecasting</p>
+    <p class="by">Justin Kay, Shir Bar, Ellen O. Aikens and 28 others, led by MIT. </p>
+    <div class="links"><a class="btn primary" href="https://arxiv.org/abs/2609.15780" target="_blank" rel="noopener">Read the paper</a><a class="btn" href="https://openreview.net/forum?id=6ss3Wyzv27" target="_blank" rel="noopener">OpenReview</a><a class="btn" href="https://neurips.cc/virtual/2026/oral/139750" target="_blank" rel="noopener">NeurIPS talk page</a><a class="btn" href="https://data.csail.mit.edu/movebench/" target="_blank" rel="noopener">Data and code</a></div>
+  </header>
+  <div class="cols">
+    <nav class="toc" aria-label="On this page"><ol><li><a href="#problem"><b>1</b>The problem</a></li><li><a href="#lit"><b>2</b>Literature survey</a></li><li><a href="#idea"><b>3</b>The proposed idea</a></li><li><a href="#detail"><b>4</b>The idea in detail</a></li><li><a href="#why"><b>5</b>How and why it works</a></li><li><a href="#results"><b>6</b>Results and comparison</a></li><li><a href="#limits"><b>7</b>Limits and open questions</a></li><li><a href="#credits"><b>8</b>Credits and sources</a></li></ol></nav>
+    <main class="body">
+      <div class="tldr"><p class="lab">TL;DR</p><p>This is the first large benchmark for forecasting how wild animals move: 2.6 million GPS points from 800 animals of 110 species. It scores whole probability maps instead of single guesses. Under that test, deep learning does not reliably beat simple models, and most methods struggle with animals they have not seen.</p></div>
+<h2 id="problem"><i>1</i>The problem</h2>
+<p>Roads, farms and a changing climate all affect where animals travel. If we could forecast movement, we could plan wildlife corridors before building rather than after. Yet most research on animal tracks explains past movement. Few studies test whether a method can predict the future, and there was no shared way to compare those that do.</p>
+<p>Benchmarks for cars and people do not transfer well. A car follows a road map. An animal can go anywhere, it responds to weather, plants and terrain, and several futures may be equally likely.</p>
+<h2 id="lit"><i>2</i>Literature survey</h2>
+<ul><li><b>Trajectory benchmarks.</b> GeoLife and T-Drive (both 2010), Porto taxis (2015) and WorldTrace (2024) contain many more GPS points, but they cover vehicles and people on roads and score a single best guess.</li><li><b>Step-selection models.</b> Avgar et al. (2016) describe movement as a series of choices: from here, which nearby place does the animal prefer? This approach, called iSSF, is widely used in ecology.</li><li><b>Deep learning for movement.</b> MoveFormer (Cífka et al., 2023) uses a transformer that looks at the animal's earlier steps. deepSSF (Forrest et al., 2026) reads maps of the surroundings as images.</li><li><b>Scoring a forecast fairly.</b> Gneiting and Raftery (2007) set out scoring rules that reward honest probabilities. Weather forecasting has used them for years.</li></ul>
+
+<div class="tbl"><table><thead><tr><th>Benchmark</th><th class="n">GPS points</th><th class="n">Classes</th><th class="n">Environmental factors</th><th class="n">Space</th><th class="n">Scores probabilities?</th></tr></thead><tbody><tr><td>GeoLife</td><td class="n">23.6M</td><td class="n">10</td><td class="n">0</td><td class="n">Roads</td><td class="n">No</td></tr><tr><td>Porto</td><td class="n">83M</td><td class="n">1</td><td class="n">4</td><td class="n">Roads</td><td class="n">No</td></tr><tr><td>T-Drive</td><td class="n">790M</td><td class="n">1</td><td class="n">0</td><td class="n">Roads</td><td class="n">No</td></tr><tr><td>WorldTrace</td><td class="n">8.8B</td><td class="n">1</td><td class="n">0</td><td class="n">Roads</td><td class="n">No</td></tr><tr class="hl"><td>MoveBench</td><td class="n">2.6M</td><td class="n">110</td><td class="n">160</td><td class="n">Whole globe</td><td class="n">Yes</td></tr></tbody></table></div><p class="tnote">From Table 1 of the paper. For MoveBench, classes are species.</p>
+<h2 id="idea"><i>3</i>The proposed idea</h2>
+<p><b>MoveBench</b> combines three things: a large and carefully selected set of animal tracks, environmental maps for every point on those tracks, and a scoring method that judges the whole forecast.</p>
+<p>The forecast itself is a <b>probability map</b>. Given an animal's past path and surroundings, a method must say how likely each place is after 1 hour, 12 hours, 1 day and 7 days.</p>
+
+<figure class="fig" style="--h:560px">
+  <a class="zoom" href="https://arxiv.org/html/2609.15780v3/l2_vs_energy.png" target="_blank" rel="noopener" aria-label="Open figure at full size"><img src="https://arxiv.org/html/2609.15780v3/l2_vs_energy.png" alt="Two likely regions with an L2-optimal point between them; under L2 error don't move wins 921 comparisons, under the energy score movement methods win 920" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').classList.add('broken')"></a>
+  <p class="missing">The figure could not be loaded from arXiv. <a href="https://arxiv.org/html/2609.15780v3" target="_blank" rel="noopener">View it in the paper</a>.</p>
+  <figcaption>Top: an animal may go to one of two areas. A distance-based score prefers the cross in the middle, where it is unlikely to go. Bottom: under that score, “don't move” wins 921 comparisons. Under the energy score, real movement methods win 920.<span class="credit">Source: Figure 2, Kay et al., <a href="https://arxiv.org/html/2609.15780v3" target="_blank" rel="noopener">arXiv:2609.15780</a>. Licence: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Figure unmodified.</span></figcaption>
+</figure>
+<p>The paper's overview, with the world map of tracks and the tree of species, is <a href="https://arxiv.org/html/2609.15780v3#S1.F1" target="_blank" rel="noopener">Figure 1 on arXiv</a>.</p>
+<h2 id="detail"><i>4</i>The idea in detail</h2>
+<h3>The data</h3>
+<ul><li>147 existing studies of 800 animals, chosen from public archives and expert contributions.</li><li>160 environmental layers, including weather, vegetation, elevation, sea conditions and human impact. Of these, 64 come from <a href="https://arxiv.org/abs/2507.22291" target="_blank" rel="noopener">AlphaEarth Foundations</a>, a learned summary of satellite data.</li><li>1.7 billion small map tiles, prepared at four spatial scales to match the four time horizons.</li><li>A smaller version, MoveBench-Mini, with ten studies for quick experiments.</li></ul>
+<h3>Two tests of generalisation</h3>
+
+<div class="tbl"><table><thead><tr><th>Test</th><th>Question it answers</th></tr></thead><tbody><tr><td>Temporal split</td><td>Can the method predict later movements of animals it was trained on?</td></tr><tr><td>Individual split</td><td>Can it predict the movements of animals it has never seen, from the same population?</td></tr></tbody></table></div>
+<h3>The score</h3>
+<p>The <b>energy score</b> has two parts. The first measures how far the forecast lies from where the animal went. The second gives credit for spread, so that a forecast is not punished for admitting real uncertainty. Lower is better.</p>
+
+<details class="deep"><summary>The maths, simply<span>Why the energy score prefers an honest forecast</span></summary><div class="deep-body"><div class="mathbox"><div class="mx-step"><div class="mx-t">Energy score</div><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>ES</mtext><mo>=</mo><mtext>average distance to truth</mtext><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>×</mo><mtext>average spread</mtext></mrow></math></div><p class="mx-p">Imagine an animal that is equally likely to go 10 km east or 10 km west. It goes east.</p><div class="mx-step"><div class="mx-t">Forecast A: “it stays in the middle”</div><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>ES</mtext><mo>=</mo><mn>10</mn><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>×</mo><mn>0</mn><mo>=</mo><mrow class="mx-res"><mn>10</mn></mrow></mrow></math></div><div class="mx-step"><div class="mx-t">Forecast B: “half east, half west”</div><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>ES</mtext><mo>=</mo><mfrac><mrow><mn>0</mn><mo>+</mo><mn>20</mn></mrow><mn>2</mn></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>×</mo><mfrac><mrow><mn>0</mn><mo>+</mo><mn>20</mn></mrow><mn>2</mn></mfrac><mo>=</mo><mn>10</mn><mo>−</mo><mn>5</mn><mo>=</mo><mrow class="mx-res"><mn>5</mn></mrow></mrow></math><div class="mx-n">Both forecasts have the same average distance of 10 km, so distance alone cannot separate them. The energy score correctly prefers B.</div></div></div><p class="tnote">The score is equation 1 in the paper. The example is illustrative.</p></div></details>
+<h2 id="why"><i>5</i>How and why it works</h2>
+<p>A benchmark shapes a field by deciding what counts as good. Figure 2 shows this directly. Under a distance-based score, the best “method” is to predict that the animal never moves. Anyone optimising for that score would be led away from useful forecasts. A proper scoring rule can only be optimised by reporting the true probabilities.</p>
+<p>The second useful decision is the individual split. Testing only on later movements of known animals would have made the newest models look stronger than they are. Testing on new animals shows how much of that skill is tied to particular individuals.</p>
+
+<figure class="fig" style="--h:560px">
+  <a class="zoom" href="https://arxiv.org/html/2609.15780v3/qualitative_draft_v6_best_covariates_0_maptop.png" target="_blank" rel="noopener" aria-label="Open figure at full size"><img src="https://arxiv.org/html/2609.15780v3/qualitative_draft_v6_best_covariates_0_maptop.png" alt="Heatmaps of predicted locations for a white stork and a jaguar from several methods at four time horizons" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').classList.add('broken')"></a>
+  <p class="missing">The figure could not be loaded from arXiv. <a href="https://arxiv.org/html/2609.15780v3" target="_blank" rel="noopener">View it in the paper</a>.</p>
+  <figcaption>Forecasts for a white stork (left) and a jaguar (right) from 1 hour to 7 days. Brighter areas are more likely. The dot marks the start and the star marks where the animal went.<span class="credit">Source: Figure 4, Kay et al., <a href="https://arxiv.org/html/2609.15780v3" target="_blank" rel="noopener">arXiv:2609.15780</a>. Licence: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Figure unmodified.</span></figcaption>
+</figure>
+<h2 id="results"><i>6</i>Results and comparison</h2>
+
+<div class="tbl"><table><thead><tr><th>Method</th><th>What it uses</th><th>Known animals, later times</th><th>New animals</th></tr></thead><tbody><tr><td>Don't move</td><td>Nothing</td><td>Reference, score fixed at 1</td><td>Reference, score fixed at 1</td></tr><tr><td>Correlated random walk</td><td>Typical step lengths and turns</td><td>Simple baseline</td><td>Hard to beat</td></tr><tr><td>iSSF, linear</td><td>Step choice and environment</td><td>Often beats the random walk</td><td>Does not consistently beat it</td></tr><tr><td>deepSSF</td><td>Image-like maps of the surroundings</td><td><b>Best overall</b></td><td>Worst: a large drop</td></tr><tr><td>MoveFormer</td><td>Past path, trained across species</td><td>Very close second</td><td><b>Best average over both tests</b></td></tr></tbody></table></div><p class="tnote">Summary of Section 6 and Figure 3 of the paper, which reports these comparisons as charts. The paper also tests iSSF with a small neural network.</p>
+
+<figure class="fig" style="--h:400px">
+  <a class="zoom" href="https://arxiv.org/html/2609.15780v3/energy_scores_by_distance_group.svg" target="_blank" rel="noopener" aria-label="Open figure at full size"><img src="https://arxiv.org/html/2609.15780v3/energy_scores_by_distance_group.svg" alt="Normalised energy scores by method, animal group and time horizon, for the temporal and individual splits" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').classList.add('broken')"></a>
+  <p class="missing">The figure could not be loaded from arXiv. <a href="https://arxiv.org/html/2609.15780v3" target="_blank" rel="noopener">View it in the paper</a>.</p>
+  <figcaption>Energy score by animal group (lower is better). Top row: known animals at later times. Bottom row: new animals, where most methods move up towards or above the simple baselines.<span class="credit">Source: Figure 3 (bottom), Kay et al., <a href="https://arxiv.org/html/2609.15780v3" target="_blank" rel="noopener">arXiv:2609.15780</a>. Licence: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Figure unmodified.</span></figcaption>
+</figure>
+<p>Three findings follow:</p>
+<ol><li>Methods predict the future of known animals better than the behaviour of new ones.</li><li>Deep learning does not consistently beat a simple linear model.</li><li>More environmental data is not always better. The AlphaEarth layers alone gave the best average result, and adding the other 96 layers brought no benefit for most methods.</li></ol>
+<h2 id="limits"><i>7</i>Limits and open questions</h2>
+<ul><li>The data inherits the bias of existing studies towards certain species and regions.</li><li>Averages hide biological differences between species. The authors caution against drawing ecological conclusions from benchmark scores alone.</li><li>The abstract on the NeurIPS site gives slightly different totals (1.6 billion tiles, more than 800 animals). This page uses the current arXiv version.</li></ul>
+<h3>Where this points</h3>
+<p>undefined</p>
+<h2 id="credits"><i>8</i>Credits and sources</h2>
+<div class="cite">
+<p><b>Paper.</b> Justin Kay, Shir Bar, Ellen O. Aikens, Martin Becker, Francesca Cagnacci, Juliet Cohen, Scott W. Forrest, Jessica Kendall-Bar, Madeleine Lucas, Macon Overcast, Meredith S. Palmer, Will Rogers, Nicholas J. Russo, Christian Rutz, Larissa T. Beumer, Michael B. Brown, Ying-Chi Chan, Sarah C. Davidson, Diego Ellis Soto, Anne G. Hertel, Roland Kays, Benjamin Koger, Guram Mikaberidze, Thomas Mueller, Ruth Oliver, Thorsten Papenbrock, Robert Patchett, Jared A. Stabach, Dane Taylor, Scott W. Yanco, Sara Beery. <em>MoveBench: A Benchmark for Global-Scale Wildlife Movement Forecasting.</em> NeurIPS 2026. <a href="https://arxiv.org/abs/2609.15780" target="_blank" rel="noopener">arXiv:2609.15780</a> (v3, 8 December 2026).</p>
+<p><b>Figures.</b> Loaded from the arXiv version of the paper and shown unmodified. All rights remain with the authors. Licence: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+<p><b>Award.</b> <a href="https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/" target="_blank" rel="noopener">NeurIPS 2026 Best Paper Awards</a>, NeurIPS Blog, 8 December 2026.</p>
+<p><b>This page</b> is a plain-language summary written with AI assistance and curated by Yathish Reddy. Numbers come from the paper. Where this page and the paper differ, the paper is correct.</p>
+</div>
+<div class="next"><a href="../index.html">← All five papers and themes</a><a href="../nemotron-cascade/index.html">Next: Teach a model one subject at a time →</a></div>
+    </main>
+  </div>
+  <footer class="f">© 2026 Yathish Reddy · Explanations are written for this site. Figures belong to the authors of each paper and are credited where they appear.</footer>
+</div>
+</body>
+</html>

@@ -172,6 +172,15 @@ section.s{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px 48px;p
 @media (max-width:560px){.signal-head{padding:24px 20px 18px}.cols{padding:0 20px 20px}.latest{padding:20px}}
 @media (max-width:640px){.latest{grid-template-columns:1fr}}
 
+/* research themes */
+.edlist{list-style:none;margin:20px 0 22px;padding:0;border-top:1px solid var(--line)}
+.edlist li{border-bottom:1px solid var(--line)}
+.edlist a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;padding-block:13px;text-decoration:none;color:var(--ink)}
+.edlist a:hover b{color:var(--accent)}
+.edlist b{font-weight:500}
+.edlist span{font-size:14px;color:var(--muted)}
+@media (max-width:560px){.edlist a{grid-template-columns:1fr}}
+
 /* contact */
 .contact-list{display:grid;gap:10px;margin-top:6px;font-size:15.5px}
 .contact-list div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px}
@@ -201,6 +210,7 @@ footer.f{padding-block:28px 0;font-size:13.5px;color:var(--muted);display:flex;j
       <a href="#work">Work</a>
       <a href="#patents">Patents</a>
       <a href="#education">Education</a>
+      <a class="hl" href="themes/index.html">Themes</a>
       <a class="hl" href="signal/index.html">Signal Weekly</a>
     </nav>
   </div>
@@ -251,6 +261,25 @@ footer.f{padding-block:28px 0;font-size:13.5px;color:var(--muted);display:flex;j
           <a class="btn" href="signal/index.html">All issues</a>
           <a class="btn" href="signal/subscribe/index.html">Subscribe</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="themes">
+    <div class="s-label"><h2>Research Themes</h2></div>
+    <div class="s-body">
+      <h3>NeurIPS 2026: what the best papers tell us</h3>
+      <p>Signal Weekly covers the week. Research Themes steps back to show where the field is moving. The first edition draws four themes from this year's NeurIPS awards and explains each of the five Best Papers in plain language, from the problem to the results.</p>
+      <ul class="edlist">
+        <li><a href="themes/neurips-2026/nemotron-cascade/index.html"><b>Teach a model one subject at a time</b><span>Nemotron-Cascade</span></a></li>
+        <li><a href="themes/neurips-2026/metric-similarity-analysis/index.html"><b>Compare how networks think, not how their activations look</b><span>Metric similarity analysis</span></a></li>
+        <li><a href="themes/neurips-2026/scale-sensitive-shattering/index.html"><b>Exactly how precisely can we learn from examples?</b><span>Learning theory</span></a></li>
+        <li><a href="themes/neurips-2026/acorn/index.html"><b>Ask the expert only the questions that change the answer</b><span>ACORN</span></a></li>
+        <li><a href="themes/neurips-2026/movebench/index.html"><b>Where will the animal go next, and how sure are we?</b><span>MoveBench</span></a></li>
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="themes/neurips-2026/index.html">See the themes</a>
+        <a class="btn" href="themes/index.html">All editions</a>
       </div>
     </div>
   </section>

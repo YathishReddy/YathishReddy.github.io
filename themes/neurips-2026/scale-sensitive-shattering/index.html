@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://yathishreddy.github.io/themes/neurips-2026/scale-sensitive-shattering/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#14202A">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scale-sensitive shattering explained · NeurIPS 2026 Best Paper</title>
+<meta name="description" content="Learning theory has a clean rule for when yes/no questions can be learned from examples. For questions with numerical answers, the known rules lost a constant factor in precision. This paper removes that loss, and uses the sharper result to show when generative models can and cannot be reliably compared.">
+<meta name="author" content="Yathish Reddy">
+<meta property="og:title" content="Scale-sensitive shattering explained · NeurIPS 2026 Best Paper">
+<meta property="og:description" content="Learning theory has a clean rule for when yes/no questions can be learned from examples. For questions with numerical answers, the known rules lost a constant factor in precision. This paper removes that loss, and uses the sharper result to show when generative models can and cannot be reliably compared.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yathishreddy.github.io/themes/neurips-2026/scale-sensitive-shattering/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../signal/assets/math.css">
+<link rel="stylesheet" href="../../../themes/assets/themes.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Exactly how precisely can we learn from examples?: Scale-sensitive shattering explained","datePublished":"2026-12-19","author":{"@type":"Person","name":"Yathish Reddy","url":"https://yathishreddy.github.io/"},"mainEntityOfPage":"https://yathishreddy.github.io/themes/neurips-2026/scale-sensitive-shattering/","about":{"@type":"ScholarlyArticle","name":"Scale-Sensitive Shattering: Learnability and Evaluability at Optimal Scale","url":"https://arxiv.org/abs/2605.13684"}}</script>
+</head>
+<body>
+<div class="wrap paper">
+  <div class="sitebar">
+    <a class="home" href="../../../index.html">Yathish Reddy</a>
+    <nav aria-label="Site"><a href="../index.html">All five papers</a><a href="../../index.html">Research Themes</a><a href="../../../signal/index.html">Signal Weekly</a></nav>
+  </div>
+  <header class="m">
+    <p class="kick">NeurIPS 2026 · Best Paper, Main Track</p>
+    <h1>Exactly how precisely can we learn from examples?</h1>
+    <p class="intro">Scale-Sensitive Shattering: Learnability and Evaluability at Optimal Scale</p>
+    <p class="by">Shashaank Aiyer, Yishay Mansour, Shay Moran, Han Shao, Tom Waknine. University of Maryland, Tel Aviv University, Technion, Google Research.</p>
+    <div class="links"><a class="btn primary" href="https://arxiv.org/abs/2605.13684" target="_blank" rel="noopener">Read the paper</a><a class="btn" href="https://openreview.net/forum?id=qoanAQUemS" target="_blank" rel="noopener">OpenReview</a><a class="btn" href="https://neurips.cc/virtual/2026/oral/149341" target="_blank" rel="noopener">NeurIPS talk page</a></div>
+  </header>
+  <div class="cols">
+    <nav class="toc" aria-label="On this page"><ol><li><a href="#problem"><b>1</b>The problem</a></li><li><a href="#lit"><b>2</b>Literature survey</a></li><li><a href="#idea"><b>3</b>The proposed idea</a></li><li><a href="#detail"><b>4</b>The idea in detail</a></li><li><a href="#why"><b>5</b>How and why it works</a></li><li><a href="#results"><b>6</b>Results and comparison</a></li><li><a href="#limits"><b>7</b>Limits and open questions</a></li><li><a href="#credits"><b>8</b>Credits and sources</a></li></ol></nav>
+    <main class="body">
+      <div class="tldr"><p class="lab">TL;DR</p><p>Learning theory has a clean rule for when yes/no questions can be learned from examples. For questions with numerical answers, the known rules lost a constant factor in precision. This paper removes that loss, and uses the sharper result to show when generative models can and cannot be reliably compared.</p></div>
+<h2 id="problem"><i>1</i>The problem</h2>
+<p>Suppose a model predicts a number, such as tomorrow's temperature. We test it on a sample and see a small average error. <b>When can we trust that the sample reflects reality, for every model we might have chosen?</b></p>
+<p>For yes/no predictions, this was settled decades ago. One quantity, the VC dimension, tells us whether learning is possible. For numerical predictions, the answer depends on the precision we ask for, called the <b>scale</b> and written γ (gamma). A family of models may be learnable to within 5 degrees and hopeless to within 1 degree.</p>
+<p>The existing theorems had a mismatch. Knowing that a family is simple at scale γ guaranteed trustworthy averages only at a coarser scale, about 2γ. It was unclear whether the factor of two was a law of nature or a weakness in the proofs.</p>
+<h2 id="lit"><i>2</i>Literature survey</h2>
+<p>The question has a long history. The table follows the guarantee that a simple family at scale γ gives for trustworthy averages, known as uniform convergence.</p>
+
+<div class="tbl"><table><thead><tr><th>Work</th><th>Guaranteed precision</th><th>Comment</th></tr></thead><tbody><tr><td>Vapnik and Chervonenkis (1971)</td><td>Exact</td><td>Yes/no predictions only</td></tr><tr><td>Kearns and Schapire (1994)</td><td>–</td><td>Introduced the fat-shattering dimension to learning theory</td></tr><tr><td>Alon, Ben-David, Cesa-Bianchi and Haussler (1997)</td><td>cγ, with c at least 10</td><td>First general result for numerical predictions</td></tr><tr><td>Bartlett and Long (1998)</td><td>cγ, for any c above 2</td><td>Much closer, but a factor of two remained</td></tr><tr><td>Long (2001)</td><td>Optimal for learning only</td><td>Needed more samples, and left trustworthy averages open</td></tr><tr><td>This paper (2026)</td><td><b>γ</b></td><td>The best possible</td></tr></tbody></table></div><p class="tnote">Based on the introduction and related work of the paper.</p>
+<p>A second thread concerns generative models. <a href="https://arxiv.org/abs/2604.05324" target="_blank" rel="noopener">Aiyer et al. (2026)</a> asked when a finite sample can tell us which of two generative models is closer to reality. They answered it for yes/no tests and left numerical tests open.</p>
+<h2 id="idea"><i>3</i>The proposed idea</h2>
+<p>The main theorem says that three properties of a bounded family of functions are <b>the same property</b>:</p>
+<ol><li>averages can be trusted for the whole family at once, to precision γ;</li><li>the family can be learned from examples, to precision γ/2;</li><li>the family is not infinitely flexible at any scale coarser than γ.</li></ol>
+<p>If one holds, all three hold. No constant factor is lost in between.</p>
+<p>“Flexible” has an exact meaning here. A set of inputs is <em>fat-shattered</em> when the family contains functions that go clearly above or clearly below a threshold at each input, in every possible combination. The largest such set gives the fat-shattering dimension.</p>
+
+<figure class="fig own">
+  <div class="svgbox"><svg viewBox="0 48 640 252" role="img" aria-label="Two inputs, each with a band of width gamma around a threshold. Four functions pass above or below the bands in all four combinations.">
+<rect x="150" y="125" width="80" height="60" rx="3" fill="var(--accent)" opacity=".16"/><rect x="410" y="105" width="80" height="60" rx="3" fill="var(--accent)" opacity=".16"/>
+<line x1="150" x2="230" y1="155" y2="155" stroke="var(--accent)" stroke-dasharray="4 4"/><line x1="410" x2="490" y1="135" y2="135" stroke="var(--accent)" stroke-dasharray="4 4"/>
+<path d="M60 82.5 C 110 95, 140 95, 190 95 S 380 70, 450 70 S 560 82.5, 590 82.5" fill="none" stroke="var(--t1)" stroke-width="2.2" /><path d="M60 155 C 110 105, 140 105, 190 105 S 380 205, 450 205 S 560 155, 590 155" fill="none" stroke="var(--t2)" stroke-width="2.2" /><path d="M60 147.5 C 110 215, 140 215, 190 215 S 380 80, 450 80 S 560 147.5, 590 147.5" fill="none" stroke="var(--t3)" stroke-width="2.2" /><path d="M60 222.5 C 110 230, 140 230, 190 230 S 380 215, 450 215 S 560 222.5, 590 222.5" fill="none" stroke="var(--t4)" stroke-width="2.2" />
+<line x1="40" x2="610" y1="262" y2="262" stroke="var(--muted)"/>
+<line x1="190" x2="190" y1="256" y2="268" stroke="var(--muted)"/><line x1="450" x2="450" y1="256" y2="268" stroke="var(--muted)"/>
+<text x="190" y="288" text-anchor="middle" font-size="15" fill="var(--ink)">input 1</text><text x="450" y="288" text-anchor="middle" font-size="15" fill="var(--ink)">input 2</text>
+<line x1="502" x2="502" y1="105" y2="165" stroke="var(--ink)"/><line x1="497" x2="507" y1="105" y2="105" stroke="var(--ink)"/><line x1="497" x2="507" y1="165" y2="165" stroke="var(--ink)"/>
+<text x="514" y="140" font-size="15" fill="var(--ink)">gap γ</text></svg></div>
+  <figcaption>Fat-shattering with two inputs. Each shaded band has height γ. The four curves pass above or below the bands in all four combinations, so these two inputs are shattered at scale γ.<span class="credit">Diagram drawn for this page. It is not a figure from the paper.</span></figcaption>
+</figure>
+<h2 id="detail"><i>4</i>The idea in detail</h2>
+<p>The proof turns on <b>covers</b>. A cover is a short list of reference functions such that every function in the family stays close to one entry on the list. If a short list is enough, checking a whole infinite family reduces to checking the list.</p>
+<ol><li><b>Earlier proofs took a detour.</b> They counted functions that are far apart from each other (a packing) and converted that count into a cover. The conversion is where the factor of two was lost.</li><li><b>This proof builds the cover directly.</b> Each function is turned into a simpler label at each input: high, low, or undecided when it falls inside the band.</li><li><b>A known result then limits the number of label patterns.</b> It comes from the theory of partially defined yes/no functions (Alon et al., 2022).</li><li><b>Repeat and refine.</b> Each round gives a tighter box around each function. The remaining error shrinks geometrically towards γ/2, while the list stays short.</li></ol>
+<h3>How long must the list be?</h3>
+<p>The second theorem maps this out. Let γ* be the finest scale at which the family is still simple, and n the number of inputs. The chart shows how the logarithm of the list length grows.</p>
+
+<figure class="fig own">
+  <div class="svgbox"><svg viewBox="0 34 640 150" role="img" aria-label="Number line of scales. Below half of gamma star the cover grows linearly in n, between half and twice gamma star it grows at most as log squared n, above twice gamma star as log n.">
+<rect x="30" y="70" width="140" height="44" fill="var(--t3)" opacity=".22"/><rect x="170" y="70" width="270" height="44" fill="var(--t4)" opacity=".22"/><rect x="440" y="70" width="170" height="44" fill="var(--t2)" opacity=".22"/>
+<line x1="30" x2="610" y1="114" y2="114" stroke="var(--ink)"/>
+<g stroke="var(--ink)"><line x1="170" x2="170" y1="64" y2="122"/><line x1="440" x2="440" y1="64" y2="122"/></g>
+<g font-size="16" fill="var(--ink)" text-anchor="middle"><text x="100" y="98">linear in n</text><text x="305" y="98">at most log² n</text><text x="525" y="98">at most log n</text>
+<text x="170" y="144">γ*/2</text><text x="440" y="144">2γ*</text></g>
+<g font-size="14" fill="var(--muted)" text-anchor="middle"><text x="100" y="54">not learnable</text><text x="305" y="54">learnable</text><text x="525" y="54">learnable, smaller cover</text><text x="320" y="176">coarser scale →</text></g></svg></div>
+  <figcaption>Growth of the cover at different scales. Below γ*/2 it is too fast for learning. Above that point it is slow enough. The exact boundary case γ = γ*/2 can go either way.<span class="credit">Diagram drawn for this page. It is not a figure from the paper.</span></figcaption>
+</figure>
+<p>This also answers a question raised in 1997: can the log² n term be improved to log n? Yes at scales above 2γ*, and in general no at scales below γ*.</p>
+
+<details class="deep"><summary>The maths, simply<span>What the better bounds save</span></summary><div class="deep-body"><div class="mathbox"><div class="mx-step"><div class="mx-t">Samples needed at the optimal learning scale, before (Long, 2001)</div><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>n</mi><mo>≈</mo><mfrac><mi>d</mi><msup><mi>ε</mi><mn>3</mn></msup></mfrac></mrow></math><div class="mx-n">d is the fat-shattering dimension and ε is the extra error allowed. Logarithmic terms are left out.</div></div><div class="mx-step"><div class="mx-t">Samples needed now</div><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>n</mi><mo>≈</mo><mfrac><mi>d</mi><msup><mi>ε</mi><mn>2</mn></msup></mfrac></mrow></math></div><div class="mx-step"><div class="mx-t">Saving at ε = 0.01</div><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mi>d</mi><mo>/</mo><msup><mi>ε</mi><mn>3</mn></msup></mrow><mrow><mi>d</mi><mo>/</mo><msup><mi>ε</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mi>ε</mi></mfrac><mo>=</mo><mrow class="mx-res"><mrow><mn>100</mn><mtext> times fewer</mtext></mrow></mrow></mrow></math><div class="mx-n">This is the ratio of the two formulas. It ignores constants and logarithmic terms, so it is a guide and not a practical sample count.</div></div></div></div></details>
+<h2 id="why"><i>5</i>How and why it works</h2>
+<p>The loss in earlier work came from an indirect route. Functions that are γ apart can be counted, but a list built from that count only guarantees closeness to within γ, when γ/2 was needed. By allowing reference functions that need not belong to the family, the new proof places each one in the middle of a box. Every function in the box is then at most half a box away.</p>
+<p>The authors also explain why the constant matters. In their application to generative models, the argument gives nothing useful with the old factor of two. With the factor removed, it yields a complete answer. A small numerical improvement opens up a new type of result.</p>
+<h2 id="results"><i>6</i>Results and comparison</h2>
+<p>This is a theory paper, so its results are theorems and not benchmark scores.</p>
+
+<div class="tbl"><table><thead><tr><th>Question</th><th>Before</th><th>After this paper</th></tr></thead><tbody><tr><td>Precision of trustworthy averages</td><td>2γ (any factor above 2)</td><td>γ, which is optimal</td></tr><tr><td>Samples for learning at the optimal scale</td><td>about d/ε³</td><td>about d/ε², optimal up to logarithmic terms</td></tr><tr><td>Can log² n be improved to log n?</td><td>Open since 1997</td><td>Yes above 2γ*, not in general below γ*</td></tr><tr><td>Comparing generative models with numerical tests</td><td>Known for yes/no tests only</td><td>Complete two-way answer</td></tr></tbody></table></div>
+<h3>What it means for judging generative models</h3>
+<p>Many scores for generative models ask how well a set of tests can tell generated samples from real ones. The paper proves that every bounded score of this kind falls into one of two groups:</p>
+<ul><li><b>Estimable.</b> With enough real samples, the true score can be estimated as accurately as we like.</li><li><b>Comparable only up to a factor of 3.</b> We can always choose between two models so that the chosen one is at most three times as far from reality as the other, plus a small error. No method can guarantee a factor below 3.</li></ul>
+<p>In the second group, if the better model is at distance 0.1 from the real distribution, the evaluation may still pick one at distance 0.3.</p>
+<h2 id="limits"><i>7</i>Limits and open questions</h2>
+<ul><li>The results describe what is possible in the worst case and in the limit of large samples. They do not predict the error of a particular trained network.</li><li>The factor-of-3 result is most meaningful when the set of possible data points is infinite. For a finite set, every such score can be estimated with enough samples.</li><li>The authors leave open the remaining logarithmic terms and the behaviour between γ* and 2γ*.</li></ul>
+<h3>Where this points</h3>
+<p>undefined</p>
+<h2 id="credits"><i>8</i>Credits and sources</h2>
+<div class="cite">
+<p><b>Paper.</b> Shashaank Aiyer, Yishay Mansour, Shay Moran, Han Shao, Tom Waknine. <em>Scale-Sensitive Shattering: Learnability and Evaluability at Optimal Scale.</em> NeurIPS 2026. <a href="https://arxiv.org/abs/2605.13684" target="_blank" rel="noopener">arXiv:2605.13684</a> (v2, 29 September 2026).</p>
+<p><b>Figures.</b> The diagrams on this page were drawn for this site. The paper contains one technical figure, which is not reproduced here.</p>
+<p><b>Award.</b> <a href="https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/" target="_blank" rel="noopener">NeurIPS 2026 Best Paper Awards</a>, NeurIPS Blog, 8 December 2026.</p>
+<p><b>This page</b> is a plain-language summary written with AI assistance and curated by Yathish Reddy. Numbers come from the paper. Where this page and the paper differ, the paper is correct.</p>
+</div>
+<div class="next"><a href="../index.html">← All five papers and themes</a><a href="../acorn/index.html">Next: Ask the expert only the questions that change the answer →</a></div>
+    </main>
+  </div>
+  <footer class="f">© 2026 Yathish Reddy · Explanations are written for this site. Figures belong to the authors of each paper and are credited where they appear.</footer>
+</div>
+</body>
+</html>

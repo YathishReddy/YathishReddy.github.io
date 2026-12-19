@@ -6,6 +6,9 @@ Personal site and the Signal Weekly archive. Plain HTML, no build step.
 index.html                 profile
 signal/index.html          newsletter archive
 signal/YYYY-MM-DD/index.html  one folder per issue
+themes/index.html          Research Themes: list of editions
+themes/<edition>/          one folder per edition, one subfolder per paper
+themes/assets/themes.css   shared styles for Research Themes
 feed.xml                   RSS for Signal Weekly
 signal/subscribe/          subscribe page (Feedly, Inoreader, copy feed URL)
 .nojekyll                  tells GitHub Pages to serve files as-is
@@ -25,6 +28,12 @@ Every page's `<head>` includes the five icon tags (`rel="icon"` ×2, `apple-touc
 5. Generate the feed item and paste it at the top of `feed.xml` (update `lastBuildDate`):
    `node scripts/feed-item.mjs signal/YYYY-MM-DD/index.html "Issue NN: Title" "Sat, DD Mon YYYY 08:00:00 +0530"`
    It builds a rich summary of every pick, with each link pointing back to this site.
+
+## Research Themes
+Each edition (for example `themes/neurips-2026/`) has an overview page with the themes, a paper-by-theme table and cards, and one page per paper.
+- Paper pages keep one order: problem, literature survey, proposed idea, idea in detail, how and why it works, results and comparison, limits, credits.
+- Read papers on arxiv.org. Figures load from `https://arxiv.org/html/<id>v<n>/...` unmodified, and every caption names the figure number, authors, arXiv link and licence. Diagrams drawn for the site must say so.
+- To add an edition: create the folder, add a row at the top of `themes/index.html`, update the Research Themes block in `index.html`, and add the URLs to `sitemap.xml`.
 
 ## "Where these ideas come from"
 Shared component in `signal/assets/lineage.js` + `lineage.css`. Each issue keeps its `LINEAGE` data, includes both files, leaves an empty `<section class="lineage" id="lineage">`, and calls `SignalLineage.render({lineage:LINEAGE,cards:CARDS,cols:COLS})`. It renders one collapsed section with search, a cited/background toggle, theme chips and accordion entries. New ideas can set `group` (agents, training, arch, gen, serving, compress, eval); otherwise the id map in lineage.js decides.

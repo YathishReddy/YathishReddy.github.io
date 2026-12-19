@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://yathishreddy.github.io/themes/neurips-2026/nemotron-cascade/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#14202A">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nemotron-Cascade explained · NeurIPS 2026 Best Paper</title>
+<meta name="description" content="Reinforcement learning usually mixes maths, code and chat exercises in one pot. This team trains on one subject after another instead. Their 14-billion-parameter model then beats its own 671-billion-parameter teacher on all four LiveCodeBench rows the paper reports.">
+<meta name="author" content="Yathish Reddy">
+<meta property="og:title" content="Nemotron-Cascade explained · NeurIPS 2026 Best Paper">
+<meta property="og:description" content="Reinforcement learning usually mixes maths, code and chat exercises in one pot. This team trains on one subject after another instead. Their 14-billion-parameter model then beats its own 671-billion-parameter teacher on all four LiveCodeBench rows the paper reports.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yathishreddy.github.io/themes/neurips-2026/nemotron-cascade/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../signal/assets/math.css">
+<link rel="stylesheet" href="../../../themes/assets/themes.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Teach a model one subject at a time: Nemotron-Cascade explained","datePublished":"2026-12-19","author":{"@type":"Person","name":"Yathish Reddy","url":"https://yathishreddy.github.io/"},"mainEntityOfPage":"https://yathishreddy.github.io/themes/neurips-2026/nemotron-cascade/","about":{"@type":"ScholarlyArticle","name":"Nemotron-Cascade: Scaling Cascaded Reinforcement Learning for General-Purpose Reasoning Models","url":"https://arxiv.org/abs/2512.13607"}}</script>
+</head>
+<body>
+<div class="wrap paper">
+  <div class="sitebar">
+    <a class="home" href="../../../index.html">Yathish Reddy</a>
+    <nav aria-label="Site"><a href="../index.html">All five papers</a><a href="../../index.html">Research Themes</a><a href="../../../signal/index.html">Signal Weekly</a></nav>
+  </div>
+  <header class="m">
+    <p class="kick">NeurIPS 2026 · Best Paper, Main Track</p>
+    <h1>Teach a model one subject at a time</h1>
+    <p class="intro">Nemotron-Cascade: Scaling Cascaded Reinforcement Learning for General-Purpose Reasoning Models</p>
+    <p class="by">Boxin Wang, Chankyu Lee, Nayeon Lee, Sheng-Chieh Lin, Wenliang Dai, Yang Chen, Yangyi Chen, Zhuolin Yang, Zihan Liu, Mohammad Shoeybi, Bryan Catanzaro, Wei Ping. NVIDIA.</p>
+    <div class="links"><a class="btn primary" href="https://arxiv.org/abs/2512.13607" target="_blank" rel="noopener">Read the paper</a><a class="btn" href="https://openreview.net/forum?id=96v36aMNTx" target="_blank" rel="noopener">OpenReview</a><a class="btn" href="https://neurips.cc/virtual/2026/oral/155023" target="_blank" rel="noopener">NeurIPS talk page</a><a class="btn" href="https://huggingface.co/collections/nvidia/nemotron-cascade" target="_blank" rel="noopener">Models and data</a></div>
+  </header>
+  <div class="cols">
+    <nav class="toc" aria-label="On this page"><ol><li><a href="#problem"><b>1</b>The problem</a></li><li><a href="#lit"><b>2</b>Literature survey</a></li><li><a href="#idea"><b>3</b>The proposed idea</a></li><li><a href="#detail"><b>4</b>The idea in detail</a></li><li><a href="#why"><b>5</b>How and why it works</a></li><li><a href="#results"><b>6</b>Results and comparison</a></li><li><a href="#limits"><b>7</b>Limits and open questions</a></li><li><a href="#credits"><b>8</b>Credits and sources</a></li></ol></nav>
+    <main class="body">
+      <div class="tldr"><p class="lab">TL;DR</p><p>Reinforcement learning usually mixes maths, code and chat exercises in one pot. This team trains on one subject after another instead. Their 14-billion-parameter model then beats its own 671-billion-parameter teacher on all four LiveCodeBench rows the paper reports.</p></div>
+<h2 id="problem"><i>1</i>The problem</h2>
+<p>Reinforcement learning (RL) improves a language model by letting it attempt a task, scoring the attempt, and nudging the model towards higher-scoring behaviour. A general-purpose model must practise many kinds of task, and those tasks behave very differently.</p>
+
+<div class="tbl"><table><thead><tr><th>Task</th><th>How an answer is scored</th><th>Cost of scoring</th></tr></thead><tbody><tr><td>Maths</td><td>A rule checks the final answer</td><td>Fast</td></tr><tr><td>Code</td><td>The program is run against tests</td><td>Slow</td></tr><tr><td>Chat and writing</td><td>A separate reward model gives a score</td><td>Needs a large model</td></tr></tbody></table></div>
+<p>When these are mixed in one batch, quick tasks wait for slow ones. The team must also pick a single answer length, learning rate and schedule that suits none of the tasks particularly well. The paper sets out to remove that compromise.</p>
+<h2 id="lit"><i>2</i>Literature survey</h2>
+<p>The paper builds on four lines of earlier work.</p>
+<ul><li><b>Learning from human preference.</b> <a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener">InstructGPT</a> (Ouyang et al., 2022) trained a reward model on human judgements and used it to guide RL. This is known as RLHF.</li><li><b>Learning from checkable answers.</b> <a href="https://arxiv.org/abs/2501.12948" target="_blank" rel="noopener">DeepSeek-R1</a> (2025) showed that rewards from a strict checker, such as a maths verifier, can produce strong reasoning. <a href="https://arxiv.org/abs/2505.09388" target="_blank" rel="noopener">Qwen3</a> followed a related route. Both mix prompts from many domains in joint training.</li><li><b>The training algorithm.</b> <a href="https://arxiv.org/abs/2402.03300" target="_blank" rel="noopener">GRPO</a> (Shao et al., 2024) scores a group of answers to the same question and rewards those above the group average. <a href="https://arxiv.org/abs/2503.14476" target="_blank" rel="noopener">DAPO</a> (Yu et al., 2025) contributed practical stabilisers.</li><li><b>The direct ancestor.</b> <a href="https://arxiv.org/abs/2505.16400" target="_blank" rel="noopener">AceReason-Nemotron</a> (Chen et al., 2025), from the same group, trained on maths first and code second. Maths training helped code as well, and code training did not damage maths.</li></ul>
+<p><b>The gap:</b> it remained to be shown whether that two-step order would hold across a full set of subjects, including chat, instruction following and software engineering.</p>
+<h2 id="idea"><i>3</i>The proposed idea</h2>
+<p>The proposal is called <b>Cascade RL</b>. After ordinary supervised training, the model goes through five RL stages in a fixed order, from general skills to specialised ones. Each stage has its own data, scoring method, answer length and settings.</p>
+
+<figure class="fig" style="--h:300px">
+  <a class="zoom" href="https://arxiv.org/html/2512.13607v2/pipeline.svg" target="_blank" rel="noopener" aria-label="Open figure at full size"><img src="https://arxiv.org/html/2512.13607v2/pipeline.svg" alt="Training pipeline: base model, multi-stage SFT, RLHF, instruction-following RL, math RL, code RL, SWE RL, Nemotron-Cascade" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').classList.add('broken')"></a>
+  <p class="missing">The figure could not be loaded from arXiv. <a href="https://arxiv.org/html/2512.13607v2" target="_blank" rel="noopener">View it in the paper</a>.</p>
+  <figcaption>The full pipeline. Supervised fine-tuning (SFT) comes first, then five reinforcement learning stages.<span class="credit">Source: Figure 2, Wang et al., <a href="https://arxiv.org/html/2512.13607v2" target="_blank" rel="noopener">arXiv:2512.13607</a>. Licence: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Figure unmodified.</span></figcaption>
+</figure>
+<p>A school timetable is a fair comparison. Pupils do not switch subject with every question. They take a block of lessons with the right teacher and the right kind of exam, then move on.</p>
+<h2 id="detail"><i>4</i>The idea in detail</h2>
+
+<div class="tbl"><table><thead><tr><th>Stage</th><th>What it teaches</th><th>What earns a reward</th></tr></thead><tbody><tr><td>1. RLHF</td><td>Clear, helpful, concise answers</td><td>Score from a 72B reward model</td></tr><tr><td>2. Instruction following</td><td>Obeying exact constraints, such as a word limit</td><td>A rule check; the thinking-only models also need a good quality score</td></tr><tr><td>3. Maths</td><td>Longer and more accurate reasoning</td><td>Correct final answer</td></tr><tr><td>4. Code</td><td>Competitive programming</td><td>All tests pass, otherwise zero</td></tr><tr><td>5. Software engineering</td><td>Repairing real repositories</td><td>How closely the patch matches the known fix in meaning</td></tr></tbody></table></div>
+<h3>Three design choices that matter</h3>
+<ol><li><b>Preference training comes first.</b> It makes answers less wordy and less repetitive. A model that wastes fewer words finishes more problems within its length limit, so every later stage starts from a better place.</li><li><b>Maths training changes the length limit in steps:</b> 24K tokens, then 32K, then 40K for the 8B models. The first step compresses rambling answers, the second stabilises them, and the third allows deeper reasoning on hard problems.</li><li><b>Questions with nothing left to teach are dropped.</b> After each pass, problems the model always solves or never solves are filtered out, and a small share is put back. About 90% of samples then carry a useful signal.</li></ol>
+
+<details class="deep"><summary>The maths, simply<span>How one group of answers becomes a training signal</span></summary><div class="deep-body"><p>For each question the model writes a group of answers. Each answer is judged against the group average.</p><div class="mathbox"><div class="mx-step"><div class="mx-t">Advantage of one answer</div><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>A</mi><mi>i</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>r</mi><mi>i</mi></msub><mo>−</mo><mtext>mean</mtext></mrow><mtext>std</mtext></mfrac></mrow></math><div class="mx-n">r is the reward of that answer. Mean and std are taken over the group.</div></div><div class="mx-step"><div class="mx-t">Example: 8 answers, 2 correct</div><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>mean</mtext><mo>=</mo><mfrac><mn>2</mn><mn>8</mn></mfrac><mo>=</mo><mn>0.25</mn><mo>,</mo><mspace width="0.28em"></mspace><mtext>std</mtext><mo>=</mo><msqrt><mrow><mn>0.25</mn><mo>×</mo><mn>0.75</mn></mrow></msqrt><mo>≈</mo><mn>0.433</mn></mrow></math></div><div class="mx-step"><div class="mx-t">A correct answer is pushed up</div><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>1</mn><mo>−</mo><mn>0.25</mn></mrow><mn>0.433</mn></mfrac><mo>≈</mo><mrow class="mx-res"><mrow><mo form="prefix" lspace="0" rspace="0">+</mo><mn>1.73</mn></mrow></mrow></mrow></math></div><div class="mx-step"><div class="mx-t">A wrong answer is pushed down</div><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mfrac><mrow><mn>0</mn><mo>−</mo><mn>0.25</mn></mrow><mn>0.433</mn></mfrac><mo>≈</mo><mrow class="mx-res"><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.58</mn></mrow></mrow></mrow></math><div class="mx-n">If all 8 are right, or all 8 are wrong, every advantage is zero and nothing is learned. This is why such questions are filtered out.</div></div></div><p class="tnote">The 8-answer example is illustrative. The formula is equation 1 in the paper, which removes the usual KL penalty and uses one gradient update per batch of fresh answers.</p></div></details>
+<h2 id="why"><i>5</i>How and why it works</h2>
+<p>The obvious worry is <b>forgetting</b>: a model that moves on to code may lose its maths. The authors give several reasons why this is mild here.</p>
+<ul><li><b>The model generates its own practice material.</b> Old habits keep appearing in its answers as long as they still earn rewards. In supervised training, by contrast, old examples simply vanish.</li><li><b>RL rewards outcomes, not exact wording.</b> Updates have no need to overwrite knowledge that is still useful.</li><li><b>The subjects mostly agree on what is good.</b> Fewer errors and less padding help everywhere.</li><li><b>General comes before special.</b> Broad habits are set early, so they do not overwrite specialised skills later. Overlap between the prompts of different stages is also kept low.</li></ul>
+<p>The stage-by-stage scores of the 14B model let us check the claim.</p>
+
+<div class="tbl"><table><thead><tr><th>After stage</th><th class="n">Coding (LCB v6)</th><th class="n">Maths (AIME 2025)</th><th class="n">Instructions (IFEval)</th><th class="n">Chat (ArenaHard)</th><th class="n">Bug fixing (SWE-bench)</th></tr></thead><tbody><tr><td>Supervised only</td><td class="n">63.1</td><td class="n">81.1</td><td class="n">69.8</td><td class="n">76.9</td><td class="n">34.5</td></tr><tr><td>RLHF</td><td class="n">72.3</td><td class="n">81.8</td><td class="n">56.2</td><td class="n">93.1</td><td class="n">38.8</td></tr><tr><td>Instruction following</td><td class="n">72.7</td><td class="n">82.3</td><td class="n">81.3</td><td class="n">90.2</td><td class="n">38.4</td></tr><tr><td>Maths</td><td class="n">72.4</td><td class="n">83.3</td><td class="n">84.3</td><td class="n">89.3</td><td class="n">39.7</td></tr><tr><td>Code</td><td class="n">74.8</td><td class="n">83.5</td><td class="n">81.8</td><td class="n">89.8</td><td class="n">39.6</td></tr><tr class="hl"><td>Software engineering</td><td class="n">74.6</td><td class="n">83.3</td><td class="n">81.9</td><td class="n">89.5</td><td class="n">43.1</td></tr></tbody></table></div><p class="tnote">Nemotron-Cascade-14B-Thinking, pass@1 in percent. Collected from Tables 2, 4, 5, 6, 7 and 8 of the paper.</p>
+<p>Two things stand out. The largest jump in coding, from 63.1 to 72.3, came from the RLHF stage, whose prompts contained no coding competition problems. And forgetting is mild but real: RLHF cut the instruction score from 69.8 to 56.2 before the next stage repaired it.</p>
+
+<figure class="fig" style="--h:430px">
+  <a class="zoom" href="https://arxiv.org/html/2512.13607v2/lcb_through_cascade_rl.svg" target="_blank" rel="noopener" aria-label="Open figure at full size"><img src="https://arxiv.org/html/2512.13607v2/lcb_through_cascade_rl.svg" alt="LiveCodeBench v6 accuracy by training stage for the 14B model, crossing the DeepSeek-R1-0528 line during Code RL" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').classList.add('broken')"></a>
+  <p class="missing">The figure could not be loaded from arXiv. <a href="https://arxiv.org/html/2512.13607v2" target="_blank" rel="noopener">View it in the paper</a>.</p>
+  <figcaption>Coding accuracy through the cascade. The 14B model settles above its 671B teacher during the code stage.<span class="credit">Source: Figure 1, Wang et al., <a href="https://arxiv.org/html/2512.13607v2" target="_blank" rel="noopener">arXiv:2512.13607</a>. Licence: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Figure unmodified.</span></figcaption>
+</figure>
+<h2 id="results"><i>6</i>Results and comparison</h2>
+
+<div class="tbl"><table><thead><tr><th>Benchmark</th><th class="n">Qwen3 14B</th><th class="n">DeepSeek-R1-0528 671B (teacher)</th><th class="n">Nemotron-Cascade 8B</th><th class="n">Nemotron-Cascade 14B</th></tr></thead><tbody><tr><td>LiveCodeBench v5</td><td class="n">65.2</td><td class="n">74.8</td><td class="n">74.3</td><td class="n"><b>77.5</b></td></tr><tr><td>LiveCodeBench v6</td><td class="n">63.5</td><td class="n">73.3</td><td class="n">71.1</td><td class="n"><b>74.6</b></td></tr><tr><td>LiveCodeBench Pro 25Q2, easy</td><td class="n">53.6</td><td class="n">63.9</td><td class="n">65.7</td><td class="n"><b>68.9</b></td></tr><tr><td>LiveCodeBench Pro 25Q2, medium</td><td class="n">2.6</td><td class="n">7.0</td><td class="n">6.4</td><td class="n"><b>10.5</b></td></tr><tr><td>IFBench (instructions)</td><td class="n">33.7</td><td class="n">38.0</td><td class="n">40.8</td><td class="n"><b>41.7</b></td></tr><tr><td>AIME 2025 (maths)</td><td class="n">70.4</td><td class="n"><b>87.5</b></td><td class="n">80.1</td><td class="n">83.3</td></tr><tr><td>GPQA-Diamond (science)</td><td class="n">64.0</td><td class="n"><b>81.0</b></td><td class="n">66.5</td><td class="n">69.6</td></tr><tr><td>SWE-bench Verified</td><td class="n">27.4</td><td class="n"><b>57.6</b></td><td class="n">37.2</td><td class="n">43.1</td></tr></tbody></table></div><p class="tnote">Selected rows from Table 1 of the paper, in percent. Bold marks the best score among these four models.</p>
+<p><b>How to read this.</b> The student beats its teacher on 5 of the 14 benchmarks in the full table: the four LiveCodeBench rows and IFBench. The teacher remains ahead on the other nine, including maths, science knowledge and repository repair. The result is a strong coding model at a small size, not a small model that is better at everything.</p>
+<h3>Olympiad programming</h3>
+<p>On the 2025 International Olympiad in Informatics problems, the 14B model scored <b>343.37</b>, just above the silver threshold of 338.01. It had up to 50 submissions per problem and used the judge's feedback to improve each round.</p>
+
+<figure class="fig" style="--h:360px">
+  <a class="zoom" href="https://arxiv.org/html/2512.13607v2/ioi2025_tts.svg" target="_blank" rel="noopener" aria-label="Open figure at full size"><img src="https://arxiv.org/html/2512.13607v2/ioi2025_tts.svg" alt="Two line charts of IOI 2025 score over 50 rounds, passing the silver threshold on the full set" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('figure').classList.add('broken')"></a>
+  <p class="missing">The figure could not be loaded from arXiv. <a href="https://arxiv.org/html/2512.13607v2" target="_blank" rel="noopener">View it in the paper</a>.</p>
+  <figcaption>Score over 50 rounds of attempt and feedback. Left: the full problem set with medal thresholds. Right: Problem 2, Triples.<span class="credit">Source: Figure 5, Wang et al., <a href="https://arxiv.org/html/2512.13607v2" target="_blank" rel="noopener">arXiv:2512.13607</a>. Licence: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Figure unmodified.</span></figcaption>
+</figure>
+<h2 id="limits"><i>7</i>Limits and open questions</h2>
+<ul><li>All scores are reported by the authors. The comparison models date from 2025, since the first version of the paper appeared in December 2025.</li><li>The coding advantage started from supervised examples written by the much larger teacher. Cascade RL adds to distillation; it does not replace it.</li><li>The order of stages was found by experiment. The authors tried some other orders and report that they were worse, but there is no general rule for choosing an order.</li></ul>
+<h3>Where this points</h3>
+<p>undefined</p>
+<h2 id="credits"><i>8</i>Credits and sources</h2>
+<div class="cite">
+<p><b>Paper.</b> Boxin Wang, Chankyu Lee, Nayeon Lee, Sheng-Chieh Lin, Wenliang Dai, Yang Chen, Yangyi Chen, Zhuolin Yang, Zihan Liu, Mohammad Shoeybi, Bryan Catanzaro, Wei Ping. <em>Nemotron-Cascade: Scaling Cascaded Reinforcement Learning for General-Purpose Reasoning Models.</em> NeurIPS 2026. <a href="https://arxiv.org/abs/2512.13607" target="_blank" rel="noopener">arXiv:2512.13607</a> (v2, 27 March 2026).</p>
+<p><b>Figures.</b> Loaded from the arXiv version of the paper and shown unmodified. All rights remain with the authors. Licence: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+<p><b>Award.</b> <a href="https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/" target="_blank" rel="noopener">NeurIPS 2026 Best Paper Awards</a>, NeurIPS Blog, 8 December 2026.</p>
+<p><b>This page</b> is a plain-language summary written with AI assistance and curated by Yathish Reddy. Numbers come from the paper. Where this page and the paper differ, the paper is correct.</p>
+</div>
+<div class="next"><a href="../index.html">← All five papers and themes</a><a href="../metric-similarity-analysis/index.html">Next: Compare how networks think, not how their activations look →</a></div>
+    </main>
+  </div>
+  <footer class="f">© 2026 Yathish Reddy · Explanations are written for this site. Figures belong to the authors of each paper and are credited where they appear.</footer>
+</div>
+</body>
+</html>

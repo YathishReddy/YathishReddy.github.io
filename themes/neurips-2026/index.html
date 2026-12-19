@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://yathishreddy.github.io/themes/neurips-2026/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#14202A">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NeurIPS 2026 best papers explained · Research Themes</title>
+<meta name="description" content="The five NeurIPS 2026 Best Papers in plain language, with figures from the papers, and four themes that show where AI research is moving.">
+<meta name="author" content="Yathish Reddy">
+<meta property="og:title" content="NeurIPS 2026 best papers explained · Research Themes">
+<meta property="og:description" content="The five NeurIPS 2026 Best Papers in plain language, with figures from the papers, and four themes that show where AI research is moving.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yathishreddy.github.io/themes/neurips-2026/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../signal/assets/math.css">
+<link rel="stylesheet" href="../../themes/assets/themes.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="sitebar">
+    <a class="home" href="../../index.html">Yathish Reddy</a>
+    <nav aria-label="Site"><a href="../index.html">Research Themes</a><a href="../../signal/index.html">Signal Weekly</a></nav>
+  </div>
+  <header class="m">
+    <p class="kick">Research Themes · 19 December 2026</p>
+    <h1>NeurIPS 2026: what the best papers tell us</h1>
+    <p class="intro">NeurIPS named five Best Papers and four runners-up this year. Read together, they show a field that is paying closer attention to how it measures, how it trains, and what it can prove.</p>
+    <p class="meta">Start with the themes for the overall direction. Each of the five winners then has its own page, from the problem and earlier work to the results, with figures from the paper.</p>
+  </header>
+
+  <h2 class="sec" id="themes">Four themes</h2>
+  <p class="sub">These themes are an editorial reading of the nine awarded papers. They are not categories set by NeurIPS.</p>
+  <div class="themes">
+    <article style="--c:var(--t1)"><h3>Measurement is now a research subject</h3><p>Five of the nine papers ask how we should compare, score or check models. One shows that common similarity tools miss real differences. Another proves which scores for generative models can be trusted. A third finds that bias studies can change their conclusion when one design choice changes.</p><p class="who"><a href="metric-similarity-analysis/index.html">Metric similarity analysis</a> · <a href="scale-sensitive-shattering/index.html">Scale-sensitive shattering</a> · <a href="acorn/index.html">ACORN</a> · <a href="movebench/index.html">MoveBench</a> · Resume screening studies</p></article>
+    <article style="--c:var(--t2)"><h3>AI becomes an instrument for science</h3><p>Two winners come from ecology, and they share two authors. Neither sets out to build a better classifier. One uses imperfect AI labels to reach a sound scientific conclusion. The other gives a field its first shared test for forecasting.</p><p class="who"><a href="acorn/index.html">ACORN</a> · <a href="movebench/index.html">MoveBench</a></p></article>
+    <article style="--c:var(--t3)"><h3>Theory settles long-open questions</h3><p>Three papers tighten the foundations. One closes a gap in learning theory that dates from the 1990s. The others show when near-optimal compression is good enough, and how far real networks stray from the infinite-width ideal.</p><p class="who"><a href="scale-sensitive-shattering/index.html">Scale-sensitive shattering</a> · Approximate MDL · Propagation of chaos</p></article>
+    <article style="--c:var(--t4)"><h3>How we train matters as much as how big</h3><p>A carefully ordered training sequence takes a 14B model past its 671B teacher on competitive-coding tests. A robotics dataset makes a similar point: demonstrations are only useful if they contain the cue the robot should learn from.</p><p class="who"><a href="nemotron-cascade/index.html">Nemotron-Cascade</a> · HABIT</p></article>
+  </div>
+
+  <h2 class="sec">Which paper belongs where</h2>
+  <div class="matrix">
+<div class="tbl"><table><thead><tr><th>Paper</th><th class="n">Measure&shy;ment</th><th class="n">AI for science</th><th class="n">Theory</th><th class="n">Training</th></tr></thead><tbody><tr><td><a href="nemotron-cascade/index.html">Nemotron-Cascade</a></td><td class="n"><span class="sr">No</span></td><td class="n"><span class="sr">No</span></td><td class="n"><span class="sr">No</span></td><td class="n"><span class="dot" style="--c:var(--t4)"></span><span class="sr">Yes</span></td></tr><tr><td><a href="metric-similarity-analysis/index.html">Metric similarity analysis</a></td><td class="n"><span class="dot" style="--c:var(--t1)"></span><span class="sr">Yes</span></td><td class="n"><span class="sr">No</span></td><td class="n"><span class="sr">No</span></td><td class="n"><span class="sr">No</span></td></tr><tr><td><a href="scale-sensitive-shattering/index.html">Scale-sensitive shattering</a></td><td class="n"><span class="dot" style="--c:var(--t1)"></span><span class="sr">Yes</span></td><td class="n"><span class="sr">No</span></td><td class="n"><span class="dot" style="--c:var(--t3)"></span><span class="sr">Yes</span></td><td class="n"><span class="sr">No</span></td></tr><tr><td><a href="acorn/index.html">ACORN</a></td><td class="n"><span class="dot" style="--c:var(--t1)"></span><span class="sr">Yes</span></td><td class="n"><span class="dot" style="--c:var(--t2)"></span><span class="sr">Yes</span></td><td class="n"><span class="sr">No</span></td><td class="n"><span class="sr">No</span></td></tr><tr><td><a href="movebench/index.html">MoveBench</a></td><td class="n"><span class="dot" style="--c:var(--t1)"></span><span class="sr">Yes</span></td><td class="n"><span class="dot" style="--c:var(--t2)"></span><span class="sr">Yes</span></td><td class="n"><span class="sr">No</span></td><td class="n"><span class="sr">No</span></td></tr><tr><td>Approximate MDL</td><td class="n"><span class="sr">No</span></td><td class="n"><span class="sr">No</span></td><td class="n"><span class="dot" style="--c:var(--t3)"></span><span class="sr">Yes</span></td><td class="n"><span class="sr">No</span></td></tr><tr><td>Propagation of chaos</td><td class="n"><span class="sr">No</span></td><td class="n"><span class="sr">No</span></td><td class="n"><span class="dot" style="--c:var(--t3)"></span><span class="sr">Yes</span></td><td class="n"><span class="sr">No</span></td></tr><tr><td>Resume screening studies</td><td class="n"><span class="dot" style="--c:var(--t1)"></span><span class="sr">Yes</span></td><td class="n"><span class="sr">No</span></td><td class="n"><span class="sr">No</span></td><td class="n"><span class="sr">No</span></td></tr><tr><td>HABIT</td><td class="n"><span class="sr">No</span></td><td class="n"><span class="sr">No</span></td><td class="n"><span class="sr">No</span></td><td class="n"><span class="dot" style="--c:var(--t4)"></span><span class="sr">Yes</span></td></tr></tbody></table></div></div>
+
+  <h2 class="sec" id="papers">The five Best Papers</h2>
+  <p class="sub">Four come from the Main Track and one from the Evaluations and Datasets Track. The order here is for reading, not ranking.</p>
+  <div class="papers">
+    <a class="pcard" href="nemotron-cascade/index.html">
+      <div class="pthumb"><img src="https://arxiv.org/html/2512.13607v2/lcb_through_cascade_rl.svg" alt="Line chart of LiveCodeBench v6 accuracy rising through each Cascade RL stage" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+      <div class="pbody"><p class="tr">Nemotron-Cascade · Main Track</p><h3>Teach a model one subject at a time</h3><p>Reinforcement learning usually mixes maths, code and chat exercises in one pot. This team trains on one subject after another instead. Their 14-billion-parameter model then beats its own 671-billion-parameter teacher on all four LiveCodeBench rows the paper reports.</p><p class="st"><b>74.6 vs 73.3</b>on LiveCodeBench v6: the 14B student against its 671B teacher</p></div>
+    </a>
+    <a class="pcard" href="metric-similarity-analysis/index.html">
+      <div class="pthumb"><img src="https://arxiv.org/html/2603.28764v2/figures/intrinsic_extrinsic.png" alt="A flat sheet, a rolled sheet and a warped sheet with their intrinsic and extrinsic similarity scores" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+      <div class="pbody"><p class="tr">Metric similarity analysis · Main Track</p><h3>Compare how networks think, not how their activations look</h3><p>Two networks can solve the same task in different ways, yet standard tools call them nearly identical. This paper measures distances along the surface that the data forms inside a network, rather than the shape that surface makes in space. Differences that were hidden become visible.</p><p class="st"><b>Near 1 vs about 0.5</b>similarity of two networks that learned differently: an older measure against the new one, read from Figure 5</p></div>
+    </a>
+    <a class="pcard" href="scale-sensitive-shattering/index.html">
+      <div class="pthumb"><svg viewBox="0 48 640 252" role="img" aria-label="Two inputs, each with a band of width gamma around a threshold. Four functions pass above or below the bands in all four combinations.">
+<rect x="150" y="125" width="80" height="60" rx="3" fill="var(--accent)" opacity=".16"/><rect x="410" y="105" width="80" height="60" rx="3" fill="var(--accent)" opacity=".16"/>
+<line x1="150" x2="230" y1="155" y2="155" stroke="var(--accent)" stroke-dasharray="4 4"/><line x1="410" x2="490" y1="135" y2="135" stroke="var(--accent)" stroke-dasharray="4 4"/>
+<path d="M60 82.5 C 110 95, 140 95, 190 95 S 380 70, 450 70 S 560 82.5, 590 82.5" fill="none" stroke="var(--t1)" stroke-width="2.2" /><path d="M60 155 C 110 105, 140 105, 190 105 S 380 205, 450 205 S 560 155, 590 155" fill="none" stroke="var(--t2)" stroke-width="2.2" /><path d="M60 147.5 C 110 215, 140 215, 190 215 S 380 80, 450 80 S 560 147.5, 590 147.5" fill="none" stroke="var(--t3)" stroke-width="2.2" /><path d="M60 222.5 C 110 230, 140 230, 190 230 S 380 215, 450 215 S 560 222.5, 590 222.5" fill="none" stroke="var(--t4)" stroke-width="2.2" />
+<line x1="40" x2="610" y1="262" y2="262" stroke="var(--muted)"/>
+<line x1="190" x2="190" y1="256" y2="268" stroke="var(--muted)"/><line x1="450" x2="450" y1="256" y2="268" stroke="var(--muted)"/>
+<text x="190" y="288" text-anchor="middle" font-size="15" fill="var(--ink)">input 1</text><text x="450" y="288" text-anchor="middle" font-size="15" fill="var(--ink)">input 2</text>
+<line x1="502" x2="502" y1="105" y2="165" stroke="var(--ink)"/><line x1="497" x2="507" y1="105" y2="105" stroke="var(--ink)"/><line x1="497" x2="507" y1="165" y2="165" stroke="var(--ink)"/>
+<text x="514" y="140" font-size="15" fill="var(--ink)">gap γ</text></svg></div>
+      <div class="pbody"><p class="tr">Scale-sensitive shattering · Main Track</p><h3>Exactly how precisely can we learn from examples?</h3><p>Learning theory has a clean rule for when yes/no questions can be learned from examples. For questions with numerical answers, the known rules lost a constant factor in precision. This paper removes that loss, and uses the sharper result to show when generative models can and cannot be reliably compared.</p><p class="st"><b>2γ → γ</b>the precision guaranteed for every function in the class: before and after</p></div>
+    </a>
+    <a class="pcard" href="acorn/index.html">
+      <div class="pthumb"><img src="https://arxiv.org/html/2609.25657v2/coefficient_conclusion_agreement_family_average_custom.svg" alt="Agreement with the fully labelled model against number of reviews, for models with and without AI scores" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+      <div class="pbody"><p class="tr">ACORN · Main Track</p><h3>Ask the expert only the questions that change the answer</h3><p>AI can label millions of wildlife photos and recordings, but its mistakes can distort the science. ACORN decides which few items an expert should check, based on how much each check would improve the final conclusion. By the authors' estimate, audio review falls from 217 hours to about 10 hours per species.</p><p class="st"><b>217 h → 10 h</b>estimated expert listening time per bird species</p></div>
+    </a>
+    <a class="pcard" href="movebench/index.html">
+      <div class="pthumb"><img src="https://arxiv.org/html/2609.15780v3/l2_vs_energy.png" alt="A probability map with two likely regions, and bar charts of wins under two scoring rules" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+      <div class="pbody"><p class="tr">MoveBench · Evaluations and Datasets Track</p><h3>Where will the animal go next, and how sure are we?</h3><p>This is the first large benchmark for forecasting how wild animals move: 2.6 million GPS points from 800 animals of 110 species. It scores whole probability maps instead of single guesses. Under that test, deep learning does not reliably beat simple models, and most methods struggle with animals they have not seen.</p><p class="st"><b>2.6 million</b>GPS points from 110 species in 127 countries</p></div>
+    </a>
+  </div>
+  <p class="tnote" style="margin-top:12px!important">Thumbnails are figures from each paper on arXiv, credited in full on the paper's page. The diagram for scale-sensitive shattering was drawn for this site.</p>
+
+  <h2 class="sec" id="runners-up">The four runners-up, in brief</h2>
+  <ul class="run">
+    <li><h3><a href="https://openreview.net/forum?id=id5F8lsOvb" target="_blank" rel="noopener">Prediction Under Imperfect Compression: A Theory of Approximate MDL</a></h3><p>A classic principle says the best model is the one that gives the shortest description of the data. Real algorithms only get close to the shortest. Being a fixed number of bits too long is safe for prediction. Being a fixed percentage too long can break the guarantee.</p><p class="who">Qian Li, Xinyu Mao, Shang-Hua Teng, Guangxu Yang · Main Track</p></li>
+    <li><h3><a href="https://openreview.net/forum?id=Aupfb8A52K" target="_blank" rel="noopener">Uniform-in-Time Weak Propagation of Chaos in Shallow Neural Networks</a></h3><p>Theorists often study infinitely wide networks because they are easier to analyse. This paper bounds how far a real one-hidden-layer network can drift from that ideal, across the whole of training, when the loss falls quickly enough.</p><p class="who">Margalit Glasgow, Joan Bruna · Main Track</p></li>
+    <li><h3><a href="https://openreview.net/forum?id=sy5IWI4jWC" target="_blank" rel="noopener">Are Evaluation Outcomes Artifacts of Design Choices? Evidence from 1,134 Counterfactual Resume Screening Studies</a></h3><p>Studies of bias in AI resume screening often disagree. The authors varied 46 design choices across 1,134 versions of such a study. In some settings, changing a single choice reversed the conclusion up to 26% of the time.</p><p class="who">Nicole Meister, Hannah Cha, Mohammed Alsobay, Alexandra Chouldechova, Alex Dow, Hanna Wallach, Jennifer Wortman Vaughan, Carlos Guestrin, Tatsunori Hashimoto, Solon Barocas · Evaluations and Datasets Track</p></li>
+    <li><h3><a href="https://openreview.net/forum?id=2MmzwEyeO2" target="_blank" rel="noopener">HABIT: Human-Aware Behavior and Interaction Training Dataset for Robot Manipulation</a></h3><p>If a robot demonstration starts before the person gives a cue, the robot learns nothing about responding to people. In this dataset the operator waits for a cue that the cameras can see, so the link between gesture and action can be learned.</p><p class="who">Jaehwi Song, Suchae Jeong, Byeongguk Jeon, Sungdong Kim, Hyungmok Son, Kimin Lee · Evaluations and Datasets Track</p></li>
+  </ul>
+
+  <div class="how">
+    <h3>How the winners were chosen</h3>
+    <p>For the Main Track, the programme chairs started with about 85 candidates, voted the list down to 14, and heard each paper's area chair argue its case. The Evaluations and Datasets Track considered 15 candidates.</p>
+    <p>Source: <a href="https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/" target="_blank" rel="noopener">NeurIPS 2026 Best Paper Awards</a>, NeurIPS Blog, 8 December 2026. The runner-up summaries are based on that announcement. The five long explanations are based on the full papers.</p>
+  </div>
+  <footer class="f">© 2026 Yathish Reddy · Explanations are written for this site. Figures belong to the authors of each paper and are credited where they appear.</footer>
+</div>
+</body>
+</html>
